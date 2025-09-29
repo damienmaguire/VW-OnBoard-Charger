@@ -215,10 +215,10 @@ void Msgs100ms()                      ////100ms messages here
         outframe.rtr=1;                 //
         outframe.data.bytes[0]=0x00;
         outframe.data.bytes[1]=(0x6<<4|vag_cnt3AF);
-        outframe.data.bytes[2]=0x09;
-        outframe.data.bytes[3]=0x21;
-        outframe.data.bytes[4]=0xD8;
-        outframe.data.bytes[5]=0xB1;
+        outframe.data.bytes[2]=0xF7;
+        outframe.data.bytes[3]=0x20;
+        outframe.data.bytes[4]=0xE0;
+        outframe.data.bytes[5]=0xA1;
         outframe.data.bytes[6]=0x00;
         outframe.data.bytes[7]=0x00;
         outframe.data.bytes[0]=vw_crc_calc(outframe.data.bytes, outframe.length, outframe.id);
