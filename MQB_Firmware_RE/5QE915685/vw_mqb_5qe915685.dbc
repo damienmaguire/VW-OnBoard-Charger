@@ -1,0 +1,718 @@
+VERSION ""
+
+NS_ :
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: OBC VEH
+
+BO_ 1382 OBC_TX_566: 8 OBC
+ SG_ OBC_566_CRC : 0|8@1+ (1,0) [0|255] "" VEH
+ SG_ OBC_566_BZ : 8|4@1+ (1,0) [0|15] "" VEH
+ SG_ S_b12_l1 : 12|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b13_l1 : 13|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b14_l1 : 14|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b15_l2 : 15|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b17_l9 : 17|9@1+ (1,0) [0|511] "" VEH
+ SG_ S_b26_l2 : 26|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b28_l1 : 28|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b29_l3 : 29|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b32_l2 : 32|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b34_l10 : 34|10@1+ (1,0) [0|1023] "" VEH
+ SG_ S_b44_l10 : 44|10@1+ (1,0) [0|1023] "" VEH
+ SG_ S_b54_l10 : 54|10@1+ (1,0) [0|1023] "" VEH
+
+BO_ 1381 OBC_TX_565: 8 OBC
+ SG_ S_b00_l8 : 0|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b08_l2 : 8|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b12_l4 : 12|4@1+ (1,0) [0|15] "" VEH
+ SG_ S_b24_l7 : 24|7@1+ (1,0) [0|127] "" VEH
+ SG_ S_b31_l1 : 31|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b32_l2 : 32|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b34_l2 : 34|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b36_l2 : 36|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b42_l2 : 42|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b44_l2 : 44|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b49_l3 : 49|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b53_l1 : 53|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b54_l10 : 54|10@1+ (1,0) [0|1023] "" VEH
+
+BO_ 1428 OBC_TX_594: 8 OBC
+ SG_ S_b12_l9 : 12|9@1+ (1,0) [0|511] "" VEH
+ SG_ S_b21_l2 : 21|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b23_l3 : 23|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b26_l3 : 26|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b29_l1 : 29|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b30_l9 : 30|9@1+ (1,0) [0|511] "" VEH
+ SG_ S_b39_l1 : 39|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b40_l1 : 40|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b41_l1 : 41|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b42_l2 : 42|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b44_l1 : 44|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b45_l2 : 45|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b47_l1 : 47|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b48_l2 : 48|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b50_l2 : 50|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b52_l2 : 52|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b54_l2 : 54|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b56_l5 : 56|5@1+ (1,0) [0|31] "" VEH
+ SG_ S_b61_l1 : 61|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b62_l1 : 62|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b63_l1 : 63|1@1+ (1,0) [0|1] "" VEH
+
+BO_ 2463978610 OBC_TX_12DD5472: 8 OBC
+ SG_ S_b31_l3 : 31|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b34_l3 : 34|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b37_l3 : 37|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b40_l3 : 40|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b43_l1 : 43|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b44_l2 : 44|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b46_l4 : 46|4@1+ (1,0) [0|15] "" VEH
+ SG_ S_b50_l7 : 50|7@1+ (1,0) [0|127] "" VEH
+ SG_ S_b57_l7 : 57|7@1+ (1,0) [0|127] "" VEH
+
+BO_ 2463978689 OBC_TX_12DD54C1: 8 OBC
+ SG_ S_b42_l9 : 42|9@1+ (1,0) [0|511] "" VEH
+ SG_ S_b51_l13 : 51|13@1+ (1,0) [0|8191] "" VEH
+
+BO_ 2549088324 OBC_TX_17F00044: 8 OBC
+ SG_ S_b00_l1 : 0|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b01_l1 : 1|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b02_l1 : 2|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b04_l4 : 4|4@1+ (1,0) [0|15] "" VEH
+ SG_ S_b40_l8 : 40|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b48_l8 : 48|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b60_l1 : 60|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b63_l1 : 63|1@1+ (1,0) [0|1] "" VEH
+
+BO_ 1380 OBC_TX_564: 8 OBC
+ SG_ OBC_564_CRC : 0|8@1+ (1,0) [0|255] "" VEH
+ SG_ OBC_564_BZ : 8|4@1+ (1,0) [0|15] "" VEH
+ SG_ OBC_HV_Status_Enum : 12|3@1+ (1,0) [0|7] "" VEH
+ SG_ OBC_AC_Voltage_V : 15|9@1+ (1,0) [0|511] "V" VEH
+ SG_ OBC_HV_Voltage_V : 24|10@1+ (1,0) [0|1023] "V" VEH
+ SG_ OBC_HV_Current_Raw : 34|10@1+ (1,-510) [-510|513] "" VEH
+ SG_ OBC_Status_2b_44 : 44|2@1+ (1,0) [0|3] "" VEH
+ SG_ OBC_Status_2b_46 : 46|2@1+ (1,0) [0|3] "" VEH
+ SG_ OBC_Coolant_Temp_C : 48|8@1+ (1,-40) [-40|215] "degC" VEH
+ SG_ OBC_Power_Loss_W : 56|8@1+ (20,0) [0|5100] "W" VEH
+
+BO_ 1662 OBC_TX_67E: 8 OBC
+ SG_ OBC_67E_CRC : 0|8@1+ (1,0) [0|255] "" VEH
+ SG_ OBC_67E_BZ : 8|4@1+ (1,0) [0|15] "" VEH
+ SG_ S_b12_l1 : 12|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b13_l1 : 13|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b14_l1 : 14|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b15_l1 : 15|1@1+ (1,0) [0|1] "" VEH
+ SG_ OBC_Power_25W : 16|10@1+ (25,0) [0|25575] "W" VEH
+ SG_ S_b26_l6 : 26|6@1+ (1,0) [0|63] "" VEH
+ SG_ S_b32_l3 : 32|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b35_l1 : 35|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b36_l1 : 36|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b37_l1 : 37|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b38_l2 : 38|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b40_l19 : 40|19@1+ (1,0) [0|524287] "" VEH
+ SG_ S_b59_l3 : 59|3@1+ (1,0) [0|7] "" VEH
+ SG_ S_b62_l1 : 62|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b63_l1 : 63|1@1+ (1,0) [0|1] "" VEH
+
+BO_ 907 OBC_TX_38B: 8 OBC
+ SG_ S_b00_l9 : 0|9@1+ (1,0) [0|511] "" VEH
+ SG_ OBC_AC_Current_Raw : 16|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b24_l10 : 24|10@1+ (1,0) [0|1023] "" VEH
+ SG_ S_b34_l10 : 34|10@1+ (1,0) [0|1023] "" VEH
+ SG_ S_b44_l10 : 44|10@1+ (1,0) [0|1023] "" VEH
+ SG_ S_b54_l9 : 54|9@1+ (1,0) [0|511] "" VEH
+
+BO_ 2536767280 OBC_TX_1733FF30: 8 OBC
+ SG_ S_b00_l2 : 0|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b08_l8 : 8|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b16_l8 : 16|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b24_l8 : 24|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b32_l8 : 32|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b40_l8 : 40|8@1+ (1,0) [0|255] "" VEH
+
+BO_ 2536711440 OBC_TX_17332510: 8 OBC
+ SG_ S_b00_l2 : 0|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b08_l8 : 8|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b16_l8 : 16|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b24_l8 : 24|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b32_l8 : 32|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b40_l8 : 40|8@1+ (1,0) [0|255] "" VEH
+
+BO_ 2536706306 OBC_TX_17331102: 8 OBC
+ SG_ S_b00_l2 : 0|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b08_l8 : 8|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b16_l8 : 16|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b24_l8 : 24|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b32_l8 : 32|8@1+ (1,0) [0|255] "" VEH
+ SG_ S_b40_l8 : 40|8@1+ (1,0) [0|255] "" VEH
+
+BO_ 2589283415 OBC_TX_1A555457: 8 OBC
+ SG_ S_b00_l2 : 0|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b02_l2 : 2|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b04_l2 : 4|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b06_l2 : 6|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b08_l2 : 8|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b10_l2 : 10|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b12_l2 : 12|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b14_l2 : 14|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b16_l2 : 16|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b18_l2 : 18|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b20_l2 : 20|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b22_l2 : 22|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b24_l2 : 24|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b26_l2 : 26|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b28_l2 : 28|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b30_l2 : 30|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b32_l2 : 32|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b34_l2 : 34|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b63_l1 : 63|1@1+ (1,0) [0|1] "" VEH
+
+BO_ 2589283473 OBC_TX_1A555491: 8 OBC
+ SG_ S_b00_l2 : 0|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b02_l2 : 2|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b04_l2 : 4|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b06_l2 : 6|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b08_l2 : 8|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b10_l2 : 10|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b12_l2 : 12|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b14_l2 : 14|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b16_l2 : 16|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b18_l2 : 18|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b20_l2 : 20|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b22_l2 : 22|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b24_l2 : 24|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b26_l2 : 26|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b28_l2 : 28|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b30_l2 : 30|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b32_l2 : 32|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b34_l2 : 34|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b36_l2 : 36|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b38_l2 : 38|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b40_l2 : 40|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b42_l2 : 42|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b44_l2 : 44|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b46_l2 : 46|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b48_l2 : 48|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b50_l2 : 50|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b52_l2 : 52|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b54_l2 : 54|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b56_l2 : 56|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b58_l2 : 58|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b60_l2 : 60|2@1+ (1,0) [0|3] "" VEH
+ SG_ S_b62_l2 : 62|2@1+ (1,0) [0|3] "" VEH
+
+BO_ 2589283472 OBC_TX_1A555490: 8 OBC
+ SG_ S_b00_l6 : 0|6@1+ (1,0) [0|63] "" VEH
+ SG_ S_b06_l1 : 6|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b07_l1 : 7|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b08_l1 : 8|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b09_l1 : 9|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b10_l1 : 10|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b11_l1 : 11|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b12_l1 : 12|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b13_l1 : 13|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b19_l1 : 19|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b20_l1 : 20|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b21_l1 : 21|1@1+ (1,0) [0|1] "" VEH
+ SG_ S_b24_l24 : 24|24@1+ (1,0) [0|16777215] "" VEH
+
+BO_ 2600468548 OBC_NM_1B000044: 8 OBC
+ SG_ NM_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" VEH
+
+BO_ 64 VEH_RX_040: 8 VEH
+ SG_ RX_40_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_40_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l4 : 12|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b16_l1 : 16|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b17_l1 : 17|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b18_l1 : 18|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b19_l1 : 19|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b20_l1 : 20|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b21_l3 : 21|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b24_l1 : 24|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b25_l1 : 25|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b26_l1 : 26|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b27_l1 : 27|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b28_l1 : 28|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b29_l1 : 29|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b30_l2 : 30|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b32_l1 : 32|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b33_l1 : 33|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b34_l2 : 34|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b36_l2 : 36|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b38_l1 : 38|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b39_l1 : 39|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b40_l1 : 40|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b41_l1 : 41|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b42_l3 : 42|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b45_l2 : 45|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b47_l2 : 47|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b49_l3 : 49|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b52_l1 : 52|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b53_l3 : 53|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b56_l8 : 56|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 2463978609 VEH_RX_12DD5471: 8 VEH
+ SG_ R_b09_l2 : 9|2@1+ (1,0) [0|3] "" OBC
+
+BO_ 869 VEH_RX_365: 8 VEH
+ SG_ R_b00_l8 : 0|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 1442 VEH_RX_5A2: 8 VEH
+ SG_ RX_5A2_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_5A2_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l1 : 12|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b13_l1 : 13|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b14_l2 : 14|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b16_l1 : 16|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b17_l3 : 17|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b20_l3 : 20|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b23_l11 : 23|11@1+ (1,0) [0|2047] "" OBC
+ SG_ R_b34_l1 : 34|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b35_l1 : 35|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b36_l2 : 36|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b38_l26 : 38|26@1+ (1,0) [0|67108863] "" OBC
+
+BO_ 2527679654 VEH_RX_16A954A6: 8 VEH
+ SG_ RX_16A954A6_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_16A954A6_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l5 : 12|5@1+ (1,0) [0|31] "" OBC
+ SG_ R_b17_l4 : 17|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b21_l3 : 21|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b24_l8 : 24|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b32_l8 : 32|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b40_l12 : 40|12@1+ (1,0) [0|4095] "" OBC
+ SG_ R_b52_l12 : 52|12@1+ (1,0) [0|4095] "" OBC
+
+BO_ 207 VEH_RX_0CF: 8 VEH
+ SG_ RX_CF_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_CF_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l1 : 12|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b13_l2 : 13|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l3 : 16|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b19_l2 : 19|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b21_l1 : 21|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b22_l1 : 22|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b23_l1 : 23|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b24_l15 : 24|15@1+ (1,0) [0|32767] "" OBC
+ SG_ R_b39_l1 : 39|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b40_l12 : 40|12@1+ (1,0) [0|4095] "" OBC
+ SG_ R_b52_l12 : 52|12@1+ (1,0) [0|4095] "" OBC
+
+BO_ 2463978704 VEH_RX_12DD54D0: 8 VEH
+ SG_ R_b12_l13 : 12|13@1+ (1,0) [0|8191] "" OBC
+ SG_ R_b25_l13 : 25|13@1+ (1,0) [0|8191] "" OBC
+ SG_ R_b38_l13 : 38|13@1+ (1,0) [0|8191] "" OBC
+ SG_ R_b51_l13 : 51|13@1+ (1,0) [0|8191] "" OBC
+
+BO_ 2463978705 VEH_RX_12DD54D1: 8 VEH
+ SG_ R_b17_l11 : 17|11@1+ (1,0) [0|2047] "" OBC
+ SG_ R_b48_l16 : 48|16@1+ (1,0) [0|65535] "" OBC
+
+BO_ 2589283664 VEH_RX_1A555550: 8 VEH
+ SG_ R_b40_l13 : 40|13@1+ (1,0) [0|8191] "" OBC
+ SG_ R_b53_l11 : 53|11@1+ (1,0) [0|2047] "" OBC
+
+BO_ 2589283665 VEH_RX_1A555551: 8 VEH
+ SG_ R_b15_l3 : 15|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b40_l8 : 40|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 2589283760 VEH_RX_1A5555B0: 8 VEH
+ SG_ R_b20_l10 : 20|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b30_l10 : 30|10@1+ (1,0) [0|1023] "" OBC
+
+BO_ 1400 VEH_RX_578: 8 VEH
+ SG_ RX_578_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_578_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l2 : 12|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b14_l10 : 14|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b24_l9 : 24|9@1+ (1,0) [0|511] "" OBC
+ SG_ R_b33_l19 : 33|19@1+ (1,0) [0|524287] "" OBC
+ SG_ R_b52_l12 : 52|12@1+ (1,0) [0|4095] "" OBC
+
+BO_ 686 VEH_RX_2AE: 8 VEH
+ SG_ RX_2AE_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_2AE_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l12 : 12|12@1+ (1,0) [0|4095] "" OBC
+ SG_ R_b24_l10 : 24|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b34_l10 : 34|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b44_l2 : 44|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b46_l10 : 46|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b56_l8 : 56|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 1714 VEH_RX_6B2: 8 VEH
+ SG_ R_b00_l8 : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b08_l20 : 8|20@1+ (1,0) [0|1048575] "" OBC
+ SG_ R_b28_l7 : 28|7@1+ (1,0) [0|127] "" OBC
+ SG_ R_b35_l4 : 35|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b39_l5 : 39|5@1+ (1,0) [0|31] "" OBC
+ SG_ R_b44_l5 : 44|5@1+ (1,0) [0|31] "" OBC
+ SG_ R_b49_l6 : 49|6@1+ (1,0) [0|63] "" OBC
+ SG_ R_b55_l6 : 55|6@1+ (1,0) [0|63] "" OBC
+
+BO_ 1520 VEH_RX_5F0: 8 VEH
+ SG_ R_b00_l8 : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b08_l7 : 8|7@1+ (1,0) [0|127] "" OBC
+ SG_ R_b16_l7 : 16|7@1+ (1,0) [0|127] "" OBC
+
+BO_ 253 VEH_RX_0FD: 8 VEH
+ SG_ RX_FD_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_FD_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l10 : 12|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b22_l1 : 22|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b23_l1 : 23|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b24_l1 : 24|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b25_l3 : 25|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b28_l1 : 28|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b29_l1 : 29|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b30_l1 : 30|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b31_l1 : 31|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b32_l16 : 32|16@1+ (1,0) [0|65535] "" OBC
+ SG_ R_b48_l1 : 48|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b49_l1 : 49|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b50_l1 : 50|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b51_l2 : 51|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b53_l1 : 53|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b54_l1 : 54|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b55_l1 : 55|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b56_l1 : 56|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b57_l1 : 57|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b58_l1 : 58|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b59_l1 : 59|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b60_l1 : 60|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b61_l1 : 61|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b62_l1 : 62|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b63_l1 : 63|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 1603 VEH_RX_643: 8 VEH
+ SG_ R_b06_l1 : 6|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 987 VEH_RX_3DB: 8 VEH
+ SG_ R_b42_l2 : 42|2@1+ (1,0) [0|3] "" OBC
+
+BO_ 989 VEH_RX_3DD: 8 VEH
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 1385 VEH_RX_569: 8 VEH
+ SG_ R_b42_l1 : 42|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 1283 VEH_RX_503: 8 VEH
+ SG_ RX_503_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_503_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l1 : 12|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b13_l2 : 13|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l8 : 16|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b24_l3 : 24|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b27_l3 : 27|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b30_l3 : 30|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b33_l3 : 33|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b36_l3 : 36|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b39_l2 : 39|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b41_l1 : 41|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b42_l1 : 42|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b43_l2 : 43|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b45_l1 : 45|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b46_l2 : 46|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b48_l2 : 48|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b50_l3 : 50|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b53_l3 : 53|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b56_l2 : 56|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b58_l6 : 58|6@1+ (1,0) [0|63] "" OBC
+
+BO_ 960 VEH_RX_3C0: 4 VEH
+ SG_ RX_3C0_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_3C0_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l4 : 12|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b16_l1 : 16|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b17_l1 : 17|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b18_l1 : 18|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b19_l1 : 19|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b20_l1 : 20|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b21_l1 : 21|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b22_l1 : 22|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b23_l1 : 23|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b24_l1 : 24|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b25_l1 : 25|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b26_l1 : 26|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b27_l1 : 27|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b28_l1 : 28|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b29_l1 : 29|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b30_l1 : 30|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b31_l1 : 31|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 2527679635 VEH_RX_16A95493: 8 VEH
+ SG_ R_b26_l1 : 26|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b28_l2 : 28|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b36_l1 : 36|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 1511 VEH_RX_5E7: 8 VEH
+ SG_ R_b00_l8 : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b08_l8 : 8|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 1514 VEH_RX_5EA: 8 VEH
+ SG_ R_b24_l3 : 24|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b27_l3 : 27|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b30_l3 : 30|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b34_l6 : 34|6@1+ (1,0) [0|63] "" OBC
+ SG_ R_b60_l4 : 60|4@1+ (1,0) [0|15] "" OBC
+
+BO_ 2589283627 VEH_RX_1A55552B: 8 VEH
+ SG_ R_b58_l6 : 58|6@1+ (1,0) [0|63] "" OBC
+
+BO_ 1505 VEH_RX_5E1: 8 VEH
+ SG_ R_b00_l8 : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b44_l4 : 44|4@1+ (1,0) [0|15] "" OBC
+
+BO_ 1719 VEH_RX_6B7: 8 VEH
+ SG_ R_b56_l8 : 56|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 168 VEH_RX_0A8: 8 VEH
+ SG_ RX_A8_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_A8_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l9 : 12|9@1+ (1,0) [0|511] "" OBC
+ SG_ R_b21_l9 : 21|9@1+ (1,0) [0|511] "" OBC
+ SG_ R_b30_l10 : 30|10@1+ (1,0) [0|1023] "" OBC
+ SG_ R_b40_l7 : 40|7@1+ (1,0) [0|127] "" OBC
+ SG_ R_b47_l1 : 47|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b48_l16 : 48|16@1+ (1,0) [0|65535] "" OBC
+
+BO_ 958 VEH_RX_3BE: 8 VEH
+ SG_ RX_3BE_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_3BE_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l2 : 12|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b14_l1 : 14|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l2 : 16|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b18_l1 : 18|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b19_l1 : 19|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b20_l4 : 20|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b24_l2 : 24|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b26_l1 : 26|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b27_l1 : 27|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b28_l1 : 28|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b29_l1 : 29|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b30_l1 : 30|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b31_l1 : 31|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b32_l1 : 32|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b33_l2 : 33|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b35_l1 : 35|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b36_l1 : 36|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b37_l1 : 37|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b38_l1 : 38|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b39_l1 : 39|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b40_l1 : 40|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b41_l1 : 41|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b42_l2 : 42|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b44_l1 : 44|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b45_l1 : 45|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b46_l1 : 46|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b47_l3 : 47|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b50_l1 : 50|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b51_l1 : 51|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b52_l1 : 52|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b53_l1 : 53|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b54_l1 : 54|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b55_l1 : 55|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b56_l2 : 56|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b58_l1 : 58|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b59_l2 : 59|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b61_l1 : 61|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b62_l2 : 62|2@1+ (1,0) [0|3] "" OBC
+
+BO_ 1366 VEH_RX_556: 8 VEH
+ SG_ R_b12_l2 : 12|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b14_l2 : 14|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b16_l8 : 16|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b24_l9 : 24|9@1+ (1,0) [0|511] "" OBC
+
+BO_ 1601 VEH_RX_641: 8 VEH
+ SG_ RX_641_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_641_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l2 : 12|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b14_l2 : 14|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b16_l8 : 16|8@1+ (1,0) [0|255] "" OBC
+ SG_ R_b24_l6 : 24|6@1+ (1,0) [0|63] "" OBC
+ SG_ R_b30_l1 : 30|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b31_l1 : 31|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b32_l4 : 32|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b36_l4 : 36|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b40_l7 : 40|7@1+ (1,0) [0|127] "" OBC
+ SG_ R_b47_l1 : 47|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b48_l9 : 48|9@1+ (1,0) [0|511] "" OBC
+ SG_ R_b57_l2 : 57|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b59_l1 : 59|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b60_l3 : 60|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b63_l1 : 63|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 391 VEH_RX_187: 8 VEH
+ SG_ RX_187_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_187_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l3 : 12|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l3 : 16|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b19_l1 : 19|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b20_l2 : 20|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b22_l2 : 22|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b24_l3 : 24|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b27_l5 : 27|5@1+ (1,0) [0|31] "" OBC
+ SG_ R_b32_l16 : 32|16@1+ (1,0) [0|65535] "" OBC
+ SG_ R_b48_l1 : 48|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b49_l3 : 49|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b52_l2 : 52|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b54_l1 : 54|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b55_l9 : 55|9@1+ (1,0) [0|511] "" OBC
+
+BO_ 305 VEH_RX_131: 8 VEH
+ SG_ R_b24_l8 : 24|8@1+ (1,0) [0|255] "" OBC
+
+BO_ 913 VEH_RX_391: 8 VEH
+ SG_ R_b57_l1 : 57|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b58_l1 : 58|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b60_l1 : 60|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b61_l1 : 61|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b63_l1 : 63|1@1+ (1,0) [0|1] "" OBC
+
+BO_ 1313 VEH_RX_521: 8 VEH
+ SG_ R_b37_l3 : 37|3@1+ (1,0) [0|7] "" OBC
+
+BO_ 1413 VEH_RX_585: 8 VEH
+ SG_ R_b08_l1 : 8|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b09_l1 : 9|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b10_l1 : 10|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b11_l1 : 11|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b14_l1 : 14|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l1 : 16|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b17_l1 : 17|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b18_l1 : 18|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b19_l1 : 19|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b20_l1 : 20|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b25_l1 : 25|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b29_l1 : 29|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b40_l24 : 40|24@1+ (1,0) [0|16777215] "" OBC
+
+BO_ 261 VEH_RX_105: 8 VEH
+ SG_ RX_105_CRC : 0|8@1+ (1,0) [0|255] "" OBC
+ SG_ RX_105_BZ : 8|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b12_l2 : 12|2@1+ (1,0) [0|3] "" OBC
+ SG_ R_b14_l1 : 14|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b15_l1 : 15|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b16_l4 : 16|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b20_l1 : 20|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b21_l11 : 21|11@1+ (1,0) [0|2047] "" OBC
+ SG_ R_b32_l1 : 32|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b33_l3 : 33|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b36_l4 : 36|4@1+ (1,0) [0|15] "" OBC
+ SG_ R_b40_l3 : 40|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b43_l5 : 43|5@1+ (1,0) [0|31] "" OBC
+ SG_ R_b48_l1 : 48|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b49_l1 : 49|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b50_l3 : 50|3@1+ (1,0) [0|7] "" OBC
+ SG_ R_b53_l1 : 53|1@1+ (1,0) [0|1] "" OBC
+ SG_ R_b54_l10 : 54|10@1+ (1,0) [0|1023] "" OBC
+
+CM_ SG_ 1382 OBC_566_CRC "[C] E2E CRC-8H2F, DataID @0x3FB28";
+CM_ SG_ 1382 OBC_566_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 1382 "[C] Functional TX (m=0x77, IL_DLC=8). Cycle: 10 ticks (~100 ms [I] @ 10 ms tick, via 0xCE700). E2E DataID@0x3fb28=13e507dd949b9333701a9ab5ea047ed4.";
+CM_ BO_ 1381 "[C] Functional TX (m=0x78, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]) + event.";
+CM_ BO_ 1428 "[C] Functional TX (m=0x79, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]) + event.";
+CM_ BO_ 2463978610 "[C] Functional TX (m=0x7a, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]) + event.";
+CM_ BO_ 2463978689 "[C] Functional TX (m=0x7b, IL_DLC=8). Cycle: 10 ticks (~100 ms [I]).";
+CM_ BO_ 2549088324 "[C] Functional TX (m=0x7c, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]).";
+CM_ SG_ 1380 OBC_564_CRC "[C] E2E CRC-8H2F, DataID @0x3FBD0 (0x24x16)";
+CM_ SG_ 1380 OBC_564_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ SG_ 1380 OBC_HV_Status_Enum "[C] 0x76a88 enum: 0,1,5,7 (7=init/fault)";
+CM_ SG_ 1380 OBC_AC_Voltage_V "[C] 0x76ef2/0x69f48: DSP/10, 0..509 V, 510=init, 511=err";
+CM_ SG_ 1380 OBC_HV_Voltage_V "[C] 0x76f7c/0x69fec: DSP/10, 0..1021 V, 1022=init, 1023=err";
+CM_ SG_ 1380 OBC_HV_Current_Raw "[C] 0x77006/0x69fae: (s16/2)+510, raw 510=0, 1022=init, 1023=err; physical A/LSB [I]";
+CM_ SG_ 1380 OBC_Status_2b_44 "[C] 0x770b4 mapped via 0x35b6c[0..2], 3=init";
+CM_ SG_ 1380 OBC_Status_2b_46 "[C] 0x69f3a status";
+CM_ SG_ 1380 OBC_Coolant_Temp_C "[C] 0x77100/0x80ba8: ISEM coolant water temp, -40..+213 degC, raw 254=init, 255=err";
+CM_ SG_ 1380 OBC_Power_Loss_W "[C] 0x77180/0x6a0ee: (P_AC_in - P_DC_out)/20, 0..5060 W, raw 254=init, 255=err";
+CM_ BO_ 1380 "[C] Functional TX (m=0x7d, IL_DLC=8). Cycle: 10 ticks (~100 ms [I] via 0x77282). E2E DataID@0x3fbd0=24242424242424242424242424242424.";
+CM_ SG_ 1662 OBC_67E_CRC "[C] E2E CRC-8H2F, DataID @0x3FBE8 (0x25x16)";
+CM_ SG_ 1662 OBC_67E_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ SG_ 1662 OBC_Power_25W "[C] 0x76d68/0x6a066: u16/25, 0..25525 W, raw 1022=init, 1023=err";
+CM_ BO_ 1662 "[C] Functional TX (m=0x7e, IL_DLC=8). Cycle: 100 ticks (~1000 ms [I] via 0x77282). E2E DataID@0x3fbe8=25252525252525252525252525252525.";
+CM_ SG_ 907 OBC_AC_Current_Raw "[C] 0x77406/0x69f7e: DSP AC current 0..200 (0.1 A/LSB -> 0..20.0 A [I]), 254=init, 255=err";
+CM_ BO_ 907 "[C] Functional TX (m=0x7f, IL_DLC=8). Cycle: 10 ticks (~100 ms [I]).";
+CM_ BO_ 2536767280 "[C] Functional TX (m=0x80, IL_DLC=8). Cycle: 400 ticks (~4000 ms [I], off=1) BAP.";
+CM_ BO_ 2536711440 "[C] Functional TX (m=0x81, IL_DLC=8). Cycle: 400 ticks (~4000 ms [I], off=101) BAP.";
+CM_ BO_ 2536706306 "[C] Functional TX (m=0x82, IL_DLC=8). Cycle: 400 ticks (~4000 ms [I], off=201) BAP.";
+CM_ BO_ 2589283415 "[C] Functional TX (m=0x85, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]).";
+CM_ BO_ 2589283473 "[C] Functional TX (m=0x86, IL_DLC=8). Cycle: 50 ticks (~500 ms [I]).";
+CM_ BO_ 2589283472 "[C] Functional TX (m=0x87, IL_DLC=6). Cycle: event-driven only (per=0).";
+CM_ BO_ 2600468548 "[C] AUTOSAR/OSEK NM frame, node 0x44.";
+CM_ SG_ 64 RX_40_CRC "[C] E2E CRC-8H2F, DataID @0x3fb40=40404040404040404040404040404040";
+CM_ SG_ 64 RX_40_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 64 "[C] Functional RX (rxPdu#0). CanMon timeout=201 ticks, DEM=313, rep=1, enCond=1. E2E DataID@0x3fb40=40404040404040404040404040404040.";
+CM_ BO_ 2463978609 "[C] Functional RX (rxPdu#1). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 869 "[C] Functional RX (rxPdu#2). CanMon timeout=201 ticks, DEM=242, rep=1, enCond=0.";
+CM_ SG_ 1442 RX_5A2_CRC "[C] E2E CRC-8H2F, DataID @0x3fb58=eb4c44af218d0158fa93db8915104a61";
+CM_ SG_ 1442 RX_5A2_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 1442 "[C] Functional RX (rxPdu#3). CanMon timeout=201 ticks, DEM=313, rep=1, enCond=0. E2E DataID@0x3fb58=eb4c44af218d0158fa93db8915104a61.";
+CM_ SG_ 2527679654 RX_16A954A6_CRC "[C] E2E CRC-8H2F, DataID @0x3fb70=79b967add5f770aa44615adc26b4d2c3";
+CM_ SG_ 2527679654 RX_16A954A6_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 2527679654 "[C] Functional RX (rxPdu#4). CanMon timeout=101 ticks, DEM=313, rep=1, enCond=0. E2E DataID@0x3fb70=79b967add5f770aa44615adc26b4d2c3.";
+CM_ SG_ 207 RX_CF_CRC "[C] E2E CRC-8H2F, DataID @0x3fb88=ee806e4e29c692c065aa3aa18fcde690";
+CM_ SG_ 207 RX_CF_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 207 "[C] Functional RX (rxPdu#5). CanMon timeout=51 ticks, DEM=313, rep=1, enCond=0. E2E DataID@0x3fb88=ee806e4e29c692c065aa3aa18fcde690.";
+CM_ BO_ 2463978704 "[C] Functional RX (rxPdu#6). CanMon timeout=51 ticks, DEM=292, rep=1, enCond=0.";
+CM_ BO_ 2463978705 "[C] Functional RX (rxPdu#7). CanMon timeout=51 ticks, DEM=293, rep=1, enCond=0.";
+CM_ BO_ 2589283664 "[C] Functional RX (rxPdu#8). CanMon timeout=201 ticks, DEM=294, rep=1, enCond=0.";
+CM_ BO_ 2589283665 "[C] Functional RX (rxPdu#9). CanMon timeout=251 ticks, DEM=0, rep=255, enCond=0.";
+CM_ BO_ 2589283760 "[C] Functional RX (rxPdu#10). CanMon timeout=501 ticks, DEM=295, rep=1, enCond=0.";
+CM_ SG_ 1400 RX_578_CRC "[C] E2E CRC-8H2F, DataID @0x3fa68=48484848484848484848484848484848";
+CM_ SG_ 1400 RX_578_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 1400 "[C] Functional RX (rxPdu#11). CanMon timeout=51 ticks, DEM=0, rep=255, enCond=0. E2E DataID@0x3fa68=48484848484848484848484848484848.";
+CM_ SG_ 686 RX_2AE_CRC "[C] E2E CRC-8H2F, DataID @0x3fa80=8350bf5d67682f4b324e1abac439f5db";
+CM_ SG_ 686 RX_2AE_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 686 "[C] Functional RX (rxPdu#12). CanMon timeout=51 ticks, DEM=303, rep=1, enCond=10. E2E DataID@0x3fa80=8350bf5d67682f4b324e1abac439f5db.";
+CM_ BO_ 1714 "[C] Functional RX (rxPdu#13). CanMon timeout=501 ticks, DEM=13, rep=1, enCond=0.";
+CM_ BO_ 1520 "[C] Functional RX (rxPdu#14). CanMon timeout=201 ticks, DEM=0, rep=255, enCond=3.";
+CM_ SG_ 253 RX_FD_CRC "[C] E2E CRC-8H2F, DataID @0x3fa98=b4eff8491ee5c2c097193cc9f198d661";
+CM_ SG_ 253 RX_FD_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 253 "[C] Functional RX (rxPdu#15). CanMon timeout=501 ticks, DEM=9, rep=1, enCond=3. E2E DataID@0x3fa98=b4eff8491ee5c2c097193cc9f198d661.";
+CM_ BO_ 1603 "[C] Functional RX (rxPdu#16). CanMon timeout=201 ticks, DEM=8, rep=1, enCond=2.";
+CM_ BO_ 987 "[C] Functional RX (rxPdu#17). CanMon timeout=101 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 989 "[C] Functional RX (rxPdu#18). CanMon timeout=101 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 1385 "[C] Functional RX (rxPdu#19). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=0.";
+CM_ SG_ 1283 RX_503_CRC "[C] E2E CRC-8H2F, DataID @0x3fba0=edd69663a512d59a1e0d24cd8ca62f41";
+CM_ SG_ 1283 RX_503_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 1283 "[C] Functional RX (rxPdu#20). CanMon timeout=51 ticks, DEM=313, rep=1, enCond=1. E2E DataID@0x3fba0=edd69663a512d59a1e0d24cd8ca62f41.";
+CM_ SG_ 960 RX_3C0_CRC "[C] E2E CRC-8H2F, DataID @0x3fbb8=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3";
+CM_ SG_ 960 RX_3C0_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 960 "[C] Functional RX (rxPdu#21). CanMon timeout=201 ticks, DEM=313, rep=1, enCond=3. E2E DataID@0x3fbb8=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3.";
+CM_ BO_ 2527679635 "[C] Functional RX (rxPdu#22). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 1511 "[C] Functional RX (rxPdu#23). CanMon timeout=501 ticks, DEM=245, rep=1, enCond=3.";
+CM_ BO_ 1514 "[C] Functional RX (rxPdu#24). CanMon timeout=501 ticks, DEM=296, rep=1, enCond=3.";
+CM_ BO_ 2589283627 "[C] Functional RX (rxPdu#25). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 1505 "[C] Functional RX (rxPdu#26). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=3.";
+CM_ BO_ 1719 "[C] Functional RX (rxPdu#27). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=3.";
+CM_ SG_ 168 RX_A8_CRC "[C] E2E CRC-8H2F, DataID @0x3fab0=528c50ee4fa6cccf7d2f986b27419f93";
+CM_ SG_ 168 RX_A8_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 168 "[C] Functional RX (rxPdu#28). CanMon timeout=51 ticks, DEM=172, rep=1, enCond=1. E2E DataID@0x3fab0=528c50ee4fa6cccf7d2f986b27419f93.";
+CM_ SG_ 958 RX_3BE_CRC "[C] E2E CRC-8H2F, DataID @0x3fac8=1f28c685e6f8b0195b643521e4f79c24";
+CM_ SG_ 958 RX_3BE_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 958 "[C] Functional RX (rxPdu#29). CanMon timeout=201 ticks, DEM=7, rep=1, enCond=1. E2E DataID@0x3fac8=1f28c685e6f8b0195b643521e4f79c24.";
+CM_ BO_ 1366 "[C] Functional RX (rxPdu#30). CanMon timeout=501 ticks, DEM=247, rep=1, enCond=1.";
+CM_ SG_ 1601 RX_641_CRC "[C] E2E CRC-8H2F, DataID @0x3fae0=47474747474747474747474747474747";
+CM_ SG_ 1601 RX_641_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 1601 "[C] Functional RX (rxPdu#31). CanMon timeout=501 ticks, DEM=283, rep=1, enCond=1. E2E DataID@0x3fae0=47474747474747474747474747474747.";
+CM_ SG_ 391 RX_187_CRC "[C] E2E CRC-8H2F, DataID @0x3faf8=7fed17c27ceb442101fadb154a6b2305";
+CM_ SG_ 391 RX_187_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 391 "[C] Functional RX (rxPdu#32). CanMon timeout=201 ticks, DEM=248, rep=1, enCond=1. E2E DataID@0x3faf8=7fed17c27ceb442101fadb154a6b2305.";
+CM_ BO_ 305 "[C] Functional RX (rxPdu#33). CanMon timeout=51 ticks, DEM=285, rep=1, enCond=1.";
+CM_ BO_ 913 "[C] Functional RX (rxPdu#34). CanMon timeout=201 ticks, DEM=249, rep=1, enCond=1.";
+CM_ BO_ 1313 "[C] Functional RX (rxPdu#35). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=0.";
+CM_ BO_ 1413 "[C] Functional RX (rxPdu#36). CanMon timeout=501 ticks, DEM=0, rep=255, enCond=0.";
+CM_ SG_ 261 RX_105_CRC "[C] E2E CRC-8H2F, DataID @0x3fb10=de0ea71dc383bd828ca20c7b4d3c5879";
+CM_ SG_ 261 RX_105_BZ "[C] E2E 4-bit alive counter 0..15";
+CM_ BO_ 261 "[C] Functional RX (rxPdu#37). CanMon timeout=501 ticks, DEM=286, rep=1, enCond=4. E2E DataID@0x3fb10=de0ea71dc383bd828ca20c7b4d3c5879.";
