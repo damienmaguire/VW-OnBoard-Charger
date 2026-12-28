@@ -31,15 +31,15 @@ def crc8_h2f(data_bytes_1_to_7, data_id_list, bz):
 | CAN ID | Dir (OBC1) | E2E Struct | `maxDelta` | 16-Byte `DataIDList[0..15]` (hex) | Bench E2E Required on OBC1? |
 | --- | :---: | :---: | :---: | --- | --- |
 | **`0x503`** (`HVK_01`) | **RX** | `0x08C054` | 3 | `ed d6 96 63 a5 12 d5 9a 1e 0d 24 cd 8c a6 2f 41` | **YES** (`0x154478` @ `0x0F39BC`) |
-| **`0x578`** (`BMS_DC_01`) | **RX** | **YES (`0x48`)** | `bit 12..13` **`BMS_Status_DCLS`**; **`bit 14..23` `BMS_DCLS_Spannung`** (`1 V/LSB`) used for PreCharge matching `[C]`/`[X]`; `bit 24..32` **`BMS_DCLS_MaxLadeStrom`** (`1 A/LSB`) `[X]`. |
+| **`0x578`** (`BMS_DC_01`) | **RX** | `0x08C00C` | 14 | `48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48` | **YES (CCS DC)** |
 | **`0x040`** (`Airbag_01`) | **RX** | `0x08BFC4` | 14 | `40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40` | **YES (if sent)** (`0x153F90` @ `0x0F394C`) |
-| **`0x1A555545`** (**`DCDC_HV_02_01`**) | **RX** | **YES (`0x08C024`)** | HV booster: `HVLB_IstSpannung_DCLS` bit 15 (`0.25 V/LSB`), `HVLB_IstModus` bit 29, `HVLB_IstStrom_HVHS` bit 32 (`0.25 A`, offset `-512`) `[X]`. |
+| **`0x1A555545`** (`DCDC_HV_02_01`) | **RX** | `0x08C024` | 14 | `c2 e1 d3 20 42 ce 68 05 a9 1b a3 cc e2 dd 14 08` | **YES (HV booster / CCS)** |
 | **`0x191`** (`BMS_01`) | **RX** | `0x08C084` *(OBC2)* | 14 | `74 7e 45 e8 3c d0 13 1f 4e 3a 88 0b 7d d2 6d ab` | **NO on OBC1** (`0xD1768`), **YES on OBC2** (`0x15461C`). *Still send valid CRC so code works on both!* |
 | **`0x12DD5490`** (OBC2) | **RX** | `0x08BE44` | 0 | `48 52 a7 e6 83 2b 8c fb 7b 64 58 50 bc b3 0f 9c` | Only in dual-OBC 22 kW setups |
 | **`0x53C`** (`HVLM_04`) | **TX** | `0x08BF04` | 1 | `8e f9 e1 2e 83 34 d0 f1 aa 2c bb 81 17 60 11 37` | OBC1 TX (`0x152F68`) *(OBC2 uses `0x08BDE4`)* |
 | **`0x564`** (`LAD_01`) | **TX** | `0x08BDFC` | 1 | `24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24` | OBC1 TX (`0x152778`) |
 | **`0x67E`** (`LAD_02`) | **TX** | `0x08BE14` | 1 | `25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25` | OBC1 TX (`0x1527F0`) |
-| **`0x12DD5491`** (**`HVLM_11`**) | **TX** | **YES (`0x08BF1C`)** | `HVLM_HVLB_SollSpannung_HVLS` bit 12 (`0.25 V/LSB`), `HVLM_HVLB_Status` bit 24, `HVLM_HVLB_SollModus` bit 36 `[X]`. Earlier EVSE present-voltage/current labels were inferences. Logged CRCs match firmware `[O]`. |
+| **`0x12DD5491`** (`HVLM_11`) | **TX** | `0x08BF1C` | 0 | `b1 44 37 ca b5 d6 0e a3 3b 16 a6 1a 23 1d 91 9c` | OBC1 TX (HV booster / CCS) |
 | **`0x12DD5493`** | **TX** | `0x08BE2C` | 14 | `74 7e 45 e8 3c d0 13 1f 4e 3a 88 0b 7d d2 6d ab` | OBC1 TX (`0x152868`) |
 
 **Verified CRC-8-H2F Self-Test Vectors (`BZ=0`, `bytes[1..7] = 00 00 00 00 00 00 00`):**

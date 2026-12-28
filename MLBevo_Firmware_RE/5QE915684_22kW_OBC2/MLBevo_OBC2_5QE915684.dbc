@@ -1,0 +1,558 @@
+VERSION "1.0"
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	SIG_VALTYPE_
+
+BS_:
+
+BU_: OBC2 OBC1_Bench Gateway_Bench
+
+BO_ 2463978640 LAD2_01: 8 OBC2
+ SG_ LAD2_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_IstModus : 12|3@1+ (1,0) [0|7] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Abregelung_Temperatur : 15|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Temperatur : 16|8@1+ (1,-40) [-40|213] "Unit_DegreCelsi"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_IstSpannung_HV : 24|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Fehlerstatus : 34|3@1+ (1,0) [0|7] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Spgfreiheit : 37|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Phasenumschaltung1 : 39|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Phasenumschaltung2 : 40|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Pfad1 : 41|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Pfad2 : 42|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Status_Pfad3 : 43|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ FW_Rsv_12DD5490_b44_20 : 44|20@1+ (1,0) [0|1048575] ""  OBC1_Bench,Gateway_Bench
+
+BO_ 2463978644 LAD2_02: 8 OBC2
+ SG_ LAD2_AC_Istspannung_L1 : 13|9@1+ (1,0) [0|509] "Unit_Volt"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_AC_Istspannung_L2 : 22|9@1+ (1,0) [0|509] "Unit_Volt"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_AC_Istspannung_L3 : 31|9@1+ (1,0) [0|509] "Unit_Volt"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_IstStrom_HV_Pfad1 : 40|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_IstStrom_HV_Pfad2 : 48|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_IstStrom_HV_Pfad3 : 56|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+
+BO_ 2463978645 LAD2_03: 8 OBC2
+ SG_ LAD2_AC_IstStrom_L1 : 12|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_AC_IstStrom_L2 : 22|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_AC_IstStrom_L3 : 32|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC1_Bench,Gateway_Bench
+
+BO_ 2549088454 KN_Ladegeraet_2: 8 OBC2
+ SG_ Ladegeraet_2_KompSchutz : 0|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ Ladegeraet_2_Abschaltstufe : 1|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ Ladegeraet_2_Transport_Mode : 2|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ Ladegeraet_2_Nachlauftyp : 4|4@1+ (1,0) [0|15] ""  OBC1_Bench,Gateway_Bench
+ SG_ Ladegeraet_2_SNI : 8|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ KN_Ladegeraet_2_ECUKnockOutTimer : 32|6@1+ (1,0) [0|62] "Unit_Minut"  OBC1_Bench,Gateway_Bench
+ SG_ KN_Ladegeraet_2_BusKnockOut : 38|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ KN_Ladegeraet_2_BusKnockOutTimer : 40|8@1+ (1,0) [0|254] ""  OBC1_Bench,Gateway_Bench
+ SG_ NM_Ladegeraet_2_Wakeup : 48|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ KN_Ladegeraet_2_ECUKnockOut : 56|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ NM_Ladegeraet_2_Lokalaktiv : 61|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ Ladegeraet2_KD_Fehler : 63|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+
+BO_ 2589283392 LAD2_KomponentenFehler_01: 8 OBC2
+ SG_ LAD2_KomponentenFehler_01 : 24|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_02 : 26|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_03 : 28|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_04 : 30|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_05 : 32|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_06 : 34|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_07 : 36|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_08 : 38|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_09 : 40|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_10 : 42|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_11 : 44|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_12 : 46|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_13 : 48|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_14 : 50|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_15 : 52|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_16 : 54|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_17 : 56|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_18 : 58|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_19 : 60|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_KomponentenFehler_20 : 62|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+
+BO_ 2589283493 LAD2_CALID_CVN: 8 OBC2
+ SG_ LAD2_CALID_CVN_MUX M : 0|2@1+ (1,0) [0|3] "Unit_None"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CVN_VLD : 7|1@1+ (1,0) [0|1] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_01 m0 : 8|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_05 m1 : 8|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_09 m2 : 8|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_13 m3 : 8|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_02 m0 : 16|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_06 m1 : 16|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_10 m2 : 16|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_14 m3 : 16|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_03 m0 : 24|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_07 m1 : 24|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_11 m2 : 24|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_15 m3 : 24|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_04 m0 : 32|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_08 m1 : 32|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_12 m2 : 32|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CALID_Index_16 m3 : 32|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CVN_Byte_1 m0 : 40|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CVN_Byte_2 m1 : 40|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CVN_Byte_3 m2 : 40|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_CVN_Byte_4 m3 : 40|8@1+ (1,0) [0|255] ""  OBC1_Bench,Gateway_Bench
+
+BO_ 2589283688 LAD2_Version: 8 OBC2
+ SG_ LAD2_Version : 0|2@1+ (1,0) [0|3] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Version_MUX M : 6|2@1+ (1,0) [0|3] "Unit_None"  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Version_Index_01 m0 : 8|5@1+ (1,0) [0|31] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Version_Index_02 m1 : 8|5@1+ (1,0) [0|31] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Version_Index_03 m2 : 8|5@1+ (1,0) [0|31] ""  OBC1_Bench,Gateway_Bench
+ SG_ LAD2_Version_Index_04 m3 : 8|5@1+ (1,0) [0|31] ""  OBC1_Bench,Gateway_Bench
+
+BO_ 64 Airbag_01: 8 Gateway_Bench
+ SG_ Airbag_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ Airbag_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ AB_RGS_Anst : 12|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ AB_Front_Crash : 16|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Heck_Crash : 17|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_SF_Crash : 18|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_SB_Crash : 19|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Rollover_Crash : 20|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Crash_Int : 21|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ AB_Lampe : 24|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Deaktiviert : 25|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_VB_deaktiviert : 26|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Systemfehler : 27|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Diagnose : 28|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Stellgliedtest : 29|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Erh_Auf_VB : 30|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ AB_Gurtwarn_VF : 32|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Gurtwarn_VB : 33|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Anzeige_Fussg : 34|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ AB_Texte_AKS : 36|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ FW_Rsv_40_b38_1 : 38|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_MKB_gueltig : 39|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_MKB_Anforderung : 40|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Versorgungsspannung : 41|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ AB_Deaktivierung_HV : 42|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ AB_EDR_Trigger : 45|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ AB_Belegung_VF : 47|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ FW_Rsv_40_b49_4 : 49|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ SC_Masterzeit_Offset : 53|2@1+ (5.08,0) [0|15.24] "Unit_Secon"  OBC2
+ SG_ SC_LowSpeedCrashErkannt : 55|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ SC_Masterzeit : 57|7@1+ (0.04,0) [0|5.04] "Unit_Secon"  OBC2
+
+BO_ 168 Motor_12: 8 Gateway_Bench
+ SG_ Motor_12_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ Motor_12_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ MO_Mom_neg_verfuegbar : 12|9@1+ (1,-509) [-509|0] ""  OBC2
+ SG_ MO_Mom_Begr_stat : 21|9@1+ (1,0) [0|509] ""  OBC2
+ SG_ MO_Mom_Begr_dyn : 30|10@1+ (1,-509) [-509|509] ""  OBC2
+ SG_ MO_Momentenintegral_02 : 40|7@1+ (1,0) [0|100] "Unit_PerCent"  OBC2
+ SG_ MO_QBit_Drehzahl_01 : 47|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ MO_Drehzahl_01 : 48|16@1+ (0.25,0) [0|16383] "Unit_MinutInver"  OBC2
+
+BO_ 253 ESP_21: 8 Gateway_Bench
+ SG_ ESP_21_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ ESP_21_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ BR_Eingriffsmoment : 12|10@1+ (1,-509) [-509|509] ""  OBC2
+ SG_ FW_Rsv_FD_b22_1 : 22|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ESP_Diagnose : 23|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESC_v_Signal_Qualifier_High_Low : 24|3@1+ (1.0,0.0) [0.0|7] ""  OBC2
+ SG_ FW_Rsv_FD_b27_1 : 27|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ESP_Vorsteuerung : 28|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ FW_Rsv_FD_b29_1 : 29|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ OBD_Schlechtweg : 30|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ OBD_QBit_Schlechtweg : 31|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESP_v_Signal : 32|16@1+ (0.01,0) [0.0|655.32] "Unit_KiloMeterPerHour"  OBC2
+ SG_ ASR_Tastung_passiv : 48|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESP_Tastung_passiv : 49|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESP_Systemstatus : 50|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ASR_Schalteingriff : 51|2@1+ (1.0,0.0) [0.0|3] ""  OBC2
+ SG_ FW_Rsv_FD_b53_2 : 53|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ ESP_QBit_v_Signal : 55|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ABS_Bremsung : 56|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ASR_Anf : 57|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ MSR_Anf : 58|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ EBV_Eingriff : 59|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ EDS_Eingriff : 60|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESP_Eingriff : 61|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESP_ASP : 62|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ ESC_Neutralschaltung : 63|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+
+BO_ 401 BMS_01: 8 Gateway_Bench
+ SG_ BMS_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ BMS_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ BMS_IstStrom_02 : 12|12@1+ (1,-2047) [-2047|2046] "Unit_Amper"  OBC2
+ SG_ BMS_IstSpannung : 24|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  OBC2
+ SG_ BMS_Spannung_ZwKr : 36|11@1+ (0.5,0) [0|1022.5] "Unit_Volt"  OBC2
+ SG_ BMS_SOC_HiRes : 47|11@1+ (0.05,0) [0|100] "Unit_PerCent"  OBC2
+ SG_ BMS_IstStrom_02_OffsetVZ : 58|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ FW_Rsv_191_b59_1 : 59|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ BMS_IstStrom_02_Offset : 60|4@1+ (0.0625,0) [0|0.9375] "Unit_Amper"  OBC2
+
+BO_ 686 DCDC_01: 8 Gateway_Bench
+ SG_ DCDC_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ DCDC_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ DC_IstSpannung_HV : 12|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  OBC2
+ SG_ DC_IstStrom_HV_02 : 24|10@1+ (0.4,-204) [-204|204] "Unit_Amper"  OBC2
+ SG_ DC_IstStrom_NV : 34|10@1+ (1,-511) [-511|510] "Unit_Amper"  OBC2
+ SG_ FW_Rsv_2AE_b44_12 : 44|12@1+ (1,0) [0|4095] ""  OBC2
+ SG_ DC_IstSpannung_NV : 56|8@1+ (0.1,0) [0|25.3] "Unit_Volt"  OBC2
+
+BO_ 689 MSG_TME_02: 8 Gateway_Bench
+ SG_ TME_PlanAntw_Zaehler : 19|4@1+ (1,0) [0|13] "Unit_None"  OBC2
+
+BO_ 913 OBD_01: 8 Gateway_Bench
+ SG_ OBD_Sperrung_IUMPR : 58|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ OBD_Minimum_Trip : 60|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ OBD_Driving_Cycle : 61|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ OBD_Warm_Up_Cycle : 62|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ OBD_Normed_Trip : 63|1@1+ (1,0) [0|1] ""  OBC2
+
+BO_ 925 BMS_03: 8 Gateway_Bench
+ SG_ BMS_Max_LadeSpannung : 12|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC2
+
+BO_ 960 Klemmen_Status_01: 4 Gateway_Bench
+ SG_ Klemmen_Status_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ Klemmen_Status_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ RSt_Fahrerhinweise : 12|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ ZAS_Kl_S : 16|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ZAS_Kl_15 : 17|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ZAS_Kl_X : 18|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ZAS_Kl_50_Startanforderung : 19|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ BCM_Remotestart_Betrieb : 20|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ ZAS_Kl_Infotainment : 21|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ BCM_Remotestart_KL15_Anf : 22|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ BCM_Remotestart_MO_Start : 23|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Warn_P1_ZST_def : 24|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Warn_P2_ZST_def : 25|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Fahrerhinweis_1 : 26|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Fahrerhinweis_2 : 27|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ BCM_Ausparken_Betrieb : 28|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Fahrerhinweis_4 : 29|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Fahrerhinweis_5 : 30|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ KST_Fahrerhinweis_6 : 31|1@1+ (1,0) [0|1] ""  OBC2
+
+BO_ 1283 HVK_01: 8 Gateway_Bench
+ SG_ HVK_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ HVK_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ HVK_Istmodus_Anf : 12|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ HVK_TN1_Sollmodus : 13|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ FW_Rsv_503_b15_1 : 15|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ HVK_MO_EmSollzustand : 16|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ HVK_BMS_Sollmodus : 24|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ HVK_DCDC_Sollmodus : 27|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ HVK_EKK_Sollmodus : 30|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ HVK_HVPTC_Sollmodus : 33|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ HVK_HVLM_Sollmodus : 36|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ HVK_HV_Netz_Warnungen : 39|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ HV_Bordnetz_aktiv : 41|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ HV_Bordnetz_Fehler : 42|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ HVK_Gesamtst_Spgfreiheit : 43|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ HVK_AktiveEntladung_Anf : 45|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ FW_Rsv_503_b46_4 : 46|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ HVK_Iso_Messung_Start : 50|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ FW_Rsv_503_b53_1 : 53|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ FW_Rsv_503_b54_8 : 54|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ HVK_DCDC_EKK_Sollmodus : 62|2@1+ (1,0) [0|3] ""  OBC2
+
+BO_ 1380 LAD_01: 8 OBC1_Bench
+ SG_ LAD_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ LAD_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ LAD_IstModus : 12|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ LAD_AC_Istspannung : 15|9@1+ (1,0) [0|509] "Unit_Volt"  OBC2
+ SG_ LAD_IstSpannung_HV : 24|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC2
+ SG_ LAD_IstStrom_HV : 34|10@1+ (0.2,-102) [-102|102.2] "Unit_Amper"  OBC2
+ SG_ LAD_Status_Spgfreiheit : 44|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ FW_Rsv_564_b46_2 : 46|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ LAD_Temperatur : 48|8@1+ (1,-40) [-40|213] "Unit_DegreCelsi"  OBC2
+ SG_ LAD_Verlustleistung : 56|8@1+ (20,0) [0|5060] "Unit_Watt"  OBC2
+
+BO_ 1413 Systeminfo_01: 8 Gateway_Bench
+ SG_ SI_NWDF : 10|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ SI_NWDF_gueltig : 11|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ SI_BUS_03 : 18|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ SI_BUS_04 : 19|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ SI_BUS_06 : 21|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ SI_BUS_10 : 25|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+
+BO_ 1601 Motor_Code_01: 8 Gateway_Bench
+ SG_ Motor_Code_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ Motor_Code_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ MO_Faktor_Momente_02 : 12|2@1+ (1,0) [1|3] "Unit_NewtoMeter"  OBC2
+ SG_ MO_Hybridfahrzeug : 14|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ MO_Code : 16|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ MO_Getriebe_Code : 24|6@1+ (1,0) [0|63] ""  OBC2
+ SG_ MO_StartStopp_Codiert : 30|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ MO_Anzeige_StSt_gueltig : 31|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ MO_Anzahl_Zyl : 32|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ MO_Kraftstoffart : 36|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ MO_Hubraum : 40|7@1+ (0.1,0) [0|12.7] "Unit_Liter"  OBC2
+ SG_ MO_Ansaugsystem : 47|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ MO_Leistung : 48|9@1+ (1,0) [0|511] "Unit_KiloWatt"  OBC2
+ SG_ MO_OBD_Typ : 57|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ MO_DPF_verbaut : 59|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ TSK_Codierung : 60|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ FW_Rsv_641_b63_1 : 63|1@1+ (1,0) [0|1] ""  OBC2
+
+BO_ 1635 NVEM_02: 8 Gateway_Bench
+ SG_ BEM_02_Abschaltstufen : 0|3@1+ (1,0) [0|7] ""  OBC2
+ SG_ BEM_UBDM : 40|8@1+ (0.05,5) [5.05|17.7] "Unit_Volt"  OBC2
+
+BO_ 1714 Diagnose_01: 8 Gateway_Bench
+ SG_ DGN_Verlernzaehler : 0|8@1+ (1,0) [0|254] ""  OBC2
+ SG_ KBI_Kilometerstand : 8|20@1+ (1,0) [0|1048573] "Unit_KiloMeter"  OBC2
+ SG_ UH_Jahr : 28|7@1+ (1,2000) [2000|2127] "Unit_Year"  OBC2
+ SG_ UH_Monat : 35|4@1+ (1,0) [1|12] "Unit_Month"  OBC2
+ SG_ UH_Tag : 39|5@1+ (1,0) [1|31] "Unit_Day"  OBC2
+ SG_ UH_Stunde : 44|5@1+ (1,0) [0|23] "Unit_Hours"  OBC2
+ SG_ UH_Minute : 49|6@1+ (1,0) [0|59] "Unit_Minut"  OBC2
+ SG_ UH_Sekunde : 55|6@1+ (1,0) [0|59] "Unit_Secon"  OBC2
+ SG_ Kombi_02_alt : 62|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+ SG_ Uhrzeit_01_alt : 63|1@1+ (1.0,0.0) [0.0|1] ""  OBC2
+
+BO_ 2463978642 LAD_04: 8 OBC1_Bench
+ SG_ LAD_SollStrom_HV_Pfad1 : 40|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC2
+ SG_ LAD_SollStrom_HV_Pfad2 : 48|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC2
+ SG_ LAD_SollStrom_HV_Pfad3 : 56|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  OBC2
+
+BO_ 2463978643 LAD_05: 8 OBC1_Bench
+ SG_ LAD_05_CRC : 0|8@1+ (1,0) [0|255] ""  OBC2
+ SG_ LAD_05_BZ : 8|4@1+ (1,0) [0|15] ""  OBC2
+ SG_ LAD_AC_MaxStrom_L1 : 12|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC2
+ SG_ LAD_AC_MaxStrom_L2 : 22|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC2
+ SG_ LAD_AC_MaxStrom_L3 : 32|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  OBC2
+ SG_ LAD_Freigabe_LAD2 : 42|1@1+ (1,0) [0|1] ""  OBC2
+ SG_ LAD_Max_LadeSpannung_LAD2 : 43|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC2
+ SG_ FW_Rsv_12DD5493_b53_11 : 53|11@1+ (1,0) [0|2047] ""  OBC2
+
+BO_ 2527679979 BMS_09: 8 Gateway_Bench
+ SG_ BMS_HV_Auszeit_Status : 21|2@1+ (1,0) [0|3] ""  OBC2
+ SG_ BMS_HV_Auszeit : 23|9@1+ (4,0) [0|2036] "Unit_Minut"  OBC2
+
+BO_ 2589283656 ORU_01: 8 Gateway_Bench
+ SG_ ORU_Status : 61|3@1+ (1,0) [0|7] ""  OBC2
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 2463978640 100;
+BA_ "GenMsgCycleTime" BO_ 2463978644 100;
+BA_ "GenMsgCycleTime" BO_ 2463978645 100;
+BA_ "GenMsgCycleTime" BO_ 2549088454 500;
+BA_ "GenMsgCycleTime" BO_ 2589283392 500;
+BA_ "GenMsgCycleTime" BO_ 2589283493 1000;
+BA_ "GenMsgCycleTime" BO_ 2589283688 1000;
+CM_ SG_ 2463978640 FW_Rsv_12DD5490_b44_20 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 64 FW_Rsv_40_b38_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 64 FW_Rsv_40_b49_4 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 253 FW_Rsv_FD_b22_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 253 FW_Rsv_FD_b27_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 253 FW_Rsv_FD_b29_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 253 FW_Rsv_FD_b53_2 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 401 FW_Rsv_191_b59_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 686 FW_Rsv_2AE_b44_12 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1283 FW_Rsv_503_b15_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1283 FW_Rsv_503_b46_4 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1283 FW_Rsv_503_b53_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1283 FW_Rsv_503_b54_8 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1380 FW_Rsv_564_b46_2 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 1601 FW_Rsv_641_b63_1 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ SG_ 2463978643 FW_Rsv_12DD5493_b53_11 "[C] Firmware Com signal (E2E/reserved padding not defined in KMatrix)";
+CM_ BO_ 2463978640 "[C] OBC2 primary status frame (LAD2_01, 100ms, E2E CRC-8 poly 0x2F DataID=48 52 A7 E6 83 2B 8C FB 7B 64 58 50 BC B3 0F 9C)";
+CM_ BO_ 2463978642 "[C] OBC1->OBC2 per-phase HV current targets (LAD_04, 100ms, NO E2E CRC)";
+CM_ BO_ 2463978643 "[C] OBC1->OBC2 master enable, max HV voltage & AC current limits (LAD_05, 100ms, E2E CRC-8 poly 0x2F DataID=74 7E 45 E8 3C D0 13 1F 4E 3A 88 0B 7D D2 6D AB)";
+VAL_ 2463978640 LAD2_IstModus 0 "Standby" 1 "AC_Netzladung" 4 "PreCharge_aktiv" 5 "Fehler" 7 "Init" ;
+VAL_ 2463978640 LAD2_Abregelung_Temperatur 0 "inaktiv" 1 "aktiv" ;
+VAL_ 2463978640 LAD2_Temperatur 254 "Init" 255 "Fehler" ;
+VAL_ 2463978640 LAD2_IstSpannung_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978640 LAD2_Fehlerstatus 0 "Komponente_IO" 2 "Eingeschr_KompFkt_AC_Lad_NIO" 3 "Eingeschr_KompFkt_Interlock" 4 "Eingeschr_KompFkt_KS_aktiv" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 2463978640 LAD2_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 2463978640 LAD2_Status_Phasenumschaltung1 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Phasenumschaltung2 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Pfad1 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Pfad2 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Pfad3 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978644 LAD2_AC_Istspannung_L1 510 "Init" 511 "Fehler" ;
+VAL_ 2463978644 LAD2_AC_Istspannung_L2 510 "Init" 511 "Fehler" ;
+VAL_ 2463978644 LAD2_AC_Istspannung_L3 510 "Init" 511 "Fehler" ;
+VAL_ 2463978644 LAD2_IstStrom_HV_Pfad1 254 "Init" 255 "Fehler" ;
+VAL_ 2463978644 LAD2_IstStrom_HV_Pfad2 254 "Init" 255 "Fehler" ;
+VAL_ 2463978644 LAD2_IstStrom_HV_Pfad3 254 "Init" 255 "Fehler" ;
+VAL_ 2463978645 LAD2_AC_IstStrom_L1 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978645 LAD2_AC_IstStrom_L2 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978645 LAD2_AC_IstStrom_L3 1022 "Init" 1023 "Fehler" ;
+VAL_ 2549088454 Ladegeraet_2_KompSchutz 0 "inaktiv" 1 "aktiv" ;
+VAL_ 2549088454 Ladegeraet_2_Abschaltstufe 0 "keine_Einschraenkung" 1 "Funktionseinschraenkung" ;
+VAL_ 2549088454 Ladegeraet_2_Transport_Mode 0 "keine_Einschraenkung" 1 "Funktionseinschraenkung" ;
+VAL_ 2549088454 Ladegeraet_2_Nachlauftyp 0 "Komm_bei_KL15_EIN" 1 "Komm_nach_KL15_AUS" 2 "Komm_bei_KL15_AUS" ;
+VAL_ 2549088454 Ladegeraet_2_SNI 198 "Ladegeraet_2" ;
+VAL_ 2549088454 KN_Ladegeraet_2_ECUKnockOutTimer 63 "ECUKnockOut_deaktiviert" ;
+VAL_ 2549088454 KN_Ladegeraet_2_BusKnockOut 0 "Funktion_nicht_ausgeloest" 1 "Veto_aktiv" 2 "Funktion_ausgeloest" 3 "Funktion_deaktiviert" ;
+VAL_ 2549088454 KN_Ladegeraet_2_BusKnockOutTimer 255 "BusKnockOut_deaktiviert" ;
+VAL_ 2549088454 NM_Ladegeraet_2_Wakeup 0 "Peripherie_Wakeup__Ursache_nicht_bekannt" 1 "Bus_Wakeup" 2 "KL15_HW" ;
+VAL_ 2549088454 KN_Ladegeraet_2_ECUKnockOut 0 "Funktion_nicht_ausgeloest" 1 "Veto_war_aktiv" 2 "Funktion_ausgeloest" 3 "Funktion_deaktiviert" ;
+VAL_ 2549088454 NM_Ladegeraet_2_Lokalaktiv 0 "war_nicht_lokal_aktiv" 1 "war_lokal_aktiv" ;
+VAL_ 2549088454 Ladegeraet2_KD_Fehler 0 "kein_KD_Fehler" 1 "KD_Fehler" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_01 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_02 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_03 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_04 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_05 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_06 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_07 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_08 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_09 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_10 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_11 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_12 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_13 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_14 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_15 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_16 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_17 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_18 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_19 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 2589283392 LAD2_KomponentenFehler_20 0 "TestComplete_PASS" 1 "TestComplete_FAIL" 2 "TestNotComplete_PASS" ;
+VAL_ 64 AB_RGS_Anst 4 "aktiv_Niveau_1" 5 "aktiv_Niveau_2" 6 "aktiv_Niveau_3" 7 "aktiv_Niveau_4" 8 "deaktiviert" ;
+VAL_ 64 AB_Front_Crash 0 "kein_Front_Crash" 1 "Front_Crash" ;
+VAL_ 64 AB_Heck_Crash 0 "kein_Heck_Crash" 1 "Heck_Crash" ;
+VAL_ 64 AB_SF_Crash 0 "kein_Seiten_Crash_Fahrer" 1 "Seiten_Crash_Fahrer" ;
+VAL_ 64 AB_SB_Crash 0 "kein_Seiten_Crash_Beifahrer" 1 "Seiten_Crash_Beifahrer" ;
+VAL_ 64 AB_Rollover_Crash 0 "kein_Rollover" 1 "Rollover" ;
+VAL_ 64 AB_Crash_Int 0 "kein_Crash" 1 "Crash_Intensitaet_1" 2 "Crash_Intensitaet_2_(nur_Stellgliedtest_MLB_B8)" 3 "Crash_Intensitaet_2_(nur_D4_C7_Colorado_NF_PAG__Crash_im_MLB_B8)" 4 "Crash_Intensitaet_3_(alt_VW/AUDI__Stellgliedtest_MLB_B8)" 5 "Crash_Intensitaet_3_(alt_PAG)" 7 "Crash_Intensitaet_3" ;
+VAL_ 64 AB_Lampe 0 "Aus" 1 "Ein" ;
+VAL_ 64 AB_Deaktiviert 0 "aktiv" 1 "deaktiviert" ;
+VAL_ 64 AB_VB_deaktiviert 0 "Beifahrerairbag_aktiv" 1 "Beifahrerairbag_deaktiviert" ;
+VAL_ 64 AB_Systemfehler 0 "kein_Fehler" 1 "Airbag_Systemfehler" ;
+VAL_ 64 AB_Diagnose 0 "nicht_in_Diagnose" 1 "in_Diagnose" ;
+VAL_ 64 AB_Stellgliedtest 0 "nicht_im_Stellgliedtest" 1 "Airbag_im_Stellgliedtest" ;
+VAL_ 64 AB_Erh_Auf_VB 0 "keine_Anzeige" 1 "Beifahrerairbag_deaktiviert" 2 "Beifahrerairbag_aktiviert" 3 "nicht_definiert" ;
+VAL_ 64 AB_Gurtwarn_VF 0 "keine_Warnung" 1 "Gurtwarnung_ausloesen" ;
+VAL_ 64 AB_Gurtwarn_VB 0 "keine_Warnung" 1 "Gurtwarnung_ausloesen" ;
+VAL_ 64 AB_Anzeige_Fussg 0 "keine_FSG_Aktion_ausgeloest" 1 "Motorhaube_offen" 2 "Systemfehler" ;
+VAL_ 64 AB_Texte_AKS 0 "keine_AKS_Ausloesung" 1 "AKS_ausgeloest" 2 "AKS_Systemfehler" ;
+VAL_ 64 AB_MKB_gueltig 0 "Multikollisionsbremsung_nicht_freigeschaltet" 1 "Multikollisionsbremsung_freigeschaltet" ;
+VAL_ 64 AB_MKB_Anforderung 0 "Multikollisionsbremsung_nicht_angefordert" 1 "Multikollisionsbremsung_angefordert" ;
+VAL_ 64 AB_Versorgungsspannung 0 "plausibel" 1 "unplausibel" ;
+VAL_ 64 AB_Deaktivierung_HV 0 "keine_Deaktivierung" 1 "Deaktivierung_1" 2 "Deaktivierung_2" 3 "Deaktivierung_3" 4 "Deaktivierung_4" 5 "Deaktivierung_5" 6 "Deaktivierung_6" 7 "Fehler" ;
+VAL_ 64 AB_EDR_Trigger 0 "No_Event" 1 "Start_Event" 2 "NonDeployment_Event" 3 "Deployment_Event" ;
+VAL_ 64 AB_Belegung_VF 0 "nicht_verfuegbar" 1 "Fehler" 2 "nicht_belegt" 3 "belegt" ;
+VAL_ 64 SC_LowSpeedCrashErkannt 0 "kein_Crash_erkannt" 1 "Crash_Frontbereich_erkannt" 2 "Crash_Heckbereich_erkannt" 3 "Crash_Front_und_Heckbereich_erkannt" ;
+VAL_ 64 SC_Masterzeit 127 "Init" ;
+VAL_ 168 MO_Mom_neg_verfuegbar 510 "Init" 511 "Fehler" ;
+VAL_ 168 MO_Mom_Begr_stat 510 "Init" ;
+VAL_ 168 MO_Mom_Begr_dyn 1022 "Init" ;
+VAL_ 168 MO_QBit_Drehzahl_01 0 "gueltiger_Wert" 1 "Ersatz_Init_oder_Fehlerwert" ;
+VAL_ 253 BR_Eingriffsmoment 1022 "Init" 1023 "Fehler" ;
+VAL_ 253 ESP_Diagnose 0 "ESP_nicht_in_Diagnose" 1 "ESP_in_Diagnose" ;
+VAL_ 253 ESC_v_Signal_Qualifier_High_Low 0 "Gueteschwelle_kleiner_1kmh" 1 "Gueteschwelle_kleiner_3kmh" 2 "Gueteschwelle_kleiner_5kmh" 3 "Gueteschwelle_kleiner_10kmh" 4 "Gueteschwelle_kleiner_20kmh" 5 "Gueteschwelle_groessergleich_20kmh" 6 "Init" 7 "Fehler" ;
+VAL_ 253 ESP_Vorsteuerung 0 "keine_Vorsteuerung_aktiv" 1 "Vorsteuerung_aktiv" ;
+VAL_ 253 OBD_Schlechtweg 0 "kein_Schlechtweg_erkannt" 1 "Schlechtweg_erkannt" ;
+VAL_ 253 OBD_QBit_Schlechtweg 0 "gueltiger_Wert" 1 "Ersatz_Init_oder_Fehlerwert" ;
+VAL_ 253 ESP_v_Signal 65533 "Unterspannung" 65534 "Init" 65535 "Fehler" ;
+VAL_ 253 ASR_Tastung_passiv 0 "ASR_aktiviert" 1 "ASR_passiv_getastet_oder_Schwellen_geaendert" ;
+VAL_ 253 ESP_Tastung_passiv 0 "ESP_aktiviert" 1 "ESP_passiv_getastet_oder_Schwellen_geaendert" ;
+VAL_ 253 ESP_Systemstatus 0 "iO" 1 "Fehler" ;
+VAL_ 253 ASR_Schalteingriff 0 "keine_Anforderung" 1 "ASR_Schaltkennfeld" 2 "Rueckschaltung" 3 "Schaltverbot" ;
+VAL_ 253 ESP_QBit_v_Signal 0 "gueltiger_Wert" 1 "Ersatz_Init_oder_Fehlerwert" ;
+VAL_ 253 ABS_Bremsung 0 "keine_ABS_Regelung" 1 "ABS_Regelung_aktiv" ;
+VAL_ 253 ASR_Anf 0 "keine_Anforderung" 1 "ASR_Anforderung" ;
+VAL_ 253 MSR_Anf 0 "keine Anfoderung" 1 "MSR-Anforderung" ;
+VAL_ 253 EBV_Eingriff 0 "kein_EBV_Eingriff" 1 "EBV_Eingriff" ;
+VAL_ 253 EDS_Eingriff 0 "kein_EDS_Eingriff" 1 "EDS_Eingriff" ;
+VAL_ 253 ESP_Eingriff 0 "kein_ESP_Eingriff" 1 "ESP_Eingriff_aktiv" ;
+VAL_ 253 ESP_ASP 0 "inaktiv" 1 "aktiv" ;
+VAL_ 253 ESC_Neutralschaltung 0 "keine_Anforderung" 1 "Neutralschaltung_angefordert" ;
+VAL_ 401 BMS_IstStrom_02 4094 "Init" 4095 "Fehler" ;
+VAL_ 401 BMS_IstSpannung 4094 "Init" 4095 "Fehler" ;
+VAL_ 401 BMS_Spannung_ZwKr 2046 "Init" 2047 "Fehler" ;
+VAL_ 401 BMS_SOC_HiRes 2046 "Init" 2047 "Fehler" ;
+VAL_ 401 BMS_IstStrom_02_OffsetVZ 0 "Minus" 1 "Plus" ;
+VAL_ 686 DC_IstSpannung_HV 4094 "Init" 4095 "Fehler" ;
+VAL_ 686 DC_IstStrom_HV_02 1022 "Init" 1023 "Fehler" ;
+VAL_ 686 DC_IstStrom_NV 1022 "Init" 1023 "Fehler" ;
+VAL_ 686 DC_IstSpannung_NV 254 "Init" 255 "Fehler" ;
+VAL_ 689 TME_PlanAntw_Zaehler 14 "Init" 15 "Fehler" ;
+VAL_ 913 OBD_Sperrung_IUMPR 0 "IUMPR_Berechnung_freigegeben" 1 "IUMPR_Berechnung_gesperrt" ;
+VAL_ 913 OBD_Minimum_Trip 0 "kein_Min_Normed_Trip" 1 "Min_Normed_Trip" ;
+VAL_ 913 OBD_Driving_Cycle 0 "kein Driving Cycle erkannt" 1 "DC erkannt" ;
+VAL_ 913 OBD_Warm_Up_Cycle 0 "kein Warm Up Cycle erkannt" 1 "Warm Up Cycle erkannt" ;
+VAL_ 913 OBD_Normed_Trip 0 "kein Normed Trip" 1 "Normed Trip erfüllt" ;
+VAL_ 925 BMS_Max_LadeSpannung 1022 "Init" 1023 "Fehler" ;
+VAL_ 960 RSt_Fahrerhinweise 0 "Init" 1 "Fahreruebernahme_Hinweis_ZAT_Automat_ohne_Gong" 2 "Fahreruebernahme_Hinweis_ZAT_Automat_mit_Gong" 3 "Fahreruebernahme_Hinweis_ZAT_Handschalter_ohne_Gong" 4 "Fahreruebernahme_Hinweis_ZAT_Handschalter_mit_Gong" 5 "Fahreruebernahme_Hinweis_ZAS_Automat_ohne_Gong" 6 "Fahreruebernahme_Hinweis_ZAS_Automat_mit_Gong" 7 "Fahreruebernahme_Hinweis_ZAS_Handschalter_ohne_Gong" 8 "Fahreruebernahme_Hinweis_ZAS_Handschalter_mit_Gong" 9 "RemoteStart_aktiv_ohne_Gong" 10 "RemoteStart_aktiv_mit_Gong" 11 "void" 12 "void" 13 "void" 14 "void" 15 "void" ;
+VAL_ 960 ZAS_Kl_S 0 "aus" 1 "S_Kontakt_ein" ;
+VAL_ 960 ZAS_Kl_15 0 "aus" 1 "ein" ;
+VAL_ 960 ZAS_Kl_X 0 "aus" 1 "ein" ;
+VAL_ 960 ZAS_Kl_50_Startanforderung 0 "aus" 1 "KL50_ein_Startwunsch_Fahrer" ;
+VAL_ 960 BCM_Remotestart_Betrieb 0 "kein_RS_Betrieb" 1 "RS_Betrieb" ;
+VAL_ 960 ZAS_Kl_Infotainment 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 BCM_Remotestart_KL15_Anf 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 BCM_Remotestart_MO_Start 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 960 KST_Warn_P1_ZST_def 0 "nicht_defekt" 1 "defekt" ;
+VAL_ 960 KST_Warn_P2_ZST_def 0 "nicht_defekt" 1 "defekt" ;
+VAL_ 960 KST_Fahrerhinweis_1 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_2 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 BCM_Ausparken_Betrieb 0 "kein_Betrieb" 1 "Ausparkvorgang_aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_4 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_5 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_6 0 "inaktiv" 1 "aktiv" ;
+VAL_ 1283 HVK_Istmodus_Anf 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 1283 HVK_TN1_Sollmodus 0 "HV_Off" 1 "HV_On" 2 "reserviert" 3 "Initialisierung" ;
+VAL_ 1283 HVK_MO_EmSollzustand 0 "HvOff" 1 "HvStbyReq" 2 "HvStbyWait" 3 "HvBattOnReq" 4 "HvBattOnWait" 10 "HvOnIdle" 18 "HvOnDrvReq" 19 "HvOnDrvWait" 20 "HvOnDrvRdy" 28 "HvStepUpReq" 29 "HvStepUpWait" 30 "HvStepUp" 38 "HvStepDownReq" 39 "HvStepDownWait" 40 "HvStepDown" 46 "HvAcChPreReq" 47 "HvAcChPreWait" 48 "HvAcChReq" 49 "HvAcChWait" 50 "HvAcCh" 56 "HvDcChPreReq" 57 "HvDcChPreWait" 58 "HvDcChReq" 59 "HvDcChWait" 60 "HvDcCh" 67 "HvChOffReq" 68 "HvChOffWait" 69 "HvOnIdleReq" 70 "HvOnIdleWait" 96 "HvCpntOffReq" 97 "HvCpntOffWait" 98 "HvBattOffReq" 99 "HvBattOffWait" 109 "HvDcDcFailOffReq" 110 "HvDcDcFail" 119 "HvElmOffReq" 120 "HvElmOff" 126 "HvFailCpntOffReq" 127 "HvFailCpntOffWait" 128 "HvFailBattOffReq" 129 "HvFailBattOffWait" 130 "HvFailBattOff" 138 "HvFailUCtlReq" 139 "HvFailUCtlWait" 140 "HvFailUCtl" 150 "HvEmgcyOff" 255 "Init" ;
+VAL_ 1283 HVK_BMS_Sollmodus 0 "HV_Off" 1 "HV_On" 3 "AC_Laden_erw" 4 "AC_Laden" 6 "DC_Laden" 7 "Init" ;
+VAL_ 1283 HVK_DCDC_Sollmodus 0 "Standby" 1 "HV_On_Vorladen" 2 "Tiefsetzen" 3 "Hochsetzen" 4 "Pruefpuls_12V" 7 "Initialisierung" ;
+VAL_ 1283 HVK_EKK_Sollmodus 0 "Keine_Freigabe" 1 "Freigabe" 2 "Freigabe_ausgesetzt" 7 "Init" ;
+VAL_ 1283 HVK_HVPTC_Sollmodus 0 "Keine_Freigabe" 1 "Freigabe" 2 "Freigabe_ausgesetzt" 7 "Init" ;
+VAL_ 1283 HVK_HVLM_Sollmodus 0 "keine_Freigabe" 1 "Freigabe_Lademanager" 7 "Init" ;
+VAL_ 1283 HVK_HV_Netz_Warnungen 0 "Keine_Warnung" 1 "Warntext_HV_Netz_Anf" 2 "Fehlertext_HV_Netz_Anf" 3 "Warnung_Kein_Wiederstart_moeglich" ;
+VAL_ 1283 HV_Bordnetz_aktiv 0 "inaktiv" 1 "aktiv" ;
+VAL_ 1283 HV_Bordnetz_Fehler 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 1283 HVK_Gesamtst_Spgfreiheit 0 "Funktion_Init__ohne_Funktion" 1 "HV_System_spannungsfrei" 2 "HV_System_nicht_spannungsfrei" 3 "Fehler" ;
+VAL_ 1283 HVK_AktiveEntladung_Anf 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 1283 HVK_Iso_Messung_Start 0 "keine_Messung" 1 "Messung_HV_Netz_1" 2 "Messung_HV_Netz_2" 4 "deaktiviert" ;
+VAL_ 1283 HVK_DCDC_EKK_Sollmodus 0 "aus" 1 "ein" 2 "reserviert" 3 "Init" ;
+VAL_ 1380 LAD_IstModus 0 "Standby" 1 "AC_Netzladung" 3 "DC_Netzladung" 4 "PreCharge_aktiv" 5 "Fehler" 7 "Init" ;
+VAL_ 1380 LAD_AC_Istspannung 510 "Init" 511 "Fehler" ;
+VAL_ 1380 LAD_IstSpannung_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 1380 LAD_IstStrom_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 1380 LAD_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 1380 LAD_Temperatur 254 "Init" 255 "Fehler" ;
+VAL_ 1380 LAD_Verlustleistung 254 "Init" 255 "Fehler" ;
+VAL_ 1413 SI_NWDF 0 "Ueberwachung_nicht_freigegeben" 1 "Ueberwachung_freigegeben" ;
+VAL_ 1413 SI_NWDF_gueltig 0 "NWDF_wird_nicht_unterstuetzt" 1 "NWDF_wird_unterstuetzt" ;
+VAL_ 1413 SI_BUS_03 0 "keine_Busruhe" 1 "Busruhe" ;
+VAL_ 1413 SI_BUS_04 0 "keine_Busruhe" 1 "Busruhe" ;
+VAL_ 1413 SI_BUS_06 0 "keine_Busruhe" 1 "Busruhe" ;
+VAL_ 1413 SI_BUS_10 0 "keine_Busruhe" 1 "Busruhe" ;
+VAL_ 1601 MO_Faktor_Momente_02 0 "nicht_belegt" ;
+VAL_ 1601 MO_Hybridfahrzeug 0 "kein_Hybridfahrzeug" 1 "Mild_Hybrid" 2 "Full_Hybrid" 3 "PlugIn_Hybrid" ;
+VAL_ 1601 MO_Getriebe_Code 0 "Init" 2 "DL501" 3 "DL800" 4 "VL381" 5 "DL382_Front" 6 "DL382_Allrad" 7 "DL702" 8 "AL552_Allrad" 9 "AL552_Front" 10 "AL651" 11 "AL551__AL951__AL1000_8A" 12 "PDK_PAG" 13 "AL551_Hybrid" 15 "Handschalter_konventionell" 16 "AQ250_160" 17 "AQ450" 18 "DQ200" 19 "DQ250" 20 "DQ500" 21 "SQ100" 22 "SQ200" 23 "DQ400E" 24 "DQ381" 25 "AL550" 26 "AQ300" 31 "DL800E" 32 "Single_Gear__ohne_GSG_WH_am_MSG" 33 "EQ550_2P" ;
+VAL_ 1601 MO_StartStopp_Codiert 0 "Start_Stopp_nicht_verbaut" 1 "Start_Stopp_verbaut" ;
+VAL_ 1601 MO_Anzeige_StSt_gueltig 0 "MO_Text_Motorstart_gueltig" 1 "Signale_MO_Anzeige_StSt_gueltig" ;
+VAL_ 1601 MO_Anzahl_Zyl 0 "kein_Zylinder" 1 "1_Zylinder" 2 "2_Zylinder" 3 "3_Zylinder" 4 "4_Zylinder" 5 "5_Zylinder" 6 "6_Zylinder" 7 "7_Zylinder" 8 "8_Zylinder" 9 "9_Zylinder" 10 "10_Zylinder" 11 "11_Zylinder" 12 "12_Zylinder" 13 "15_Zylinder" 14 "16_Zylinder" 15 "18_Zylinder" ;
+VAL_ 1601 MO_Kraftstoffart 0 "Diesel" 1 "Benzin_inkl_E25_E85" 2 "CNG" 3 "LPG" 4 "Wasserstoff" 5 "E100_Ethanol" 15 "kein_Verbrennungskraftstoff" ;
+VAL_ 1601 MO_Ansaugsystem 0 "Turbo" 1 "Sauger" ;
+VAL_ 1601 MO_OBD_Typ 0 "NoOBD_RdW" 1 "EOBD" 2 "US_OBD" 3 "reserviert" ;
+VAL_ 1601 MO_DPF_verbaut 0 "kein_DPF_verbaut" 1 "DPF_verbaut" ;
+VAL_ 1601 TSK_Codierung 0 "kein_Fahrgeschwindigkeitsregler" 1 "GRA" 2 "GRA_Plus" 3 "Basis_ACC" 4 "ACC_Follow_to_Stop" 5 "ACC_Stop_and_Go" 7 "Codierung_in_Plausibilisierungsphase" ;
+VAL_ 1635 BEM_02_Abschaltstufen 0 "Stufe 0 (keine Einschraenkungen)" 1 "Stufe 1" 2 "Stufe 2" 3 "Stufe 3" 4 "Transportmodus" 7 "Ruhestrommessmodus" ;
+VAL_ 1635 BEM_UBDM 0 "Init" 255 "Fehler" ;
+VAL_ 1714 DGN_Verlernzaehler 255 "ungültiger Zählerstand oder kein gültiger Fahrzyklus" ;
+VAL_ 1714 KBI_Kilometerstand 1048574 "Init" 1048575 "Fehler" ;
+VAL_ 1714 UH_Monat 0 "Init" 14 "reserviert" 15 "Fehler" ;
+VAL_ 1714 UH_Tag 0 "Init" ;
+VAL_ 1714 Kombi_02_alt 0 "aktuell" 1 "veraltet" ;
+VAL_ 1714 Uhrzeit_01_alt 0 "aktuell" 1 "veraltet" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad1 254 "Init" 255 "Fehler" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad2 254 "Init" 255 "Fehler" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad3 254 "Init" 255 "Fehler" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L1 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L2 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L3 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_Freigabe_LAD2 0 "keine_Freigabe" 1 "Freigabe" ;
+VAL_ 2463978643 LAD_Max_LadeSpannung_LAD2 1022 "Init" 1023 "Fehler" ;
+VAL_ 2527679979 BMS_HV_Auszeit_Status 0 "Abstellzeit_nicht_berechnet" 1 "Abstellzeit_berechnet" 2 "Abstellzeit_Minimalwert" 3 "Abstellzeit_ungültig" ;
+VAL_ 2527679979 BMS_HV_Auszeit 510 "Init" 511 "Fehler" ;
+VAL_ 2589283656 ORU_Status 0 "IDLE" 1 "PENDING" 2 "PREPARATION" 3 "PREPARATION_HV" 4 "RUNNING" 5 "RUNNING_HV" 6 "PENDING_NOTREADY" ;

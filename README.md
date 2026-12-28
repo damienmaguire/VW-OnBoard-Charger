@@ -53,4 +53,15 @@ The charger is clear of immobiliser, Component Protection, SFD and SecOC gates f
 - [Coding options (`DID 0x0600`)](MLBevo_Firmware_RE/5QE915684A_11kW_OBC1/05_CODING_OPTIONS.md)
 - [DBC](MLBevo_Firmware_RE/5QE915684A_11kW_OBC1/vw_mlbevo_5qe915684a_11kw_obc1.dbc)
 
-The 22 kW `5QE915684` `OBC2` analysis will go in `MLBevo_Firmware_RE/5QE915684_22kW_OBC2/`.
+### `5QE915684` 22 kW `OBC2` (SW `0089`, Kostal `AX5` / `J1239`) & `9J1915681` Comparison
+
+Folder: [`MLBevo_Firmware_RE/5QE915684_22kW_OBC2/`](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/)
+
+Both the Kostal `5QE915684` `OBC2` (secondary 11 kW unit of the 22 kW dual-box MLBevo system — pure CAN-controlled over 4 LV pins with no CP/PP pilot, flap, or PLC wiring) and the Meta System `9J1915681` (Porsche Taycan / Audi e-tron GT single-box 22 kW charger) are clear of immobiliser, Component Protection, SFD, and SecOC gates for standalone EV-conversion use.
+
+- [Immobiliser check](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/01_IMMOBILISER_CHECK.md)
+- [Bench CAN spec (standalone & paired, E2E CRC-8-H2F)](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/02_BENCH_CAN_SPEC.md)
+- [Coding options (`DID 0x0600`) and adaptations](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/03_CODING_AND_ADAPTATIONS.md)
+- [Limits, sensors, and 3-pass audit log](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/04_LIMITS_SENSORS_AND_AUDIT.md)
+- [`9J1915681` single-box 22 kW comparison](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/05_9J1915681_22KW_COMPARISON.md)
+- [DBC](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/MLBevo_OBC2_5QE915684.dbc)
