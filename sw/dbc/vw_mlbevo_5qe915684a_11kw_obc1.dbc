@@ -1,0 +1,968 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: OBC1 VCU_BMS
+
+
+BO_ 64 Airbag_01: 8 VCU_BMS
+ SG_ SC_Masterzeit : 57|7@1+ (0.04,0) [0|5.04] "Unit_Secon"  OBC1
+ SG_ SC_LowSpeedCrashErkannt : 55|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ SC_Masterzeit_Offset : 53|2@1+ (5.08,0) [0|15.24] "Unit_Secon"  OBC1
+ SG_ Airbag_01_Sig_01D : 49|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ AB_Belegung_VF : 47|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ AB_EDR_Trigger : 45|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ AB_Deaktivierung_HV : 42|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ AB_Versorgungsspannung : 41|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_MKB_Anforderung : 40|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_MKB_gueltig : 39|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ Airbag_01_Sig_01C : 38|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Texte_AKS : 36|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ AB_Anzeige_Fussg : 34|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ AB_Gurtwarn_VB : 33|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Gurtwarn_VF : 32|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Erh_Auf_VB : 30|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ AB_Stellgliedtest : 29|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Diagnose : 28|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Systemfehler : 27|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_VB_deaktiviert : 26|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Deaktiviert : 25|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Lampe : 24|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Crash_Int : 21|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ AB_Rollover_Crash : 20|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_SB_Crash : 19|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_SF_Crash : 18|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Heck_Crash : 17|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_Front_Crash : 16|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ AB_RGS_Anst : 12|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ Airbag_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ Airbag_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 401 BMS_01: 8 VCU_BMS
+ SG_ BMS_IstStrom_02_Offset : 60|4@1+ (0.0625,0) [0|0.9375] "Unit_Amper"  OBC1
+ SG_ BMS_01_Sig_0B4 : 59|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_IstStrom_02_OffsetVZ : 58|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_SOC_HiRes : 47|11@1+ (0.05,0) [0|100] "Unit_PerCent"  OBC1
+ SG_ BMS_Spannung_ZwKr : 36|11@1+ (0.5,0) [0|1022.5] "Unit_Volt"  OBC1
+ SG_ BMS_IstSpannung : 24|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  OBC1
+ SG_ BMS_IstStrom_02 : 12|12@1+ (1,-2047) [-2047|2046] "Unit_Amper"  OBC1
+ SG_ BMS_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ BMS_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 417 BMS_02: 8 VCU_BMS
+ SG_ BMS_Min_EntladeSpannung : 34|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC1
+ SG_ BMS_MaxDyn_LadeStrom_02 : 23|11@1+ (1,0) [0|2045] "Unit_Amper"  OBC1
+ SG_ BMS_MaxDyn_LadeStrom_02_Offset : 8|4@1+ (0.0625,0) [0|0.9375] "Unit_Amper"  OBC1
+
+BO_ 418 ESP_15: 8 VCU_BMS
+ SG_ ESP_Haltemoment : 54|10@1+ (10,0) [0|10210] "Unit_NewtoMeter"  OBC1
+ SG_ ESP_Index_Haltemoment : 53|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Fehlerstatus : 50|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HMS_Konsistenz_ACC : 49|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Konsistenz_HVLM : 48|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_aktives_System : 43|5@1+ (1,0) [0|31] ""  OBC1
+ SG_ HMS_Stillstand : 40|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HMS_Systemstatus : 36|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ HMS_Anforderung_GE : 33|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HMS_parken_nicht_verfuegbar : 32|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Notstopp_Status : 29|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ VZM_Status : 26|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ BMS_HV_Status_Sig_126 : 25|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ VMM_Warnblinken : 24|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ NL_PRIM_STP_01_Status : 21|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HMS_halten_nicht_verfuegbar : 20|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Konsistenz_MO : 19|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Konsistenz_STA : 18|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_HV_Status_Sig_125 : 16|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HMS_Konsistenz_IPA : 15|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_Konsistenz_GE : 14|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HMS_P_beibehalten_GE : 12|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ ESP_15_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ ESP_15_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 960 Klemmen_Status_01: 4 VCU_BMS
+ SG_ KST_Fahrerhinweis_6 : 31|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Fahrerhinweis_5 : 30|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Fahrerhinweis_4 : 29|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BCM_Ausparken_Betrieb : 28|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Fahrerhinweis_2 : 27|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Fahrerhinweis_1 : 26|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Warn_P2_ZST_def : 25|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ KST_Warn_P1_ZST_def : 24|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BCM_Remotestart_MO_Start : 23|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BCM_Remotestart_KL15_Anf : 22|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ ZAS_Kl_Infotainment : 21|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BCM_Remotestart_Betrieb : 20|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ ZAS_Kl_50_Startanforderung : 19|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ ZAS_Kl_X : 18|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ ZAS_Kl_15 : 17|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ ZAS_Kl_S : 16|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ RSt_Fahrerhinweise : 12|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ Klemmen_Status_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ Klemmen_Status_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1283 HVK_01: 8 VCU_BMS
+ SG_ HVK_01_Sig_045 : 46|18@1+ (1,0) [0|262143] ""  OBC1
+ SG_ HVK_AktiveEntladung_Anf : 45|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVK_Gesamtst_Spgfreiheit : 43|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HV_Bordnetz_Fehler : 42|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HV_Bordnetz_aktiv : 41|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVK_HV_Netz_Warnungen : 39|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HVK_HVLM_Sollmodus : 36|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVK_HVPTC_Sollmodus : 33|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVK_EKK_Sollmodus : 30|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVK_DCDC_Sollmodus : 27|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVK_BMS_Sollmodus : 24|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVK_MO_EmSollzustand : 16|8@1+ (1,0) [0|255] ""  OBC1
+ SG_ HVK_01_Sig_044 : 15|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVK_TN1_Sollmodus : 13|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HVK_Istmodus_Anf : 12|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVK_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ HVK_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1362 HVEM_05: 8 VCU_BMS
+ SG_ HVEM_Abschaltstatus : 54|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVEM_SollStrom_HV : 33|11@1+ (0.2,-204.4) [-204.4|204.6] "Unit_Amper"  OBC1
+ SG_ HVEM_Nachladen_Anf : 32|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVEM_NVNachladen_Energie : 12|8@1+ (25,0) [0|6325] "Unit_WattHour"  OBC1
+
+BO_ 1400 BMS_DC_01: 8 VCU_BMS
+ SG_ BMS_DC_01_Sig_0C5 : 33|31@1+ (1,0) [0|2147483647] ""  OBC1
+ SG_ BMS_DCLS_MaxLadeStrom : 24|9@1+ (1,0) [0|400] "Unit_Amper"  OBC1
+ SG_ BMS_DCLS_Spannung : 14|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC1
+ SG_ BMS_Status_DCLS : 12|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_DC_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ BMS_DC_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1442 BMS_04: 8 VCU_BMS
+ SG_ BMS_Soll_SOC_HiRes : 53|11@1+ (0.05,0) [0|100] "Unit_PerCent"  OBC1
+ SG_ BMS_DC_02_Sig_0B8 : 34|19@1+ (1,0) [0|524287] ""  OBC1
+ SG_ BMS_Kapazitaet_02 : 23|11@1+ (0.2,0) [0|409.2] "Unit_AmperHour"  OBC1
+ SG_ BMS_Fehlerstatus : 20|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ BMS_IstModus : 17|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ BMS_OBD_Lampe_Anf : 16|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_Status_Spgfreiheit : 14|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_Status_ServiceDisconnect : 13|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_DC_02_Sig_0B7 : 12|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_04_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ BMS_04_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1482 BMS_07: 8 VCU_BMS
+ SG_ BMS_06_CCS_Sig_0BC : 58|6@1+ (1,0) [0|63] ""  OBC1
+ SG_ BMS_RIso_Ext : 46|12@1+ (5,0) [0|20465] "Unit_KiloOhm"  OBC1
+ SG_ BMS_Gesamtst_Spgfreiheit : 44|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_Ausgleichsladung_Anf : 43|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_MaxEnergieinhalt : 32|11@1+ (50,0) [0|102250] "Unit_WattHour"  OBC1
+ SG_ BMS_Balancing_Aktiv : 30|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_06_CCS_Sig_0BB : 29|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_Freig_max_Performanz : 27|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_Batteriediagnose : 24|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ BMS_Ladevorgang_aktiv : 23|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ BMS_Energieinhalt : 12|11@1+ (50,0) [0|102250] "Unit_WattHour"  OBC1
+ SG_ BMS_07_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ BMS_07_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1485 DCDC_03: 8 VCU_BMS
+ SG_ DC_Temperatur : 56|8@1+ (1,-40) [-40|213] "Unit_DegreCelsi"  OBC1
+ SG_ DC_IstSpannung_EKK_HV : 48|8@1+ (2,0) [0|508] "Unit_Volt"  OBC1
+ SG_ DC_Status_Spgfreiheit_HV : 46|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ BMS_07_CCS_Sig_0F9 : 24|22@1+ (1,0) [0|4194303] ""  OBC1
+ SG_ DC_IstModus_02 : 21|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ DC_Abregelung_Temperatur : 20|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ DC_Peakstrom_verfuegbar : 19|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ DC_Fehlerstatus : 16|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ BMS_07_CCS_Sig_0F8 : 12|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ DCDC_03_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ DCDC_03_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 2463978640 LAD2_01: 8 VCU_BMS
+ SG_ OBC2_Status_Sig_192 : 44|20@1+ (1,0) [0|1048575] ""  OBC1
+ SG_ LAD2_Status_Pfad3 : 43|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_Status_Pfad2 : 42|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_Status_Pfad1 : 41|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_Status_Phasenumschaltung2 : 40|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_Status_Phasenumschaltung1 : 39|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_Status_Spgfreiheit : 37|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ LAD2_Fehlerstatus : 34|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ LAD2_IstSpannung_HV : 24|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC1
+ SG_ LAD2_Temperatur : 16|8@1+ (1,-40) [-40|213] "Unit_DegreCelsi"  OBC1
+ SG_ LAD2_Abregelung_Temperatur : 15|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ LAD2_IstModus : 12|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ LAD2_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ LAD2_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 2589283607 AWC_01: 8 VCU_BMS
+ SG_ AWC_MaxLadLeistung : 55|9@1+ (25,0) [0|12725] "Unit_Watt"  OBC1
+ SG_ AWC_IstStrom : 46|9@1+ (0.1,0) [0|50.9] "Unit_Amper"  OBC1
+ SG_ AWC_IstModus : 43|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ AWC_Fehlerstatus : 40|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ AWC_IstSpannung : 30|10@1+ (1,0) [0|1021] "Unit_Volt"  OBC1
+ SG_ AWC_Status_Spgfreiheit : 28|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HV_Charge_Coord_01_Sig_099 : 12|16@1+ (1,0) [0|65535] ""  OBC1
+ SG_ AWC_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ AWC_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 2589283653 DCDC_HV_02_01: 8 VCU_BMS
+ SG_ HVLB_Fehlerstatus : 61|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVLB_Warnzustand : 59|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HVLB_AC_Laden_verfuegbar : 58|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVLB_DC_Laden_mitBoost_verfuegb : 57|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVLB_DC_Laden_ohneBoost_verfuegb : 56|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ HVLB_IstSpannung_HVHS : 44|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  OBC1
+ SG_ HVLB_IstStrom_HVHS : 32|12@1+ (0.25,-512) [-512|511.25] "Unit_Amper"  OBC1
+ SG_ HVLB_IstModus : 29|3@1+ (1,0) [0|7] ""  OBC1
+ SG_ HVLB_StatusSpgfreiheit_HV : 27|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HVLB_IstSpannung_DCLS : 15|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  OBC1
+ SG_ HVLB_IstModus_TN1 : 13|2@1+ (1,0) [0|3] ""  OBC1
+ SG_ HV_Charge_Coord_02_Sig_0FC : 12|1@1+ (1,0) [0|1] ""  OBC1
+ SG_ DCDC_HV_02_01_BZ : 8|4@1+ (1,0) [0|15] ""  OBC1
+ SG_ DCDC_HV_02_01_CRC : 0|8@1+ (1,0) [0|255] ""  OBC1
+
+BO_ 1160 HVLM_06: 8 OBC1
+ SG_ HVLM_MinStrom_DCLS : 59|5@1+ (1,0) [0|29] "Unit_Amper"  VCU_BMS
+ SG_ HVLM_MinSpannung_DCLS : 50|9@1+ (1,0) [0|400] "Unit_Volt"  VCU_BMS
+ SG_ HVLM_MaxStrom_DCLS : 41|9@1+ (1,0) [0|400] "Unit_Amper"  VCU_BMS
+ SG_ HVLM_IstStrom_DCLS : 32|9@1+ (1,0) [0|400] "Unit_Amper"  VCU_BMS
+ SG_ HVLM_MaxSpannung_DCLS : 22|10@1+ (1,0) [0|600] "Unit_Volt"  VCU_BMS
+ SG_ HVLM_MaxLadeLeistung : 12|10@1+ (250,0) [0|150000] "Unit_Watt"  VCU_BMS
+
+BO_ 1340 HVLM_04: 8 OBC1
+ SG_ HVLM_MaxBatLadestromHV : 56|8@1+ (1,0) [0|253] "Unit_Amper"  VCU_BMS
+ SG_ HVLM_LadeAnforderung : 53|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_Stecker_Status : 51|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_AWC_Sollmodus : 48|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ LG_01_Sig_106 : 46|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Parken_beibehalten_HMS : 44|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Anforderung_HMS : 41|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_Fehlerstatus : 38|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_HV_Anf : 36|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_IstModus_02 : 34|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_VK_Modus : 32|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_VK_STH_Einsatz : 29|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_Ladeart : 27|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Anf_Ladescreen : 26|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_Status_Netz : 25|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_HVEM_MaxLeistung : 16|9@1+ (50,0) [0|25450] "Unit_Watt"  VCU_BMS
+ SG_ HVLM_Standklima_Timer_Status : 15|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_STH_Betriebsmodus : 12|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_04_BZ : 8|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ HVLM_04_CRC : 0|8@1+ (1,0) [0|255] ""  VCU_BMS
+
+BO_ 1380 LAD_01: 8 OBC1
+ SG_ LAD_Verlustleistung : 56|8@1+ (20,0) [0|5060] "Unit_Watt"  VCU_BMS
+ SG_ LAD_Temperatur : 48|8@1+ (1,-40) [-40|213] "Unit_DegreCelsi"  VCU_BMS
+ SG_ LG_02_HV_Telemetry_Sig_14B : 46|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ LAD_Status_Spgfreiheit : 44|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ LAD_IstStrom_HV : 34|10@1+ (0.2,-102) [-102|102.2] "Unit_Amper"  VCU_BMS
+ SG_ LAD_IstSpannung_HV : 24|10@1+ (1,0) [0|1021] "Unit_Volt"  VCU_BMS
+ SG_ LAD_AC_Istspannung : 15|9@1+ (1,0) [0|509] "Unit_Volt"  VCU_BMS
+ SG_ LAD_IstModus : 12|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ LAD_01_BZ : 8|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ LAD_01_CRC : 0|8@1+ (1,0) [0|255] ""  VCU_BMS
+
+BO_ 1381 HVLM_03: 8 OBC1
+ SG_ HVLM_IstSpannung_HV : 54|10@1+ (1,0) [0|1021] "Unit_Volt"  VCU_BMS
+ SG_ HVLM_IsoMessung_Anf : 53|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_Ladetexte : 49|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_FreigabeKlimatisierung : 42|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ PnC_Trigger_OBC_cGW : 38|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ HVLM_Start_Spannungsmessung_DCLS : 36|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Stecker_Verriegeln : 34|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_FreigabeTankdeckel : 32|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_LG_Sollmodus : 31|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_MaxStrom_Netz : 24|7@1+ (0.5,0) [0|62.5] "Unit_Amper"  VCU_BMS
+ SG_ HVLM_Zustand_LED : 12|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ HVLM_Schluessel_Anfrage : 10|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Ladesystemhinweise : 8|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_HV_Abstellzeit : 0|8@1+ (4,0) [0|1012] "Unit_Minut"  VCU_BMS
+
+BO_ 1662 LAD_02: 8 OBC1
+ SG_ LAD_Fehlerzustand : 63|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_Warnzustand : 62|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LG_03_HV_Status_Sig_14F : 59|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ LAD_MaxLadLeistung_HV_Offset : 57|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ LG_03_HV_Status_Sig_152 : 40|17@1+ (1,0) [0|131071] ""  VCU_BMS
+ SG_ LAD_Kuehlbedarf : 38|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ LG_03_HV_Status_Sig_151 : 37|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_Stecker_Verriegelt : 36|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_CP_Erkennung : 35|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_PRX_Stromlimit : 32|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ LG_03_HV_Status_Sig_150 : 25|7@1+ (1,0) [0|127] ""  VCU_BMS
+ SG_ LAD_MaxLadLeistung_HV : 16|9@1+ (100,0) [0|50900] "Unit_Watt"  VCU_BMS
+ SG_ LG_03_HV_Status_Sig_14E : 15|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_Abregelung_BuchseTemp : 14|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_Abregelung_IU_Ein_Aus : 13|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_Abregelung_Temperatur : 12|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_02_BZ : 8|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ LAD_02_CRC : 0|8@1+ (1,0) [0|255] ""  VCU_BMS
+
+BO_ 2463978610 HVLM_10: 8 OBC1
+ SG_ HVLM_Ladeanzeige_Intens_Front : 57|7@1+ (1,0) [0|100] "Unit_PerCent"  VCU_BMS
+ SG_ HVLM_Ladeanzeige_Intens_Heck : 50|7@1+ (1,0) [0|100] "Unit_PerCent"  VCU_BMS
+ SG_ HVLM_Ladeanzeige_Rampzeit : 46|4@1+ (50,0) [0|750] "Unit_MilliSecon"  VCU_BMS
+ SG_ HVLM_Ladeanzeige_Status : 44|2@1+ (1,0) [0|3] ""  VCU_BMS
+ SG_ HVLM_Ladeanzeige_Anf : 43|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ HVLM_RtmWarnLadeKommunikation : 40|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_RtmWarnLadestatus : 37|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_RtmWarnLadesystem : 34|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_RtmWarnLadeverbindung : 31|3@1+ (1,0) [0|7] ""  VCU_BMS
+
+BO_ 2463978641 HVLM_11: 8 OBC1
+ SG_ OBC_CCS_EVSE_01_Sig_109 : 39|25@1+ (1,0) [0|33554431] ""  VCU_BMS
+ SG_ HVLM_HVLB_SollModus : 36|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_HVLB_Status : 24|12@1+ (1,0) [0|4095] ""  VCU_BMS
+ SG_ HVLM_HVLB_SollSpannung_HVLS : 12|12@1+ (0.25,0) [0|1023.25] "Unit_Volt"  VCU_BMS
+ SG_ HVLM_11_BZ : 8|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ HVLM_11_CRC : 0|8@1+ (1,0) [0|255] ""  VCU_BMS
+
+BO_ 2463978642 LAD_04: 8 OBC1
+ SG_ LAD_SollStrom_HV_Pfad3 : 56|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  VCU_BMS
+ SG_ LAD_SollStrom_HV_Pfad2 : 48|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  VCU_BMS
+ SG_ LAD_SollStrom_HV_Pfad1 : 40|8@1+ (0.1,0) [0|25.3] "Unit_Amper"  VCU_BMS
+
+BO_ 2463978643 LAD_05: 8 OBC1
+ SG_ OBC_AC_3Phase_Sig_155 : 53|11@1+ (1,0) [0|2047] ""  VCU_BMS
+ SG_ LAD_Max_LadeSpannung_LAD2 : 43|10@1+ (1,0) [0|1021] "Unit_Volt"  VCU_BMS
+ SG_ LAD_Freigabe_LAD2 : 42|1@1+ (1,0) [0|1] ""  VCU_BMS
+ SG_ LAD_AC_MaxStrom_L3 : 32|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  VCU_BMS
+ SG_ LAD_AC_MaxStrom_L2 : 22|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  VCU_BMS
+ SG_ LAD_AC_MaxStrom_L1 : 12|10@1+ (0.1,0) [0|102.1] "Unit_Amper"  VCU_BMS
+ SG_ LAD_05_BZ : 8|4@1+ (1,0) [0|15] ""  VCU_BMS
+ SG_ LAD_05_CRC : 0|8@1+ (1,0) [0|255] ""  VCU_BMS
+
+BO_ 2589283485 HVLM_08: 8 OBC1
+ SG_ HVLM_Dauer_Klima_02 : 58|6@1+ (1,0) [0|60] "Unit_Minut"  VCU_BMS
+ SG_ HVLM_BattKond_Anf : 55|3@1+ (1,0) [0|7] ""  VCU_BMS
+
+BO_ 2589283605 HVLM_09: 8 OBC1
+ SG_ HVLM_AWC_Sollstrom : 55|9@1+ (0.1,0) [0|50.9] "Unit_Amper"  VCU_BMS
+
+BO_ 2589283661 HVLM_15: 8 OBC1
+ SG_ HVLM_LadegrenzeAnfr_Zaehler : 60|4@1+ (1,0) [0|13] "Unit_None"  VCU_BMS
+ SG_ HVLM_LadegrenzeAnfr_Leistung : 48|12@1+ (200,0) [0|818600] "Unit_Watt"  VCU_BMS
+ SG_ HVLM_EnergieAnfr_Zaehler : 43|4@1+ (1,0) [0|13] "Unit_None"  VCU_BMS
+ SG_ HVLM_EnergieAnfr_SocZiel : 36|7@1+ (1,0) [0|100] "Unit_PerCent"  VCU_BMS
+ SG_ HVLM_EnergieAnfr_SocStart : 29|7@1+ (1,0) [0|100] "Unit_PerCent"  VCU_BMS
+ SG_ HVLM_PlanAnfr_Ladeart : 26|3@1+ (1,0) [0|7] ""  VCU_BMS
+ SG_ HVLM_PlanAnfr_Dauer : 16|10@1+ (1,0) [0|1021] "Unit_Minut"  VCU_BMS
+ SG_ HVLM_PlanAnfr_Zaehler : 12|4@1+ (1,0) [0|13] "Unit_None"  VCU_BMS
+ SG_ HVLM_PlanAnfr_Leistung : 0|12@1+ (200,0) [0|818600] "Unit_Watt"  VCU_BMS
+
+BO_ 2589283663 LAD_06: 8 OBC1
+ SG_ LAD_PlanAntw_Zaehler : 60|4@1+ (1,0) [0|13] "Unit_None"  VCU_BMS
+ SG_ LAD_PlanAntw_Verlustleistung : 48|12@1+ (50,0) [0|204650] "Unit_Watt"  VCU_BMS
+
+
+
+
+CM_ BO_ 64 "KMatrix HCAN name Airbag_01; cycle 40 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 64 SC_Masterzeit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Masterzeit für alle Objektlisten";
+CM_ SG_ 64 SC_LowSpeedCrashErkannt "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Crash erkannt bei niedriger Geschwindigkeit";
+CM_ SG_ 64 SC_Masterzeit_Offset "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Erweiterung des Signals SC_Masterzeit um zwei höherwertige Bits, so dass ein Zeitbereich von ~20s (statt 5s) abgedeckt werden kann. Der aus SC_Masterzeit_Offset und SC_Masterzeit z";
+CM_ SG_ 64 Airbag_01_Sig_01D "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 64 AB_Belegung_VF "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Belegungserkennung vorne Fahrer.";
+CM_ SG_ 64 AB_EDR_Trigger "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Triggerbedingung zur dezentralen Aufzeichnung unfallrelevanter Daten im Event Data Recorder";
+CM_ SG_ 64 AB_Deaktivierung_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Deaktivierung des HV-Systems und der HV-Teilnehmer im Crash (u.a. Hybrid- und Elektrofahrzeuge)";
+CM_ SG_ 64 AB_Versorgungsspannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Übertragung der Plausibilitätsinformation Kl.15-Last vs. Kl.15-CAN. Bedienung im Fall Kl.15-Last 'EIN' und Kl.15-CAN 'AUS' mit Ausgabe Warnung/Akustik im Kombi.";
+CM_ SG_ 64 AB_MKB_Anforderung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung Multi-Kollisions-Bremsung";
+CM_ SG_ 64 AB_MKB_gueltig "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Multi-Kollisions-Bremsung im Airbag freigeschaltet";
+CM_ SG_ 64 Airbag_01_Sig_01C "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 64 AB_Texte_AKS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Textanzeige für pyrotechnische Auslösung der aktiven Kopfstütze (AKS)";
+CM_ SG_ 64 AB_Anzeige_Fussg "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeige für ausgelöste Fussgängerschutz-Aktuatorik";
+CM_ SG_ 64 AB_Gurtwarn_VB "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Beifahrer hat Gurt nicht gesteckt, Anzeige im Kombi";
+CM_ SG_ 64 AB_Gurtwarn_VF "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fahrer hat Gurt nicht gesteckt, Anzeige im Kombi";
+CM_ SG_ 64 AB_Erh_Auf_VB "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Der Fahrer soll bei einem Statuswechsel des Beifahrerairbags (ausgelöst durch die Beifahrerinsassenerkennung oder den Schlüsselschloßschalter) aufmerksam gemacht werden durch eine ";
+CM_ SG_ 64 AB_Stellgliedtest "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Information, ob Airbag im Stellgliedtest ist, um eine Notrufauflösung beim Stellgliedtest zu verhindern";
+CM_ SG_ 64 AB_Diagnose "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Airbag in Diagnose";
+CM_ SG_ 64 AB_Systemfehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Systemfehler Ggf. wird Warnlampe dauernd eingeschaltet.";
+CM_ SG_ 64 AB_VB_deaktiviert "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Als Option vorgehalten, Beifahrerairbag wurden per Schlüsselschalter oder Insassenerkennung deaktiviert";
+CM_ SG_ 64 AB_Deaktiviert "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Airbag oder Gurtstraffer wurden per Anpassung deaktiviert: Aktualisierung erst nach Selbsttest";
+CM_ SG_ 64 AB_Lampe "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sicherheitswarnlampe im Kombi wird vom Airbag-SG angesteuert; Zustand der Lampe wird auf dem CAN-Bus ausgegeben (auch Blinkinformation).";
+CM_ SG_ 64 AB_Crash_Int "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Crash_Intensität_1 = fahrzeugabhängige Reaktionen im Crash Crash_Intensität_2 = fahrzeugabhängige Reaktionen im Crash Crash_Intensität_3 = fahrzeugabhängige Reaktionen im Crash  Di";
+CM_ SG_ 64 AB_Rollover_Crash "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Wird im B6/B7 Cabrio und New Beetle Cabrio bedient. ";
+CM_ SG_ 64 AB_SB_Crash "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Z.Zt. nur in Verbindung mit Crash-Intensität >= 100b (Kraftstoffpumpenabschaltung) verwendet. ";
+CM_ SG_ 64 AB_SF_Crash "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Z.Zt. nur in Verbindung mit Crash-Intensität >= 100b (Kraftstoffpumpenabschaltung) verwendet.";
+CM_ SG_ 64 AB_Heck_Crash "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Wird für alle neu anlaufenden Projekte umgesetzt: AB8.4, Audi8/VW8";
+CM_ SG_ 64 AB_Front_Crash "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Bit wird bei Überschreitung der Gurtstraffer-, US- und RdW-Schwelle gesetzt";
+CM_ SG_ 64 AB_RGS_Anst "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | PreCrash-Ansteuerung reversibler Gurtstraffer (Aktivierung und Kraftniveau)  10xx = deaktiviert";
+CM_ SG_ 64 Airbag_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 64 Airbag_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 401 "KMatrix HCAN name BMS_01; cycle 10 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 401 BMS_IstStrom_02_Offset "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Nachkommastelle des BMS_IstStrom_02";
+CM_ SG_ 401 BMS_01_Sig_0B4 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 401 BMS_IstStrom_02_OffsetVZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Vorzeichen des Offsets, bzw. der Nachkommastelle";
+CM_ SG_ 401 BMS_SOC_HiRes "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | State of Charge / aktueller Ladezustand der Batterie (höhere Auflösung)";
+CM_ SG_ 401 BMS_Spannung_ZwKr "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert:  Spannung an den Batterie-HV-Anschlüssen";
+CM_ SG_ 401 BMS_IstSpannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | actual voltage of the battery / Momentanwert: Batteriespannung";
+CM_ SG_ 401 BMS_IstStrom_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert: Batteriestrom Stromrichtung: ein Ladestrom wird mit positiven, ein Entladestrom mit negativen Werten angegeben";
+CM_ SG_ 401 BMS_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 401 BMS_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 417 "KMatrix HCAN name BMS_02; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 417 BMS_Min_EntladeSpannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | min. voltage / minimal erlaubte Batteriespannung (zwingend einzuhaltender Grenzwert)";
+CM_ SG_ 417 BMS_MaxDyn_LadeStrom_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | max current (charge) maximal zulässiger Ladestrom (zwingend einzuhaltender Grenzwert); Wert ist für eine Dauer von 1s garantiert (Im Balancing-Mode wird über diesen Wert der Ladest";
+CM_ SG_ 417 BMS_MaxDyn_LadeStrom_02_Offset "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Nachkommastelle BMS_MaxDyn_LadeStrom_02";
+CM_ BO_ 418 "KMatrix HCAN name ESP_15; cycle 200 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 418 ESP_Haltemoment "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt in Abhängigkeit von ESP_Index_Haltemoment das notwendige Summen-Radmoment an (bergab: Bremsmoment; bergauf: Antriebsmoment), das mindestens notwendig ist um das Fahrzeug an d";
+CM_ SG_ 418 ESP_Index_Haltemoment "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob das Summen-Radmoment von ESP_Haltemoment ein Bremsmoment (bergab) oder ein Antriebsmoment (bergauf) darstellt.";
+CM_ SG_ 418 HMS_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt den Fehlerstatus des Haltemanagementsystems HMS an. Details zu den Werten 3/4: 3=Systemeinschränkung, Parken EPB oder GSG nicht möglich 4=Systemstörung bzw. Parken EPB und GS";
+CM_ SG_ 418 HMS_Konsistenz_ACC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind.";
+CM_ SG_ 418 HMS_Konsistenz_HVLM "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind.";
+CM_ SG_ 418 HMS_aktives_System "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, von welchem System die Anforderung gerade umgesetzt wird.";
+CM_ SG_ 418 HMS_Stillstand "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Das Signal zeigt, basierend auf den vier ESP-Raddrehzahlinformatioen, gefiltert und/oder entprellt mehrstufig den Fahrzeuggeschwindigkeitszustand an.";
+CM_ SG_ 418 HMS_Systemstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt den aktuellen Systemstatus des HMS an.";
+CM_ SG_ 418 HMS_Anforderung_GE "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fordert vom Getriebe bestimmte Schaltstellungen an.";
+CM_ SG_ 418 HMS_parken_nicht_verfuegbar "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rueckmeldung HMS-Teilfunktionen 'Parken' nicht verfuegbar.";
+CM_ SG_ 418 HMS_Notstopp_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Statusinformation des Notstoppsystems an die beteiligten Systeme.";
+CM_ SG_ 418 VZM_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt die Verfuegbarkeit und den Zustand der VZM Funktionen im ESC an";
+CM_ SG_ 418 BMS_HV_Status_Sig_126 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 418 VMM_Warnblinken "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Über dieses Signal wird ein Warnblinken von Funktionen des VMM (VehicleMotionManagers) angefordert.";
+CM_ SG_ 418 NL_PRIM_STP_01_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Das Primär- Bremsregelsystem übermittelt seinen Systemstatus an zFAS und Sekundär- Bremsregelsystem.   Der Staupilot ermittelt sich über den Status des Primär-und des Sekundärbrems";
+CM_ SG_ 418 HMS_halten_nicht_verfuegbar "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rueckmeldung HMS-Teilfunktion 'Halten' nicht verfuegbar.";
+CM_ SG_ 418 HMS_Konsistenz_MO "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind.";
+CM_ SG_ 418 HMS_Konsistenz_STA "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind.";
+CM_ SG_ 418 BMS_HV_Status_Sig_125 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 418 HMS_Konsistenz_IPA "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind. ";
+CM_ SG_ 418 HMS_Konsistenz_GE "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt an, ob die Kommunikation und die Anforderungen plausibel sind.";
+CM_ SG_ 418 HMS_P_beibehalten_GE "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fordert das Getriebe auf in Stellung 'P' zu bleiben.";
+CM_ SG_ 418 ESP_15_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Botschaftszähler Botschaft asynchron geroutet. Zählerwert kann springen.";
+CM_ SG_ 418 ESP_15_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 960 "KMatrix HCAN name Klemmen_Status_01; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 960 KST_Fahrerhinweis_6 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signal aktiviert die Kombi-Anzeigeinstrumente (Drehzahl, Tankinhalt, Kühlmitteltemperatur) während aktiviertem RemoteStart-Betrieb";
+CM_ SG_ 960 KST_Fahrerhinweis_5 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeigesignal für RemoteStart";
+CM_ SG_ 960 KST_Fahrerhinweis_4 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisierung Fahrerhinweis 4 der Klemmensteuerung an das Kombi";
+CM_ SG_ 960 BCM_Ausparken_Betrieb "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung zur erneuten Lampenaufprüfung und Anzeige von Warnhinweisen nach einem pilotierten Ausparkvorgang (Trigger: fallende Flanke)";
+CM_ SG_ 960 KST_Fahrerhinweis_2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisierung Fahrerhinweis 2 der Klemmensteuerung an das Kombi";
+CM_ SG_ 960 KST_Fahrerhinweis_1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisierung Fahrerhinweis 1 der Klemmensteuerung an das Kombi";
+CM_ SG_ 960 KST_Warn_P2_ZST_def "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Kombi Prio Warnung Klemmensteuerung Zündschloß defekt! ";
+CM_ SG_ 960 KST_Warn_P1_ZST_def "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Kombi Prio Warnung Klemmensteuerung  Zündschloß defekt, Service aufsuchen!";
+CM_ SG_ 960 BCM_Remotestart_MO_Start "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Nachdem das BCM die Remotestart MSG Freigabe sicher erkannt hat, fordert das BCM wiederum über dieses Signal vom MSG einen Motorstart durchzuführen.";
+CM_ SG_ 960 BCM_Remotestart_KL15_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt den Status der Aktivierung der KL15_RST durch das BCM an.";
+CM_ SG_ 960 ZAS_Kl_Infotainment "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Separate Klemmeninformation für das Infotainment. Signal entspricht im wesentlichen einer Klemme S Information, kann aber über einen Vor - bzw. Nachlauf zu Klemme S verfügen.  Ein ";
+CM_ SG_ 960 BCM_Remotestart_Betrieb "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeigt den Status des RemoteStarts an, d.h. KL15_RSt ist aktiviert und der Motorlauf ist im RSt-Betrieb aktiv.";
+CM_ SG_ 960 ZAS_Kl_50_Startanforderung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Klemme 50: Startwunsch Fahrer ";
+CM_ SG_ 960 ZAS_Kl_X "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Klemme 75 ";
+CM_ SG_ 960 ZAS_Kl_15 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Klemme 15: Zuendung (SW-Kl.15) ";
+CM_ SG_ 960 ZAS_Kl_S "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Klemme S: S-Kontakt (Schluessel steckt) ";
+CM_ SG_ 960 RSt_Fahrerhinweise "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Über das Signal fordert das BCM Fahrerhinweise im Kombi für die Funktion RemoteStart an.";
+CM_ SG_ 960 Klemmen_Status_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 4bit Botschaftszaehler; wird in jeder Sendebotschaft inkrementiert";
+CM_ SG_ 960 Klemmen_Status_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1283 "KMatrix HCAN name HVK_01; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1283 HVK_01_Sig_045 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1283 HVK_AktiveEntladung_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung zum aktiven Entladen des HV-Netzes, während der Abschaltung des HV-Netz.";
+CM_ SG_ 1283 HVK_Gesamtst_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status des HV-Systems";
+CM_ SG_ 1283 HV_Bordnetz_Fehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status ob im  HV-Netz ein Fehler detektiert wurde.";
+CM_ SG_ 1283 HV_Bordnetz_aktiv "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisiert ein aktives Hochvoltbordnetz. Für die Belastbarkeit des HV-Netzes müssen Strom- bzw. Leistungsgrenzen eingehalten werden";
+CM_ SG_ 1283 HVK_HV_Netz_Warnungen "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung Warnung/Fehler HV-System im Kombi 0: Keine Warnung/Init 1:Anforderung_Anzeige_Warnung_HV-Netz (gelbes Symbol) 2:Anforderung_Anzeige_Fehler_HV-Netz (rotes Symbol) 3:Anfo";
+CM_ SG_ 1283 HVK_HVLM_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Angeforderter Sollmodus des Lademanagers.";
+CM_ SG_ 1283 HVK_HVPTC_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sollmodus HV-PTC 0 : keine Freigabe 1 : Freigabe 2 : Freigabe_ausgesetzt 3 : nicht belegbar 4 : nicht belegbar 5 : nicht belegbar 6 : nicht belegbar 7 : Init   (CAN-Initialisierung";
+CM_ SG_ 1283 HVK_EKK_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sollmodus elektrischer Klimakompressor";
+CM_ SG_ 1283 HVK_DCDC_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | angeforderte Soll-Betriebsart des DC/DC-Wandlers:  0: Standby; Kommunikation aktiv 1: Zwischenkreis des HV-Netzes wird vorgeladen; HV-Netz wird aktiviert und darf nicht       belas";
+CM_ SG_ 1283 HVK_BMS_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Angeforderter Sollmodus der HV-Batterie: 0 : HV_Off                                 1 : HV_On (HS geschlossen)                 2 : nicht belegbar                         3 : AC-Lad";
+CM_ SG_ 1283 HVK_MO_EmSollzustand "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung vom HVK Sollzustand der Elm_State 0 = HvOff               1 = HvStbyReq           2 = HvStbyWait          3 = HvBattOnReq         4 = HvBattOnWait        10 = HvOnIdle ";
+CM_ SG_ 1283 HVK_01_Sig_044 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1283 HVK_TN1_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Angeforderter Sollmodus der Steuereinheit für das Schütze des Teilnetz1 'Ladepfad': 0 : HV_Off                                 1 : HV_On (Schütz geschlossen)                 2 : re";
+CM_ SG_ 1283 HVK_Istmodus_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HVK-Anforderung an alle HV-Komponenten deren Istmodus im schnellen Zyklus (Inhibitzeit) zu senden.";
+CM_ SG_ 1283 HVK_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 1283 HVK_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1362 "KMatrix HCAN name HVEM_05; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1362 HVEM_Abschaltstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status der Reduzierungsstufen der Klimakomponenten beim Laden  0 = 100% (keine Reduzierung) 1 = 75% 2 = 50% 3 = 25% 7 = Init";
+CM_ SG_ 1362 HVEM_SollStrom_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sollstrom Laden auf der HV-Seite";
+CM_ SG_ 1362 HVEM_Nachladen_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung für HV Laden bei gestecktem Stecker und deaktivierter Ladeanforderung";
+CM_ SG_ 1362 HVEM_NVNachladen_Energie "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Lademanagement benötigt die Energiemenge für das Laden der 12V Batterie, um die Ladezeit zu berechnen";
+CM_ BO_ 1400 "KMatrix HCAN name BMS_DC_01; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1400 BMS_DC_01_Sig_0C5 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1400 BMS_DCLS_MaxLadeStrom "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximaler zulässiger DC-Ladestrom";
+CM_ SG_ 1400 BMS_DCLS_Spannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | DC-Spannung der Ladesäule. Messung zwischen den DC HV-Leitungen.";
+CM_ SG_ 1400 BMS_Status_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status der Spannungsüberwachung an der DC-Ladeschnittstelle";
+CM_ SG_ 1400 BMS_DC_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 1400 BMS_DC_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1442 "KMatrix HCAN name BMS_04; cycle 500 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1442 BMS_Soll_SOC_HiRes "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Der Sollwert für den HV-Batterie-SOC bei einer SOC-steuernden Betriebsstrategie";
+CM_ SG_ 1442 BMS_DC_02_Sig_0B8 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1442 BMS_Kapazitaet_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Nutzbare Kapazität der Batterie, oder alterungsabhängige absolute Gesamtkapazität der Batterie.  Projektabhängig kann die Kapazität auf das nutzbare SOC-Fenster (zwischen oberer un";
+CM_ SG_ 1442 BMS_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller Fehlerstatus der Batterie";
+CM_ SG_ 1442 BMS_IstModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Aktueller Betriebsmodus der Batterie 0: Standby; Schuetze geoeffnet; Kommunikation aktiv 1: Hauptschuetze geschlossen / HV-Netz aktiviert / normaler Fahrbetrieb 2: projektabhaengig";
+CM_ SG_ 1442 BMS_OBD_Lampe_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung MIL (MalfunctionIndicationLamp) von BMS (Motorsteuergerät reicht diese Info an Kombi weiter).";
+CM_ SG_ 1442 BMS_Status_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 0=Init (ohne Funktion) 1=BMS Zwischenkreis spannungsfrei (U_Zwkr < 20V) 2=BMS Zwischenkreis nicht spannungsfrei (U_Zwkr >/= 25V, Hysterese) 3=Fehler (z.B. Fehler in der Sensorik)";
+CM_ SG_ 1442 BMS_Status_ServiceDisconnect "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status des Service Disconnect, ob dieser gesteckt oder gezogen ist. Abhängigkeiten zu anderen Signalen: BMS_Fehler_Sicherung und BMS_Fehler_Pilot";
+CM_ SG_ 1442 BMS_DC_02_Sig_0B7 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1442 BMS_04_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 1442 BMS_04_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1482 "KMatrix HCAN name BMS_07; cycle 500 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1482 BMS_06_CCS_Sig_0BC "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1482 BMS_RIso_Ext "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Minimum des Isolationswiderstands zwischen Batteriegehäuse und HV+ bzw. Batteriegehäuse und HV- bei geschlossenen Schützen (externe Iso Messung)";
+CM_ SG_ 1482 BMS_Gesamtst_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 0 = Funktion nicht aktiviert 1 = HV-System spannungsfrei (U_Zwkr von BMS, LE und Ladegerät < 20V, DCLadestecker nicht gesteckt und Service Disconnect entriegelt) 2 = HV-System nich";
+CM_ SG_ 1482 BMS_Ausgleichsladung_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | BMS wünscht eine Ausgleichsladung Flag derzeit ungenutzt, da BalancingModus im Detail noch nicht geklärt.";
+CM_ SG_ 1482 BMS_MaxEnergieinhalt "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximaler nutzbarer Energieinhalt der HV-Batterie (bezogen auf Last KBI_RWDS_Lastprofil bei SOC=100%) Abhängig von KBI_RWDS_Lastprofil";
+CM_ SG_ 1482 BMS_Balancing_Aktiv "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signal zeigt an, ob mindestens eine Zelle der HV Batterie balanciert wird";
+CM_ SG_ 1482 BMS_06_CCS_Sig_0BB "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1482 BMS_Freig_max_Performanz "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Freigabe der Komponente, dass eine maximale Leistung zur Verfügung gestellt werden kann.";
+CM_ SG_ 1482 BMS_Batteriediagnose "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeige von Textwarnungen";
+CM_ SG_ 1482 BMS_Ladevorgang_aktiv "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisiert aktiven Ladevorgang, Ladegerät und DC/DC aktiv. Signal bleibt nach Kl.15 ein aktiv, bis ESP_Stillstandsflag gelöscht.  Abhängigkeit zu BMS_Energieinhalt";
+CM_ SG_ 1482 BMS_Energieinhalt "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktuell nutzbarer Energieinhalt der HV-Batterie (bezogen auf ein definiertes mittleres Belastungsprofil)";
+CM_ SG_ 1482 BMS_07_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 1482 BMS_07_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1485 "KMatrix HCAN name DCDC_03; cycle 500 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1485 DC_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert: Temperatur des DC/DC Wandlers";
+CM_ SG_ 1485 DC_IstSpannung_EKK_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsspannung des Kombiwandlers am 400V-Anschluss";
+CM_ SG_ 1485 DC_Status_Spgfreiheit_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV DC/DC-Wandler Status HV-Spannungsfreiheit";
+CM_ SG_ 1485 BMS_07_CCS_Sig_0F9 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1485 DC_IstModus_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktuelle Betriebsart des DC/DC Wandlers; 0: Standby; Kommunikation aktiv 1: HV_On_Vorladen 2: Tiefsetzen 3: Hochsetzen 4: Pruefimpuls_12V 5: interner Fehler DC/DC-Wandler / angefor";
+CM_ SG_ 1485 DC_Abregelung_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Abregelung aufgrund Übertemperatur im Leistungsteil (Hochtemperatur-Abregelung)";
+CM_ SG_ 1485 DC_Peakstrom_verfuegbar "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Peakstrom verfügbar/nicht verfügbar";
+CM_ SG_ 1485 DC_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller Fehlerstatus des DCDC-Wandler:";
+CM_ SG_ 1485 BMS_07_CCS_Sig_0F8 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1485 DCDC_03_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X]";
+CM_ SG_ 1485 DCDC_03_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 2463978640 "KMatrix HCAN name LAD2_01; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2463978640 OBC2_Status_Sig_192 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 2463978640 LAD2_Status_Pfad3 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rail3 von OBC2 im Fehler und nicht nutzbar für Ladevorgang. Loadbalancing wird durch OBC1 durchgeführt.";
+CM_ SG_ 2463978640 LAD2_Status_Pfad2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rail2 von OBC2 im Fehler und nicht nutzbar für Ladevorgang. Loadbalancing wird durch OBC1 durchgeführt.";
+CM_ SG_ 2463978640 LAD2_Status_Pfad1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rail1 von OBC2 im Fehler und nicht nutzbar für Ladevorgang. Loadbalancing wird durch OBC1 durchgeführt.";
+CM_ SG_ 2463978640 LAD2_Status_Phasenumschaltung2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Phasenumschaltung2 von OBC2 im Fehler. Loadbalancing wird durch OBC1 durchgeführt.";
+CM_ SG_ 2463978640 LAD2_Status_Phasenumschaltung1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Phasenumschaltung1 von OBC2 im Fehler. Loadbalancing wird durch OBC1 durchgeführt.";
+CM_ SG_ 2463978640 LAD2_Status_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status Spannungsfreiheit OBC2";
+CM_ SG_ 2463978640 LAD2_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Aktueller Fehlerstatus von OBC2";
+CM_ SG_ 2463978640 LAD2_IstSpannung_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Ausgangsspannung OBC2";
+CM_ SG_ 2463978640 LAD2_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert Temperatur OBC2";
+CM_ SG_ 2463978640 LAD2_Abregelung_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Abregelung auf Grund interner Übertemperatur im OBC2";
+CM_ SG_ 2463978640 LAD2_IstModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Uebergabe aktueller interner Status von OBC2 an OBC1";
+CM_ SG_ 2463978640 LAD2_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 4bit Botschaftszähler, wird mit jeder Sendebotschaft inkrementiert";
+CM_ SG_ 2463978640 LAD2_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN' Ab MQB und MLBevo: Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung'  Endwerte";
+CM_ BO_ 2589283607 "KMatrix HCAN name AWC_01; cycle 200 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283607 AWC_MaxLadLeistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximale Leistung AWC-Ladegerät bezogen auf die maximale Leistung AWC-Infrastruktur (Kabel, Ladestation) und Berücksichtigung des AWC-Ladegerät-Wirkungsgrades";
+CM_ SG_ 2589283607 AWC_IstStrom "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsstrom AWC";
+CM_ SG_ 2589283607 AWC_IstModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | momentaner AWC -Lademodus, d.h. aktueller Zustand der Energieübertragung (inaktiv, aktiv, verzögert oder deaktiviert)";
+CM_ SG_ 2589283607 AWC_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller Fehlerstatus des Ladegerätes 0: Komponente IO (keine HVK relevanter Fehler) 1: Eingeschränkte_Komponentenfunktion AWC Laden nicht möglich 2: reserve 3: Eingeschr_Komponen";
+CM_ SG_ 2589283607 AWC_IstSpannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsspannung AWC Lader";
+CM_ SG_ 2589283607 AWC_Status_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Information über Spannungsfreiheit der HV-Komponenten für Diagnose und Kundendienst.";
+CM_ SG_ 2589283607 HV_Charge_Coord_01_Sig_099 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 2589283607 AWC_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fortlaufender Botschaftszaehler";
+CM_ SG_ 2589283607 AWC_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 2589283653 "KMatrix HCAN name DCDC_HV_02_01; cycle 500 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283653 HVLB_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fehlerstatus HV-Booster";
+CM_ SG_ 2589283653 HVLB_Warnzustand "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Warnzustand HV-Lade-Booster";
+CM_ SG_ 2589283653 HVLB_AC_Laden_verfuegbar "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status Verfügbarkeit AC-Laden , Freigabe Schützansteuerung";
+CM_ SG_ 2589283653 HVLB_DC_Laden_mitBoost_verfuegb "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status DC-Laden mit Booster";
+CM_ SG_ 2589283653 HVLB_DC_Laden_ohneBoost_verfuegb "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status DC-Laden ohne Booster";
+CM_ SG_ 2589283653 HVLB_IstSpannung_HVHS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Lade-Booster IstSpannung Ausgangsseite";
+CM_ SG_ 2589283653 HVLB_IstStrom_HVHS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Lade-Booster IstStrom Ausgangsseite";
+CM_ SG_ 2589283653 HVLB_IstModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | IstModus HV-Lade-Booster";
+CM_ SG_ 2589283653 HVLB_StatusSpgfreiheit_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Lade-Booster Status HV-Spannungsfreiheit";
+CM_ SG_ 2589283653 HVLB_IstSpannung_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Lade-Booster IstSpannung DC-Ladesäule";
+CM_ SG_ 2589283653 HVLB_IstModus_TN1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Rueckmeldung Istmodus der Steuereinheit für das Schuetz des Teilnetz1 'Ladepfad': 0 : HV_Off                                 1 : HV_On (Schuetz geschlossen)                 2 : Feh";
+CM_ SG_ 2589283653 HV_Charge_Coord_02_Sig_0FC "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 2589283653 DCDC_HV_02_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 4bit Botschaftszähler, wird mit jeder Sendebotschaft inkrementiert";
+CM_ SG_ 2589283653 DCDC_HV_02_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN' Ab MQB und MLBevo: Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung'  Endwerte";
+CM_ BO_ 1160 "KMatrix HCAN name HVLM_06; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1160 HVLM_MinStrom_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | minimaler DC Ladestrom";
+CM_ SG_ 1160 HVLM_MinSpannung_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | minimale DC Ladespannung";
+CM_ SG_ 1160 HVLM_MaxStrom_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximaler DC Ladestrom";
+CM_ SG_ 1160 HVLM_IstStrom_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller DC Ladestrom";
+CM_ SG_ 1160 HVLM_MaxSpannung_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximale DC Ladespannung";
+CM_ SG_ 1160 HVLM_MaxLadeLeistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximale DC Ladeleistung";
+CM_ BO_ 1340 "KMatrix HCAN name HVLM_04; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1340 HVLM_MaxBatLadestromHV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Empfohlener HV Batterieladestrom bei einer geplanten Ladung";
+CM_ SG_ 1340 HVLM_LadeAnforderung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Mitteilung des Lademanagements an das MSG ob Stecker erkannt wurde, Laden gestartet, ein autonomer Betriebszustand aktiviert, eine Relaxing Phase für die Batterie angefordert werde";
+CM_ SG_ 1340 HVLM_Stecker_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status der Steckererkennung unabhängig vom Lademodus (AC oder DC)";
+CM_ SG_ 1340 HVLM_AWC_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sollmodus AWC Ladegerät";
+CM_ SG_ 1340 LG_01_Sig_106 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1340 HVLM_Parken_beibehalten_HMS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung den Triebstrang verriegelt zu halten";
+CM_ SG_ 1340 HVLM_Anforderung_HMS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung zur Verriegelung des Triebstrangs";
+CM_ SG_ 1340 HVLM_Fehlerstatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller Fehlerstatus des Ladegerätes ";
+CM_ SG_ 1340 HVLM_HV_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Aktivierung Anforderung und Grund der Anforderung";
+CM_ SG_ 1340 HVLM_IstModus_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktueller Modus";
+CM_ SG_ 1340 HVLM_VK_Modus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Übermittlung des aktuellen Konditionierungs-Status für HMI, Mobile Online Dienste";
+CM_ SG_ 1340 HVLM_VK_STH_Einsatz "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Auswahl der PHEV Standheizung";
+CM_ SG_ 1340 HVLM_Ladeart "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeige, ob Strom in das Fzg. fließt und wofür er verwendet wird.";
+CM_ SG_ 1340 HVLM_Anf_Ladescreen "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung für Ladescreen (BEV)";
+CM_ SG_ 1340 HVLM_Status_Netz "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Information, ob das Fahrzeug mit einem Stromnetz verbunden ist.";
+CM_ SG_ 1340 HVLM_HVEM_MaxLeistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximal zulässige Leistung, die das HVEM vom Lader nutzen darf. Wenn das Fzg nicht über einen Lader mit dem AC Netz verbunden ist ist dieser Wert 0.";
+CM_ SG_ 1340 HVLM_Standklima_Timer_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisierung an das KBT ob mind. ein Timer zur Standklimatisierung programmiert ist";
+CM_ SG_ 1340 HVLM_STH_Betriebsmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Betriebsmodus der Standheizung für Vorkonditionierung und Timerklimatisierung";
+CM_ SG_ 1340 HVLM_04_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fortlaufender Botschaftszaehler";
+CM_ SG_ 1340 HVLM_04_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: 'Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN''  Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  End";
+CM_ BO_ 1380 "KMatrix HCAN name LAD_01; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1380 LAD_Verlustleistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert: Verlustleistung Ladegerät";
+CM_ SG_ 1380 LAD_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Momentanwert: Temperatur Ladegerät";
+CM_ SG_ 1380 LG_02_HV_Telemetry_Sig_14B "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1380 LAD_Status_Spgfreiheit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 0 = Init (ohne Funktion) 1 = Ladegerät HV-Komponenten spannungsfrei (U_Zwkr < 20V) 2 = Ladegerät HV_Komponenten nicht spannungsfrei (U_Zwkr >= 20V) 3 = Fehler (z. B. Fehler in der ";
+CM_ SG_ 1380 LAD_IstStrom_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsstrom Lader";
+CM_ SG_ 1380 LAD_IstSpannung_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsspannung Lader";
+CM_ SG_ 1380 LAD_AC_Istspannung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Istwert AC-Netzspannung (RMS) ";
+CM_ SG_ 1380 LAD_IstModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Betriebsmodus des Ladegerätes";
+CM_ SG_ 1380 LAD_01_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | freilaufender Botschaftszähler";
+CM_ SG_ 1380 LAD_01_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  Endwerte siehe Begleitdokument 'S-PDU Kennungsfolgen'";
+CM_ BO_ 1381 "KMatrix HCAN name HVLM_03; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1381 HVLM_IstSpannung_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ausgangsspannung des Ladegerätes und DC-Spannung der Ladesäule. Messung zwischen den DC HV-Leitungen. ";
+CM_ SG_ 1381 HVLM_IsoMessung_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signalisierung an den HVK, ob während des Ladens eine Iso-Messung durchgeführt werden muss. 0 = Laden mit Isomessung 1 = Laden ohne Isomessung";
+CM_ SG_ 1381 HVLM_Ladetexte "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeige, ob AC- oder DC-Laden nicht möglich ist";
+CM_ SG_ 1381 HVLM_FreigabeKlimatisierung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Klimatisierung freigeben";
+CM_ SG_ 1381 PnC_Trigger_OBC_cGW "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Trigger-Signal für die UDS-Kommunikation zwischen cGW und OBC für die Funktion Plug & Charge Online";
+CM_ SG_ 1381 HVLM_Start_Spannungsmessung_DCLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Meldung an das BMS, dass an der DC-Ladesäule eine Messspannung aufgeschaltet wird.";
+CM_ SG_ 1381 HVLM_Stecker_Verriegeln "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung Steckerverriegelung";
+CM_ SG_ 1381 HVLM_FreigabeTankdeckel "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Tankdeckelfreigabe";
+CM_ SG_ 1381 HVLM_LG_Sollmodus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sollmodus AC Ladegerät";
+CM_ SG_ 1381 HVLM_MaxStrom_Netz "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | maximal zulässiger Strom auf Primärseite (AC) des Ladegerätes Minima aus Vorgabe z.B. über - intelligente Kommunikation - Control Pilot Duty Cycle - Widerstandskodierung Kabel (Pro";
+CM_ SG_ 1381 HVLM_Zustand_LED "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zustand der Lade-LED im Kombi und Dosenbeleuchtung";
+CM_ SG_ 1381 HVLM_Schluessel_Anfrage "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung HVLM an BCM für Schlüsselsuche über Kessy";
+CM_ SG_ 1381 HVLM_Ladesystemhinweise "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anzeigen von Hinweisen zum Ladesystem. Anzeigen, dass das Ladesystem defekt ist.";
+CM_ SG_ 1381 HVLM_HV_Abstellzeit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeitraum zwischen HV-Deaktiviert und HV-Aktiviert";
+CM_ BO_ 1662 "KMatrix HCAN name LAD_02; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 1662 LAD_Fehlerzustand "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sammelfehler Ladegerät - kein Laden möglich";
+CM_ SG_ 1662 LAD_Warnzustand "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Sammelwarnung Ladegerät 0 keine Warnbedingung aktiv 1 Warnbedingung aktiv, evtl. eingeschränkte Leistungsfähigkeit";
+CM_ SG_ 1662 LG_03_HV_Status_Sig_14F "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1662 LAD_MaxLadLeistung_HV_Offset "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Signal kann in Ergänzung zu LAD_MaxLadLeistung_HV (100W Skalierung) genutzt werden, um die Auflösegenauigkeit auf 25W zu erweitern.";
+CM_ SG_ 1662 LG_03_HV_Status_Sig_152 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1662 LAD_Kuehlbedarf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Kühlbedarf des Ladegerätes";
+CM_ SG_ 1662 LG_03_HV_Status_Sig_151 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1662 LAD_Stecker_Verriegelt "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status Steckerverriegelung (Rücklesekontakt des Verrieglungsaktors)";
+CM_ SG_ 1662 LAD_CP_Erkennung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Status Control Pilot Überwachung (Erkennung des Control Pilot Duty-Cycles)";
+CM_ SG_ 1662 LAD_PRX_Stromlimit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | AC-Stromlimit aufgrund der PRX Kabelkodierung";
+CM_ SG_ 1662 LG_03_HV_Status_Sig_150 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1662 LAD_MaxLadLeistung_HV "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximale Leistung Ladegerät bezogen auf die maximale Leistung Infrastruktur (Kabel, Ladestation) und Berücksichtigung des Ladegerät-Wirkungsgrades";
+CM_ SG_ 1662 LG_03_HV_Status_Sig_14E "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 1662 LAD_Abregelung_BuchseTemp "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Reduzierung aufgrund zu hoher Temperatur der Ladebuchse";
+CM_ SG_ 1662 LAD_Abregelung_IU_Ein_Aus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Abregelung aufgrund Strom oder Spannung am Eingang oder Ausgang";
+CM_ SG_ 1662 LAD_Abregelung_Temperatur "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Abregelung aufgrund interner Übertemperatur im Ladegerät";
+CM_ SG_ 1662 LAD_02_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | freilaufender Botschaftszähler";
+CM_ SG_ 1662 LAD_02_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ab MQB und MLBevo: 'Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung''  Endwerte siehe Begleitdokument 'S-PDU Kennungsfolgen'";
+CM_ BO_ 2463978610 "KMatrix HCAN name HVLM_10; cycle 500 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2463978610 HVLM_Ladeanzeige_Intens_Front "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktuelle Helligkeit für die Anzeige des Ladestatus über Front-Fahrzeug-Lichtelemente ";
+CM_ SG_ 2463978610 HVLM_Ladeanzeige_Intens_Heck "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | aktuelle Helligkeit für die Anzeige des Ladestatus über Heck-Fahrzeug-Lichtelemente";
+CM_ SG_ 2463978610 HVLM_Ladeanzeige_Rampzeit "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Zeit innerhalb der die gesendet Intensität für die Ladeanzeige erreicht werden soll";
+CM_ SG_ 2463978610 HVLM_Ladeanzeige_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Funktionsstatus ChargeCheck Sendeart = On Change, Zykluszeit = 500ms, Inhibitzeit = 10ms anlog des Signals im MQB (HVLM_10) auf dem A CAN";
+CM_ SG_ 2463978610 HVLM_Ladeanzeige_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Lichtmuster für Charge Check Sendeart = On Change, Zykluszeit = 500ms, Inhibitzeit = 10ms anlog des Signals im MQB (HVLM_10) auf dem A CAN";
+CM_ SG_ 2463978610 HVLM_RtmWarnLadeKommunikation "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | RTM Warning of charging communction fault";
+CM_ SG_ 2463978610 HVLM_RtmWarnLadestatus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | RTM Warning of charging status fault";
+CM_ SG_ 2463978610 HVLM_RtmWarnLadesystem "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | RTM Electrical machine CAN communication fault";
+CM_ SG_ 2463978610 HVLM_RtmWarnLadeverbindung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | RTM Charging connection fault";
+CM_ BO_ 2463978641 "KMatrix HCAN name HVLM_11; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2463978641 OBC_CCS_EVSE_01_Sig_109 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 2463978641 HVLM_HVLB_SollModus "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Vorgabe SollModus vom HVLM an HVLB";
+CM_ SG_ 2463978641 HVLM_HVLB_Status "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Statusübermittlung von Ladesäulenspezifika";
+CM_ SG_ 2463978641 HVLM_HVLB_SollSpannung_HVLS "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Vorgabe SollSpannung Eingangsseite vom HVLM an HVLB";
+CM_ SG_ 2463978641 HVLM_11_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 4bit Botschaftszähler, wird mit jeder Sendebotschaft inkrementiert";
+CM_ SG_ 2463978641 HVLM_11_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN' Ab MQB und MLBevo: Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung'  Endwerte";
+CM_ BO_ 2463978642 "KMatrix HCAN name LAD_04; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2463978642 LAD_SollStrom_HV_Pfad3 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Sollstrom für Rail3 von OBC2";
+CM_ SG_ 2463978642 LAD_SollStrom_HV_Pfad2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-Sollstrom für Rail2 von OBC2";
+CM_ SG_ 2463978642 LAD_SollStrom_HV_Pfad1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | HV-SollStrom für Rail1 von OBC2";
+CM_ BO_ 2463978643 "KMatrix HCAN name LAD_05; cycle 100 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2463978643 OBC_AC_3Phase_Sig_155 "[C] firmware bit layout; no exact KMatrix signal at these bits [X]";
+CM_ SG_ 2463978643 LAD_Max_LadeSpannung_LAD2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | max. voltage / maximal erlaubte Ladespannung";
+CM_ SG_ 2463978643 LAD_Freigabe_LAD2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ladefreigabe für zweiten OBC bei Verbau von 2x11 kW OBC";
+CM_ SG_ 2463978643 LAD_AC_MaxStrom_L3 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximaler AC-Eingangsstrom auf Rail 3 für OBC2";
+CM_ SG_ 2463978643 LAD_AC_MaxStrom_L2 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximaler AC-Eingangsstrom auf Rail 2 für OBC2";
+CM_ SG_ 2463978643 LAD_AC_MaxStrom_L1 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Maximaler AC-Eingangsstrom auf Rail 1 für OBC2";
+CM_ SG_ 2463978643 LAD_05_BZ "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | 4bit Botschaftszähler, wird mit jeder Sendebotschaft inkrementiert";
+CM_ SG_ 2463978643 LAD_05_CRC "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Für MLB: Berechnung siehe Lastenheft 'Kommunikationsabsicherung für FlexRay und CAN' Ab MQB und MLBevo: Berechnung siehe Lastenheft 'End-to-End Kommunikationsabsicherung'  Endwerte";
+CM_ BO_ 2589283485 "KMatrix HCAN name HVLM_08; cycle 2000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283485 HVLM_Dauer_Klima_02 "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Dauer der Innenraumklimatisierung.";
+CM_ SG_ 2589283485 HVLM_BattKond_Anf "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anforderung Batteriekonditionierung";
+CM_ BO_ 2589283605 "KMatrix HCAN name HVLM_09; cycle 200 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283605 HVLM_AWC_Sollstrom "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Angeforderter Sollstrom für AWC Laden";
+CM_ BO_ 2589283661 "KMatrix HCAN name HVLM_15; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283661 HVLM_LadegrenzeAnfr_Zaehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fortlaufender Zähler für die Anfrage Ladegrenze";
+CM_ SG_ 2589283661 HVLM_LadegrenzeAnfr_Leistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anfrage Ladeleistung mit welcher bis zu SOC aus BMS_LadegrenzeAntw_SOC geladen werden kann";
+CM_ SG_ 2589283661 HVLM_EnergieAnfr_Zaehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Fortlaufender Zähler für die Anfrage Energie";
+CM_ SG_ 2589283661 HVLM_EnergieAnfr_SocZiel "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Energieanfrage für die Ladeplanung: Ziel-SOC";
+CM_ SG_ 2589283661 HVLM_EnergieAnfr_SocStart "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Energieanfrage für die Ladeplanung: Start-SoC";
+CM_ SG_ 2589283661 HVLM_PlanAnfr_Ladeart "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Anfrage Ladeart für Ladeplanerstellung";
+CM_ SG_ 2589283661 HVLM_PlanAnfr_Dauer "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ladeplan-Anfrage für die Ladeplanung: Dauer";
+CM_ SG_ 2589283661 HVLM_PlanAnfr_Zaehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ladeplan-Anfrage für die Ladeplanung: Zähler";
+CM_ SG_ 2589283661 HVLM_PlanAnfr_Leistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Ladeplan-Anfrage für die Ladeplanung: Leistung";
+CM_ BO_ 2589283663 "KMatrix HCAN name LAD_06; cycle 1000 ms [X]. Firmware bit layout [C].";
+CM_ SG_ 2589283663 LAD_PlanAntw_Zaehler "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Antwort auf die Ladeplan-Anfrage für die Ladeplanung: Zähler";
+CM_ SG_ 2589283663 LAD_PlanAntw_Verlustleistung "[C] bit layout from firmware; name/scale from MLBevo HCAN KMatrix V8.18.01F [X] | Antwort auf die Ladeplan-Anfrage für die Ladeplanung: Verlustleistung";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 64 40;
+BA_ "GenMsgCycleTime" BO_ 401 10;
+BA_ "GenMsgCycleTime" BO_ 417 100;
+BA_ "GenMsgCycleTime" BO_ 418 200;
+BA_ "GenMsgCycleTime" BO_ 960 100;
+BA_ "GenMsgCycleTime" BO_ 1283 100;
+BA_ "GenMsgCycleTime" BO_ 1362 100;
+BA_ "GenMsgCycleTime" BO_ 1400 1000;
+BA_ "GenMsgCycleTime" BO_ 1442 500;
+BA_ "GenMsgCycleTime" BO_ 1482 500;
+BA_ "GenMsgCycleTime" BO_ 1485 500;
+BA_ "GenMsgCycleTime" BO_ 2463978640 100;
+BA_ "GenMsgCycleTime" BO_ 2589283607 200;
+BA_ "GenMsgCycleTime" BO_ 2589283653 500;
+BA_ "GenMsgCycleTime" BO_ 1160 1000;
+BA_ "GenMsgCycleTime" BO_ 1340 100;
+BA_ "GenMsgCycleTime" BO_ 1380 1000;
+BA_ "GenMsgCycleTime" BO_ 1381 100;
+BA_ "GenMsgCycleTime" BO_ 1662 1000;
+BA_ "GenMsgCycleTime" BO_ 2463978610 500;
+BA_ "GenMsgCycleTime" BO_ 2463978641 100;
+BA_ "GenMsgCycleTime" BO_ 2463978642 100;
+BA_ "GenMsgCycleTime" BO_ 2463978643 100;
+BA_ "GenMsgCycleTime" BO_ 2589283485 2000;
+BA_ "GenMsgCycleTime" BO_ 2589283605 200;
+BA_ "GenMsgCycleTime" BO_ 2589283661 1000;
+BA_ "GenMsgCycleTime" BO_ 2589283663 1000;
+VAL_ 64 SC_Masterzeit 127 "Init" ;
+VAL_ 64 SC_LowSpeedCrashErkannt 0 "kein_Crash_erkannt" 1 "Crash_Frontbereich_erkannt" 2 "Crash_Heckbereich_erkannt" 3 "Crash_Front_und_Heckbereich_erkannt" ;
+VAL_ 64 AB_Belegung_VF 0 "nicht_verfuegbar" 1 "Fehler" 2 "nicht_belegt" 3 "belegt" ;
+VAL_ 64 AB_EDR_Trigger 0 "No_Event" 1 "Start_Event" 2 "NonDeployment_Event" 3 "Deployment_Event" ;
+VAL_ 64 AB_Deaktivierung_HV 0 "keine_Deaktivierung" 1 "Deaktivierung_1" 2 "Deaktivierung_2" 3 "Deaktivierung_3" 4 "Deaktivierung_4" 5 "Deaktivierung_5" 6 "Deaktivierung_6" 7 "Fehler" ;
+VAL_ 64 AB_Versorgungsspannung 0 "plausibel" 1 "unplausibel" ;
+VAL_ 64 AB_MKB_Anforderung 0 "Multikollisionsbremsung_nicht_angefordert" 1 "Multikollisionsbremsung_angefordert" ;
+VAL_ 64 AB_MKB_gueltig 0 "Multikollisionsbremsung_nicht_freigeschaltet" 1 "Multikollisionsbremsung_freigeschaltet" ;
+VAL_ 64 AB_Texte_AKS 0 "keine_AKS_Ausloesung" 1 "AKS_ausgeloest" 2 "AKS_Systemfehler" ;
+VAL_ 64 AB_Anzeige_Fussg 0 "keine_FSG_Aktion_ausgeloest" 1 "Motorhaube_offen" 2 "Systemfehler" ;
+VAL_ 64 AB_Gurtwarn_VB 0 "keine_Warnung" 1 "Gurtwarnung_ausloesen" ;
+VAL_ 64 AB_Gurtwarn_VF 0 "keine_Warnung" 1 "Gurtwarnung_ausloesen" ;
+VAL_ 64 AB_Erh_Auf_VB 0 "keine_Anzeige" 1 "Beifahrerairbag_deaktiviert" 2 "Beifahrerairbag_aktiviert" 3 "nicht_definiert" ;
+VAL_ 64 AB_Stellgliedtest 0 "nicht_im_Stellgliedtest" 1 "Airbag_im_Stellgliedtest" ;
+VAL_ 64 AB_Diagnose 0 "nicht_in_Diagnose" 1 "in_Diagnose" ;
+VAL_ 64 AB_Systemfehler 0 "kein_Fehler" 1 "Airbag_Systemfehler" ;
+VAL_ 64 AB_VB_deaktiviert 0 "Beifahrerairbag_aktiv" 1 "Beifahrerairbag_deaktiviert" ;
+VAL_ 64 AB_Deaktiviert 0 "aktiv" 1 "deaktiviert" ;
+VAL_ 64 AB_Lampe 0 "Aus" 1 "Ein" ;
+VAL_ 64 AB_Crash_Int 0 "kein_Crash" 1 "Crash_Intensitaet_1" 2 "Crash_Intensitaet_2_(nur_Stellgliedtest_MLB_B8)" 3 "Crash_Intensitaet_2_(nur_D4_C7_Colorado_NF_PAG__Crash_im_MLB_B8)" 4 "Crash_Intensitaet_3_(alt_VW/AUDI__Stellgliedtest_MLB_B8)" 5 "Crash_Intensitaet_3_(alt_PAG)" 7 "Crash_Intensitaet_3" ;
+VAL_ 64 AB_Rollover_Crash 0 "kein_Rollover" 1 "Rollover" ;
+VAL_ 64 AB_SB_Crash 0 "kein_Seiten_Crash_Beifahrer" 1 "Seiten_Crash_Beifahrer" ;
+VAL_ 64 AB_SF_Crash 0 "kein_Seiten_Crash_Fahrer" 1 "Seiten_Crash_Fahrer" ;
+VAL_ 64 AB_Heck_Crash 0 "kein_Heck_Crash" 1 "Heck_Crash" ;
+VAL_ 64 AB_Front_Crash 0 "kein_Front_Crash" 1 "Front_Crash" ;
+VAL_ 64 AB_RGS_Anst 4 "aktiv_Niveau_1" 5 "aktiv_Niveau_2" 6 "aktiv_Niveau_3" 7 "aktiv_Niveau_4" 8 "deaktiviert" ;
+VAL_ 401 BMS_IstStrom_02_OffsetVZ 0 "Minus" 1 "Plus" ;
+VAL_ 401 BMS_SOC_HiRes 2046 "Init" 2047 "Fehler" ;
+VAL_ 401 BMS_Spannung_ZwKr 2046 "Init" 2047 "Fehler" ;
+VAL_ 401 BMS_IstSpannung 4094 "Init" 4095 "Fehler" ;
+VAL_ 401 BMS_IstStrom_02 4094 "Init" 4095 "Fehler" ;
+VAL_ 417 BMS_Min_EntladeSpannung 1022 "Init" 1023 "Fehler" ;
+VAL_ 417 BMS_MaxDyn_LadeStrom_02 2046 "Init" 2047 "Fehler" ;
+VAL_ 418 ESP_Haltemoment 1022 "Init" 1023 "Fehler" ;
+VAL_ 418 ESP_Index_Haltemoment 0 "Bremsmoment" 1 "Antriebsmoment" ;
+VAL_ 418 HMS_Fehlerstatus 0 "kein_Fehler" 1 "Halten_nicht_moeglich" 2 "Sonderbetriebsmodus_aktiv" 3 "Systemeinschraenkung" 4 "Systemstoerung" ;
+VAL_ 418 HMS_Konsistenz_ACC 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_Konsistenz_HVLM 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_aktives_System 0 "kein_System__Init_Fehler" 1 "Fahreranforderung_aktiv" 2 "HMS_intern_aktiv" 3 "ACC_aktiv" 4 "Autohold_aktiv" 5 "HHC_aktiv" 6 "HVLM_aktiv" 7 "Getriebe_aktiv" 8 "EBKV_aktiv" 9 "ParkAssist_aktiv" 10 "ARA_aktiv" 12 "autonomous_Hold_aktiv" 13 "STA_aktiv" 14 "Motor_aktiv" 15 "EA_aktiv" 16 "VLK_aktiv" ;
+VAL_ 418 HMS_Stillstand 0 "kein_Stillstand" 1 "Stillstand_frueh" 2 "Stillstand" 6 "Init" 7 "Fehler" ;
+VAL_ 418 HMS_Systemstatus 0 "keine_Funktion_aktiv" 1 "Halten_aktiv" 2 "Parken_angefordert" 3 "Parken_aktiv" 4 "Parken_beibehalten_aktiv" 5 "Anfahren_aktiv" 6 "Loeseanforderung_aktiv" 7 "Loeseanforderung_durch_Fahrer" 8 "Abrutschen_erkannt" 9 "Halten_Standby_aktiv" 10 "Anfahren_Standby_aktiv" 14 "Init" 15 "Fehler" ;
+VAL_ 418 HMS_Anforderung_GE 0 "keine_Anforderung" 1 "P_einlegen" ;
+VAL_ 418 HMS_parken_nicht_verfuegbar 0 "verfuegbar" 1 "nicht_verfuegbar" ;
+VAL_ 418 HMS_Notstopp_Status 0 "Off_Init" 1 "Inaktiv" 2 "Ready" 3 "Aktiv" 4 "Pending" 7 "nicht_Verfuegbar" ;
+VAL_ 418 VZM_Status 0 "Initialisierung" 1 "Verfuegbar" 2 "Verfuegbar_mit_eingeschraenkter_Performance" 3 "Nicht_Verfuegbar" 4 "Fehler" ;
+VAL_ 418 VMM_Warnblinken 0 "Aus" 1 "An" ;
+VAL_ 418 NL_PRIM_STP_01_Status 0 "Notlauf_inaktiv" 1 "Notlauf_bereit" 2 "Notlauf_aktiv" 3 "Notlauf_nicht_verfuegbar" 4 "Notlauf_aktivierbar" ;
+VAL_ 418 HMS_halten_nicht_verfuegbar 0 "verfuegbar" 1 "nicht_verfuegbar" ;
+VAL_ 418 HMS_Konsistenz_MO 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_Konsistenz_STA 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_Konsistenz_IPA 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_Konsistenz_GE 0 "kein_Fehler_erkannt" 1 "Fehler_erkannt" ;
+VAL_ 418 HMS_P_beibehalten_GE 0 "P_nicht_beibehalten" 1 "P_beibehalten" 2 "Init" 3 "Fehler" ;
+VAL_ 960 KST_Fahrerhinweis_6 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_5 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_4 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 BCM_Ausparken_Betrieb 0 "kein_Betrieb" 1 "Ausparkvorgang_aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_2 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Fahrerhinweis_1 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 KST_Warn_P2_ZST_def 0 "nicht_defekt" 1 "defekt" ;
+VAL_ 960 KST_Warn_P1_ZST_def 0 "nicht_defekt" 1 "defekt" ;
+VAL_ 960 BCM_Remotestart_MO_Start 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 960 BCM_Remotestart_KL15_Anf 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 ZAS_Kl_Infotainment 0 "inaktiv" 1 "aktiv" ;
+VAL_ 960 BCM_Remotestart_Betrieb 0 "kein_RS_Betrieb" 1 "RS_Betrieb" ;
+VAL_ 960 ZAS_Kl_50_Startanforderung 0 "aus" 1 "KL50_ein_Startwunsch_Fahrer" ;
+VAL_ 960 ZAS_Kl_X 0 "aus" 1 "ein" ;
+VAL_ 960 ZAS_Kl_15 0 "aus" 1 "ein" ;
+VAL_ 960 ZAS_Kl_S 0 "aus" 1 "S_Kontakt_ein" ;
+VAL_ 960 RSt_Fahrerhinweise 0 "Init" 1 "Fahreruebernahme_Hinweis_ZAT_Automat_ohne_Gong" 2 "Fahreruebernahme_Hinweis_ZAT_Automat_mit_Gong" 3 "Fahreruebernahme_Hinweis_ZAT_Handschalter_ohne_Gong" 4 "Fahreruebernahme_Hinweis_ZAT_Handschalter_mit_Gong" 5 "Fahreruebernahme_Hinweis_ZAS_Automat_ohne_Gong" 6 "Fahreruebernahme_Hinweis_ZAS_Automat_mit_Gong" 7 "Fahreruebernahme_Hinweis_ZAS_Handschalter_ohne_Gong" 8 "Fahreruebernahme_Hinweis_ZAS_Handschalter_mit_Gong" 9 "RemoteStart_aktiv_ohne_Gong" 10 "RemoteStart_aktiv_mit_Gong" 11 "void" 12 "void" 13 "void" 14 "void" 15 "void" ;
+VAL_ 1283 HVK_AktiveEntladung_Anf 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 1283 HVK_Gesamtst_Spgfreiheit 0 "Funktion_Init__ohne_Funktion" 1 "HV_System_spannungsfrei" 2 "HV_System_nicht_spannungsfrei" 3 "Fehler" ;
+VAL_ 1283 HV_Bordnetz_Fehler 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 1283 HV_Bordnetz_aktiv 0 "inaktiv" 1 "aktiv" ;
+VAL_ 1283 HVK_HV_Netz_Warnungen 0 "Keine_Warnung" 1 "Warntext_HV_Netz_Anf" 2 "Fehlertext_HV_Netz_Anf" 3 "Warnung_Kein_Wiederstart_moeglich" ;
+VAL_ 1283 HVK_HVLM_Sollmodus 0 "keine_Freigabe" 1 "Freigabe_Lademanager" 7 "Init" ;
+VAL_ 1283 HVK_HVPTC_Sollmodus 0 "Keine_Freigabe" 1 "Freigabe" 2 "Freigabe_ausgesetzt" 7 "Init" ;
+VAL_ 1283 HVK_EKK_Sollmodus 0 "Keine_Freigabe" 1 "Freigabe" 2 "Freigabe_ausgesetzt" 7 "Init" ;
+VAL_ 1283 HVK_DCDC_Sollmodus 0 "Standby" 1 "HV_On_Vorladen" 2 "Tiefsetzen" 3 "Hochsetzen" 4 "Pruefpuls_12V" 7 "Initialisierung" ;
+VAL_ 1283 HVK_BMS_Sollmodus 0 "HV_Off" 1 "HV_On" 3 "AC_Laden_erw" 4 "AC_Laden" 6 "DC_Laden" 7 "Init" ;
+VAL_ 1283 HVK_MO_EmSollzustand 0 "HvOff" 1 "HvStbyReq" 2 "HvStbyWait" 3 "HvBattOnReq" 4 "HvBattOnWait" 10 "HvOnIdle" 18 "HvOnDrvReq" 19 "HvOnDrvWait" 20 "HvOnDrvRdy" 28 "HvStepUpReq" 29 "HvStepUpWait" 30 "HvStepUp" 38 "HvStepDownReq" 39 "HvStepDownWait" 40 "HvStepDown" 46 "HvAcChPreReq" 47 "HvAcChPreWait" 48 "HvAcChReq" 49 "HvAcChWait" 50 "HvAcCh" 56 "HvDcChPreReq" 57 "HvDcChPreWait" 58 "HvDcChReq" 59 "HvDcChWait" 60 "HvDcCh" 67 "HvChOffReq" 68 "HvChOffWait" 69 "HvOnIdleReq" 70 "HvOnIdleWait" 96 "HvCpntOffReq" 97 "HvCpntOffWait" 98 "HvBattOffReq" 99 "HvBattOffWait" 109 "HvDcDcFailOffReq" 110 "HvDcDcFail" 119 "HvElmOffReq" 120 "HvElmOff" 126 "HvFailCpntOffReq" 127 "HvFailCpntOffWait" 128 "HvFailBattOffReq" 129 "HvFailBattOffWait" 130 "HvFailBattOff" 138 "HvFailUCtlReq" 139 "HvFailUCtlWait" 140 "HvFailUCtl" 150 "HvEmgcyOff" 255 "Init" ;
+VAL_ 1283 HVK_TN1_Sollmodus 0 "HV_Off" 1 "HV_On" 2 "reserviert" 3 "Initialisierung" ;
+VAL_ 1283 HVK_Istmodus_Anf 0 "nicht_angefordert" 1 "angefordert" ;
+VAL_ 1362 HVEM_Abschaltstatus 0 "100" 1 "75" 2 "50" 3 "25" 7 "Init" ;
+VAL_ 1362 HVEM_SollStrom_HV 2046 "Init" 2047 "Fehler" ;
+VAL_ 1362 HVEM_Nachladen_Anf 0 "keine_Anforderung" 1 "Nachladen_angefordert" ;
+VAL_ 1362 HVEM_NVNachladen_Energie 254 "Init" 255 "Fehler" ;
+VAL_ 1400 BMS_DCLS_MaxLadeStrom 510 "Init" 511 "Fehler" ;
+VAL_ 1400 BMS_DCLS_Spannung 1022 "Init" 1023 "Fehler" ;
+VAL_ 1400 BMS_Status_DCLS 0 "inaktiv" 1 "i_O" 2 "n_i_O" 3 "aktiv" ;
+VAL_ 1442 BMS_Soll_SOC_HiRes 2046 "Init" 2047 "Fehler" ;
+VAL_ 1442 BMS_Kapazitaet_02 2047 "Init" ;
+VAL_ 1442 BMS_Fehlerstatus 0 "Komponente_IO" 1 "Eingeschr_KompFkt_Isofehler_I" 2 "Eingeschr_KompFkt_Isofehler_II" 3 "Eingeschr_KompFkt_Interlock" 4 "Eingeschr_KompFkt_SD" 5 "Eingeschr_KompFkt_Leistungsred" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 1442 BMS_IstModus 0 "HV_inaktiv" 1 "Fahren_HV_aktiv" 2 "stBalancing" 3 "externes_Laden" 4 "AC_Laden" 5 "Error_Batt" 6 "DC_Laden" 7 "Init" ;
+VAL_ 1442 BMS_OBD_Lampe_Anf 0 "kein_MIL_Request" 1 "MIL_Request" ;
+VAL_ 1442 BMS_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 1442 BMS_Status_ServiceDisconnect 0 "gesteckt" 1 "gezogen" ;
+VAL_ 1482 BMS_RIso_Ext 4094 "Init" 4095 "Fehler" ;
+VAL_ 1482 BMS_Gesamtst_Spgfreiheit 0 "Funktion_nicht_aktiviert" 1 "HV_System_spannungsfrei" 2 "HV_System_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 1482 BMS_Ausgleichsladung_Anf 1 "Balancing_Request" ;
+VAL_ 1482 BMS_MaxEnergieinhalt 2046 "Init" 2047 "Fehler" ;
+VAL_ 1482 BMS_Balancing_Aktiv 0 "Init" 1 "aktiv" 2 "nicht_aktiv" ;
+VAL_ 1482 BMS_Freig_max_Performanz 0 "Init" 1 "verfuegbar" 2 "nicht_verfuegbar" 3 "eingeschraenkt_verfuegbar" ;
+VAL_ 1482 BMS_Batteriediagnose 1 "Anzeige_Batterie" 4 "Anzeige_Batterie_OK" 5 "Anzeige_Batterie_Laden" 6 "Anzeige_Batterie_Pruefen" 7 "Fehler" ;
+VAL_ 1482 BMS_Ladevorgang_aktiv 0 "inaktiv" 1 "aktiv" ;
+VAL_ 1482 BMS_Energieinhalt 2046 "Init" 2047 "Fehler" ;
+VAL_ 1485 DC_Temperatur 254 "Init" 255 "Fehler" ;
+VAL_ 1485 DC_IstSpannung_EKK_HV 255 "Init" ;
+VAL_ 1485 DC_Status_Spgfreiheit_HV 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 1485 DC_IstModus_02 0 "Standby" 1 "HV_On_Vorladen" 2 "Tiefsetzen" 3 "Hochsetzen" 4 "Pruefimpuls_12V" 5 "Fehler" 7 "Initialisierung" ;
+VAL_ 1485 DC_Abregelung_Temperatur 0 "keine_Abregelung" 1 "Abregelung_Temp" ;
+VAL_ 1485 DC_Peakstrom_verfuegbar 0 "Peakstrom_nicht_verfuegbar" 1 "Peakstrom_verfuegbar" ;
+VAL_ 1485 DC_Fehlerstatus 0 "Komponente_IO" 1 "Eingeschr_KompFkt_Entlad_defekt" 3 "Eingeschr_KompFkt_Interlock" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 2463978640 LAD2_Status_Pfad3 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Pfad2 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Pfad1 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Phasenumschaltung2 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Phasenumschaltung1 0 "kein_Fehler" 1 "Fehler" ;
+VAL_ 2463978640 LAD2_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 2463978640 LAD2_Fehlerstatus 0 "Komponente_IO" 2 "Eingeschr_KompFkt_AC_Lad_NIO" 3 "Eingeschr_KompFkt_Interlock" 4 "Eingeschr_KompFkt_KS_aktiv" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 2463978640 LAD2_IstSpannung_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978640 LAD2_Temperatur 254 "Init" 255 "Fehler" ;
+VAL_ 2463978640 LAD2_Abregelung_Temperatur 0 "inaktiv" 1 "aktiv" ;
+VAL_ 2463978640 LAD2_IstModus 0 "Standby" 1 "AC_Netzladung" 4 "PreCharge_aktiv" 5 "Fehler" 7 "Init" ;
+VAL_ 2589283607 AWC_MaxLadLeistung 510 "Init" 511 "Fehler" ;
+VAL_ 2589283607 AWC_IstStrom 510 "Init" 511 "Fehler" ;
+VAL_ 2589283607 AWC_IstModus 0 "Standby_AWCLaden_inaktiv" 1 "AWCLaden_aktiv" 2 "AWCLaden_Verzoegerung" 3 "AWCLaden_Deaktiviert" 6 "Init" 7 "Ladefehler" ;
+VAL_ 2589283607 AWC_Fehlerstatus 0 "Komponente_IO" 1 "Eingeschr_KompFkt_AWC_Lad_NIO" 2 "Eingeschr_KompFkt_reserve" 3 "Eingeschr_KompFkt_Interlock" 4 "Eingeschr_KompFkt_reserve" 5 "Eingeschr_KompFkt_reserve" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 2589283607 AWC_IstSpannung 1022 "Init" 1023 "Fehler" ;
+VAL_ 2589283607 AWC_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 2589283653 HVLB_Fehlerstatus 0 "Komponente_IO" 1 "Eingeschr_KompFkt_IntFehler" 3 "Eingeschr_KompFkt_Interlock" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 2589283653 HVLB_Warnzustand 0 "keine_Warnung" 1 "Derating_aktiv" 2 "SollModus_unplausibel" 3 "Spannungsdifferenz_zu_gross" ;
+VAL_ 2589283653 HVLB_AC_Laden_verfuegbar 0 "nicht_verfuegbar" 1 "verfuegbar" ;
+VAL_ 2589283653 HVLB_DC_Laden_mitBoost_verfuegb 0 "nicht_verfuegbar" 1 "verfuegbar" ;
+VAL_ 2589283653 HVLB_DC_Laden_ohneBoost_verfuegb 0 "nicht_verfuegbar" 1 "verfuegbar" ;
+VAL_ 2589283653 HVLB_IstSpannung_HVHS 4094 "Init" 4095 "Fehler" ;
+VAL_ 2589283653 HVLB_IstStrom_HVHS 4094 "Init" 4095 "Fehler" ;
+VAL_ 2589283653 HVLB_IstModus 0 "Standby" 1 "Laden_DC_ohne_Boost" 2 "Laden_DC_mit_Boost" 3 "Laden_AC" 4 "Fehler" 5 "Laden_DC_ohneBoost_ohneVorladung" 6 "Laden_DC_mitBoost_ohneVorladung" 7 "Init" ;
+VAL_ 2589283653 HVLB_StatusSpgfreiheit_HV 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_Spannungsfrei" ;
+VAL_ 2589283653 HVLB_IstSpannung_DCLS 4094 "Init" 4095 "Fehler" ;
+VAL_ 2589283653 HVLB_IstModus_TN1 0 "HV_Off" 1 "HV_On" 2 "Fehler" 3 "Initialisierung" ;
+VAL_ 1160 HVLM_MinStrom_DCLS 30 "Init" 31 "Fehler" ;
+VAL_ 1160 HVLM_MinSpannung_DCLS 510 "Init" 511 "Fehler" ;
+VAL_ 1160 HVLM_MaxStrom_DCLS 510 "Init" 511 "Fehler" ;
+VAL_ 1160 HVLM_IstStrom_DCLS 510 "Init" 511 "Fehler" ;
+VAL_ 1160 HVLM_MaxSpannung_DCLS 1022 "Init" 1023 "Fehler" ;
+VAL_ 1160 HVLM_MaxLadeLeistung 1022 "Init" 1023 "Fehler" ;
+VAL_ 1340 HVLM_MaxBatLadestromHV 254 "Init" 255 "Fehler" ;
+VAL_ 1340 HVLM_LadeAnforderung 0 "keine_Anforderung" 1 "AC_Laden" 2 "DC_Laden" 3 "Nachladen_12V" 4 "AC_Laden_AWC" 5 "Reserve" 6 "Init" 7 "Fehler" ;
+VAL_ 1340 HVLM_Stecker_Status 0 "Init" 1 "kein_Stecker_gesteckt" 2 "Stecker_erkannt_nicht_verriegelt" 3 "Stecker_erkannt_und_verriegelt" ;
+VAL_ 1340 HVLM_AWC_Sollmodus 0 "init" 1 "Inaktiv" 2 "Standby" 3 "AWCLaden" 4 "Notabschaltung" 5 "Reserve" 6 "Reserve" 7 "Fehler" ;
+VAL_ 1340 HVLM_Parken_beibehalten_HMS 0 "Parken_nicht_beibehalten" 1 "Parken_beibehalten" 2 "Init" 3 "Fehler" ;
+VAL_ 1340 HVLM_Anforderung_HMS 0 "keine_Anforderung" 1 "halten" 2 "parken" 3 "halten_Standby" 4 "anfahren" 5 "Loesen_ueber_Rampe" ;
+VAL_ 1340 HVLM_Fehlerstatus 0 "Komponente_IO" 1 "Eingeschr_KompFkt_DC_Lad_NIO" 2 "Eingeschr_KompFkt_AC_Lad_NIO" 3 "Eingeschr_KompFkt_Interlock" 4 "Eingeschr_KompFkt_reserve" 5 "Eingeschr_KompFkt_reserve" 6 "Keine_Komponentenfunktion" 7 "Init" ;
+VAL_ 1340 HVLM_HV_Anf 0 "keine_Anforderung" 1 "Laden_angefordert" 2 "Batteriekonditionierung_angefordert" 3 "Standklimatisierung_angefordert" ;
+VAL_ 1340 HVLM_IstModus_02 0 "inaktiv" 1 "aktiv" 2 "Init" 3 "Fehler" ;
+VAL_ 1340 HVLM_VK_Modus 0 "keine Vorkonditionierung" 1 "Sofort-Konditionierung" 2 "zeitversetzte Konditionierung" 3 "Fehler" ;
+VAL_ 1340 HVLM_VK_STH_Einsatz 0 "Verbrennerstandheizung verbieten" 1 "Automatik (Verbrennerstandheizung erlauben)" 2 "Verbrennerstandheizung erzwingen" 3 "reserviert" 4 "reserviert" 5 "reserviert" 6 "Init" 7 "Fehler" ;
+VAL_ 1340 HVLM_Ladeart 0 "keine_Auswahl" 1 "AC_Laden" 2 "DC_Laden" 3 "Konditionierung" ;
+VAL_ 1340 HVLM_Anf_Ladescreen 0 "Ladescreen_off" 1 "Ladescreen_on" ;
+VAL_ 1340 HVLM_Status_Netz 0 "Fzg_nicht_am_Netz" 1 "Fzg_ist_am_Stromnetz" ;
+VAL_ 1340 HVLM_HVEM_MaxLeistung 510 "Init" 511 "Fehler" ;
+VAL_ 1340 HVLM_Standklima_Timer_Status 0 "Standklimatimer_nicht_aktiv" 1 "Standklimatimer_aktiv" ;
+VAL_ 1340 HVLM_STH_Betriebsmodus 0 "Keine_Klimatisierung" 1 "Heizen" 2 "Abtauen" 6 "Init" 7 "Fehler" ;
+VAL_ 1380 LAD_Verlustleistung 254 "Init" 255 "Fehler" ;
+VAL_ 1380 LAD_Temperatur 254 "Init" 255 "Fehler" ;
+VAL_ 1380 LAD_Status_Spgfreiheit 0 "Init" 1 "HV_Komponente_spannungsfrei" 2 "HV_Komp_nicht_spannungsfrei" 3 "Fehler_nicht_spannungsfrei" ;
+VAL_ 1380 LAD_IstStrom_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 1380 LAD_IstSpannung_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 1380 LAD_AC_Istspannung 510 "Init" 511 "Fehler" ;
+VAL_ 1380 LAD_IstModus 0 "Standby" 1 "AC_Netzladung" 3 "DC_Netzladung" 4 "PreCharge_aktiv" 5 "Fehler" 7 "Init" ;
+VAL_ 1381 HVLM_IstSpannung_HV 1022 "Init" 1023 "Fehler" ;
+VAL_ 1381 HVLM_IsoMessung_Anf 0 "Laden_mit_Isomessung" 1 "Laden_ohne_Isomessung" ;
+VAL_ 1381 HVLM_Ladetexte 0 "Keine_Anzeige" 1 "AC_Laden_nicht_moeglich" 2 "DC_Laden_nicht_moeglich" 3 "AC_und_DC_Laden_nicht_moeglich" ;
+VAL_ 1381 HVLM_FreigabeKlimatisierung 0 "keine_Freigabe" 1 "Freigabe" 2 "Init" 3 "Fehler" ;
+VAL_ 1381 PnC_Trigger_OBC_cGW 0 "PnC_Init" 1 "PnC_NoNeeds" 2 "PnC_ReportUnknownRootCert" 3 "PnC_CreateVehicleCert" 4 "PnC_DP_RootCertContainer" 5 "PnC_DP_CapabilityIsoTpInfo" 6 "PnC_DP_Contract" 7 "PnC_DP_VehicleCert" 15 "PnC_Error" ;
+VAL_ 1381 HVLM_Start_Spannungsmessung_DCLS 0 "inaktiv" 1 "DCLS_mit_Diode_Start_Messung" 2 "DCLS_ohne_Diode_Start_Messung" 3 "reserve" ;
+VAL_ 1381 HVLM_Stecker_Verriegeln 0 "Stecker_entriegeln" 1 "Stecker_verriegeln" 2 "Init" 3 "keine_Anforderung" ;
+VAL_ 1381 HVLM_FreigabeTankdeckel 0 "keine_Freigabe" 1 "Freigabe" 2 "Init" 3 "Fehler" ;
+VAL_ 1381 HVLM_LG_Sollmodus 0 "Standby" 1 "Netzladung" ;
+VAL_ 1381 HVLM_MaxStrom_Netz 126 "Init" 127 "Fehler" ;
+VAL_ 1381 HVLM_Zustand_LED 0 "Farbe_1__aus" 1 "Farbe_2__weiss" 2 "Farbe_3__gelb" 3 "Farbe_4__gruen" 4 "Farbe_5__rot" 5 "Farbe_3_pulsierend" 6 "Farbe_4_pulsierend" 7 "Farbe_5_pulsierend" 8 "Farbe_4_5_pulsierend" 9 "Farbe_4__gruen_blinkend" 14 "Init" 15 "Fehler" ;
+VAL_ 1381 HVLM_Schluessel_Anfrage 0 "Keine_Anfrage_Init" 1 "Suchanfrage_LKL_1_aktiv" 2 "Suchanfrage_LKL_2_aktiv" 3 "Reserve" ;
+VAL_ 1381 HVLM_Ladesystemhinweise 0 "kein_Hinweis" 1 "Ladesystem_defekt" 2 "Ladesaeule_inkompatibel" 3 "DC_Laden_nicht_moeglich" ;
+VAL_ 1381 HVLM_HV_Abstellzeit 254 "Init" 255 "Fehler" ;
+VAL_ 1662 LAD_Fehlerzustand 0 "kein_Fehler_aktiv" 1 "Fehler_aktiv_Laden_beendet" ;
+VAL_ 1662 LAD_Warnzustand 0 "keine_Warnung" 1 "Warnung_aktiv" ;
+VAL_ 1662 LAD_MaxLadLeistung_HV_Offset 0 "LAD_MaxLadLeistung_HV +0W" 1 "LAD_MaxLadLeistung_HV +25W" 2 "LAD_MaxLadLeistung_HV +50W" 3 "LAD_MaxLadLeistung_HV +75W" ;
+VAL_ 1662 LAD_Kuehlbedarf 0 "kein_Kuehlbedarf" 1 "geringer_Kuehlbedarf" 2 "mittlerer_Kuehlbedarf" 3 "hoher_Kuehlbedarf" ;
+VAL_ 1662 LAD_Stecker_Verriegelt 0 "nicht_verriegelt" 1 "verriegelt" ;
+VAL_ 1662 LAD_CP_Erkennung 0 "CP_nicht_erkannt" 1 "CP_erkannt" ;
+VAL_ 1662 LAD_PRX_Stromlimit 0 "13_Ampere" 1 "20_Ampere" 2 "32_Ampere" 3 "63_Ampere" 6 "Init" 7 "Fehler" ;
+VAL_ 1662 LAD_MaxLadLeistung_HV 510 "Init" 511 "Fehler" ;
+VAL_ 1662 LAD_Abregelung_BuchseTemp 0 "keine_Abregelung" 1 "Abregelung_Buchsentemp" ;
+VAL_ 1662 LAD_Abregelung_IU_Ein_Aus 0 "keine_Abregelung" 1 "Abregelung_UI" ;
+VAL_ 1662 LAD_Abregelung_Temperatur 0 "keine_Begrenzung" 1 "Abregelung_Temp" ;
+VAL_ 2463978610 HVLM_Ladeanzeige_Intens_Front 126 "Init" 127 "Fehler" ;
+VAL_ 2463978610 HVLM_Ladeanzeige_Intens_Heck 126 "Init" 127 "Fehler" ;
+VAL_ 2463978610 HVLM_Ladeanzeige_Status 0 "Funktion_Aus" 1 "Funktion_Ein_ohne_SOC" 2 "Funktion_Ein_mit_SOC" 3 "Reserve" ;
+VAL_ 2463978610 HVLM_Ladeanzeige_Anf 0 "Licht_Aus" 1 "Licht_An" ;
+VAL_ 2463978610 HVLM_RtmWarnLadeKommunikation 0 "kein_Fehler" 1 "Fehler_Stufe_1" 2 "Fehler_Stufe_2" 3 "Fehler_Stufe_3" 4 "reserviert" 5 "reserviert" 6 "reserviert" 7 "reserviert" ;
+VAL_ 2463978610 HVLM_RtmWarnLadestatus 0 "kein_Fehler" 1 "Fehler_Stufe_1" 2 "Fehler_Stufe_2" 3 "Fehler_Stufe_3" 4 "reserviert" 5 "reserviert" 6 "reserviert" 7 "reserviert" ;
+VAL_ 2463978610 HVLM_RtmWarnLadesystem 0 "kein_Fehler" 1 "Fehler_Stufe_1" 2 "Fehler_Stufe_2" 3 "Fehler_Stufe_3" 4 "reserviert" 5 "reserviert" 6 "reserviert" 7 "reserviert" ;
+VAL_ 2463978610 HVLM_RtmWarnLadeverbindung 0 "kein_Fehler" 1 "Fehler_Stufe_1" 2 "Fehler_Stufe_2" 3 "Fehler_Stufe_3" 4 "reserviert" 5 "reserviert" 6 "reserviert" 7 "reserviert" ;
+VAL_ 2463978641 HVLM_HVLB_SollModus 0 "Standby" 1 "Laden_DC_ohneBoost" 2 "Laden_DC_mitBoost" 3 "Laden_AC" 4 "Notabschaltung" 5 "Laden_DC_ohneBoost_ohneVorladung" 6 "Laden_DC_mitBoost_ohneVorladung" 7 "Init" ;
+VAL_ 2463978641 HVLM_HVLB_SollSpannung_HVLS 4094 "Init" 4095 "Fehler" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad3 254 "Init" 255 "Fehler" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad2 254 "Init" 255 "Fehler" ;
+VAL_ 2463978642 LAD_SollStrom_HV_Pfad1 254 "Init" 255 "Fehler" ;
+VAL_ 2463978643 LAD_Max_LadeSpannung_LAD2 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_Freigabe_LAD2 0 "keine_Freigabe" 1 "Freigabe" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L3 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L2 1022 "Init" 1023 "Fehler" ;
+VAL_ 2463978643 LAD_AC_MaxStrom_L1 1022 "Init" 1023 "Fehler" ;
+VAL_ 2589283485 HVLM_Dauer_Klima_02 61 "default" 62 "Init" 63 "Fehler" ;
+VAL_ 2589283485 HVLM_BattKond_Anf 0 "keine_Anforderung" 1 "Anforderung_Heizstufe_1" 2 "Anforderung_Heizstufe_2" 6 "Init" 7 "Fehler" ;
+VAL_ 2589283605 HVLM_AWC_Sollstrom 510 "Init" 511 "Fehler" ;
+VAL_ 2589283661 HVLM_LadegrenzeAnfr_Zaehler 14 "Init" 15 "Fehler" ;
+VAL_ 2589283661 HVLM_LadegrenzeAnfr_Leistung 4094 "Init" 4095 "Fehler" ;
+VAL_ 2589283661 HVLM_EnergieAnfr_Zaehler 14 "Init" 15 "Fehler" ;
+VAL_ 2589283661 HVLM_EnergieAnfr_SocZiel 126 "Init" 127 "Fehler" ;
+VAL_ 2589283661 HVLM_EnergieAnfr_SocStart 126 "Init" 127 "Fehler" ;
+VAL_ 2589283661 HVLM_PlanAnfr_Ladeart 0 "keine_Ladeart" 1 "AC_Laden" 2 "DC_Laden_ohne_Boost" 3 "DC_Laden_mit_Boost" 4 "AWC_Laden" 5 "Reserve" 6 "Init" 7 "Fehler" ;
+VAL_ 2589283661 HVLM_PlanAnfr_Dauer 1022 "Init" 1023 "Fehler" ;
+VAL_ 2589283661 HVLM_PlanAnfr_Zaehler 14 "Init" 15 "Fehler" ;
+VAL_ 2589283661 HVLM_PlanAnfr_Leistung 4094 "Init" 4095 "Fehler" ;
+VAL_ 2589283663 LAD_PlanAntw_Zaehler 14 "Init" 15 "Fehler" ;
+VAL_ 2589283663 LAD_PlanAntw_Verlustleistung 4094 "Init" 4095 "Fehler" ;
+
+
+
