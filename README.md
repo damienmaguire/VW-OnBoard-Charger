@@ -40,6 +40,8 @@ https://vimeo.com/773013251
 
 Firmware reverse-engineering notes for the VW / Audi MLBevo onboard chargers are in [`MLBevo_Firmware_RE/`](MLBevo_Firmware_RE/).
 
+- **[Bench Bring-Up Procedure, Blocker Audit & Code-Out Matrix (`OBC1` & `OBC2`)](MLBevo_Firmware_RE/BENCH_BRINGUP_PROCEDURE.md)** — HVIL, HVDC-before-AC sequencing, CAN/E2E watchdogs, `DID 0x0600` code-out matrix for `sw/mlbevo_coding_tool.py`, and step-by-step bring-up & shutdown checklist.
+
 ### `5QE915684A` 11 kW `OBC1` (SW `1031`)
 
 Folder: [`MLBevo_Firmware_RE/5QE915684A_11kW_OBC1/`](MLBevo_Firmware_RE/5QE915684A_11kW_OBC1/)

@@ -98,10 +98,10 @@ Per-phase HV DC output current targets (3 independent 3.6 kW channels = 11 kW to
 | `LAD2_Abregelung_Temperatur` | 15 | 1 | 1, 0 | — | Thermal derating active flag `[C]`/`[X]` |
 | `LAD2_Temperatur` | 16 | 8 | 1, -40 | °C | Internal charger temperature (-40..+213 °C; 254=Init, 255=Error) `[C]`/`[X]` |
 | **`LAD2_IstSpannung_HV`** | 24 | 10 | 1, 0 | V | Measured HV DC output voltage (0..1021 V) `[C]`/`[X]` |
-| `LAD2_Fehlerstatus` | 34 | 2 | 1, 0 | — | Fault severity (`0=kein_Fehler`, `1=Warnung`, `2=Fehler`, `3=Init`) `[C]`/`[X]` |
-| `LAD2_Status_Spgfreiheit` | 36 | 2 | 1, 0 | — | HV voltage-free status `[C]`/`[X]` |
-| `LAD2_Status_Phasenumschaltung1/2` | 38 / 39 | 1 / 1 | 1, 0 | — | Phase-switch relay states 1 & 2 `[C]`/`[X]` |
-| `LAD2_Status_Pfad1/2/3` | 40 / 41 / 42 | 1 / 1 / 1 | 1, 0 | — | Power path 1/2/3 active flags `[C]`/`[X]` |
+| `LAD2_Fehlerstatus` | 34 | 3 | 1, 0 | — | Fault severity (`0=kein_Fehler`, `1=DC_nicht_iO`, `2=AC_nicht_iO`, `3=Interlock`, `6=Keine_Komponentenfunktion`, `7=Init`) `[C]`/`[X]` |
+| `LAD2_Status_Spgfreiheit` | 37 | 2 | 1, 0 | — | HV voltage-free status `[C]`/`[X]` |
+| `LAD2_Status_Phasenumschaltung1/2` | 39 / 40 | 1 / 1 | 1, 0 | — | Phase-switch relay states 1 & 2 `[C]`/`[X]` |
+| `LAD2_Status_Pfad1/2/3` | 41 / 42 / 43 | 1 / 1 / 1 | 1, 0 | — | Power path 1/2/3 active flags `[C]`/`[X]` |
 | `FW_Rsv_12DD5490_b44_20` | 44 | 20 | 1, 0 | — | **FW vs KMatrix diff:** Unused E2E tail padding signal in FW `Com` `[C]` |
 
 ### 4.2 `0x12DD5494` — `LAD2_02` (Extended 29-bit, DLC 8, 100 ms, No E2E) `[C]`
