@@ -400,6 +400,16 @@ class UdsClient:
     def session(self, sub: int) -> bytes:
         return self.request(bytes([0x10, sub]))
 
+    def security_access(self, level: int = 0x01, key: bytes | None = None) -> bytes:
+        """UDS 0x27 Security Access.
+        key=None → request seed only and return the response.
+        key given → send key (level+1) and return the positive response.
+        """
+        seed_resp = self.request(bytes([0x27, level]))
+        if key is None:
+            return seed_resp
+        return self.request(bytes([0x27, level + 1]) + key)
+
     def read_did(self, did: int) -> bytes:
         resp = self.request(bytes([0x22, did >> 8, did & 0xFF]))
         if len(resp) < 3 or (resp[1] << 8 | resp[2]) != did:
@@ -515,18 +525,13 @@ class MockObcUds:
                 self._neg(bus, sid, 0x33)
                 return
             self.dids[did] = bytes(req[3:])
-            self.writes.append((did, bytes(req[3:])))
+            self.writes.append((did, self.dids[did]))
             self._respond(bus, bytes([0x6E, req[1], req[2]]))
-        elif sid == 0x19 and len(req) >= 3:
-            out = bytearray([0x59, req[1], 0xFF])
-            for dtc, st in self.dtcs:
-                out += bytes([(dtc >> 16) & 0xFF, (dtc >> 8) & 0xFF, dtc & 0xFF, st])
-            self._respond(bus, bytes(out))
+        elif sid == 0x19 and len(req) >= 2 and req[1] == 0x02:
+            # reportDTCByStatusMask - simplified
+            self._respond(bus, bytes([0x59, 0x02, 0xFF]) + b"\x00" * 4)
         elif sid == 0x14:
             self.dtcs = []
             self._respond(bus, bytes([0x54]))
-        elif sid == 0x27:
-            # Out of scope: the mock refuses, like a real ECU with a wrong key.
-            self._neg(bus, sid, 0x12)
         else:
             self._neg(bus, sid, 0x11)
