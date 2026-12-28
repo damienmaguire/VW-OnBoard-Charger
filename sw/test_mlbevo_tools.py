@@ -834,6 +834,90 @@ class TestObc2Tools(unittest.TestCase):
         self.assertEqual(bus.sent, [])
 
 
+class TestObc1MinimalBench(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.getcwd()
+        os.chdir(self.tmp.name)
+        self.bus, self.ecu = coding.mock_charger(P)
+        self.ecu.write_needs_security = False
+
+    def tearDown(self):
+        os.chdir(self.old)
+        self.tmp.cleanup()
+
+    def run_tool(self, *argv):
+        out = []
+        rc = coding.main(list(argv), bus=self.bus, out=out.append, input_fn=lambda p: "")
+        return rc, "\n".join(out)
+
+    def new_coding(self, txt):
+        for line in txt.splitlines():
+            if line.startswith("New coding:"):
+                return bytes.fromhex(line.split()[-1])
+        self.fail("no new coding in output: " + txt)
+
+    def test_minimal_bench_clears_every_listed_bit(self):
+        rc, txt = self.run_tool("ev-preset", "--minimal-bench", "--dry-run")
+        self.assertEqual(rc, 0, txt)
+        new = self.new_coding(txt)
+        self.assertEqual(DONOR, bytes.fromhex("7A59AC6742080E000000"))
+        for byte, bit, why in profiles.OBC1_MINIMAL_BENCH_BITS:
+            self.assertEqual((new[byte] >> bit) & 1, 0, f"Byte {byte} bit {bit} ({why})")
+        self.assertEqual(len(profiles.OBC1_MINIMAL_BENCH_BITS), 21)
+        # no other bit changed
+        allowed = {(b, i) for b, i, _ in profiles.OBC1_MINIMAL_BENCH_BITS}
+        for byte in range(10):
+            for bit in range(8):
+                if (byte, bit) not in allowed:
+                    self.assertEqual((new[byte] >> bit) & 1, (DONOR[byte] >> bit) & 1, f"Byte {byte} bit {bit}")
+        self.assertEqual(new.hex().upper(), "1241A04040080A000000")
+        self.assertEqual(self.ecu.writes, [])
+
+    def test_protected_bits_unchanged(self):
+        for extra in ([], ["--ac-current", "16"], ["--disable-local-hvil"],
+                      ["--ac-current", "16", "--disable-local-hvil"]):
+            rc, txt = self.run_tool("ev-preset", "--minimal-bench", "--dry-run", *extra)
+            new = self.new_coding(txt)
+            self.assertEqual((new[6] >> 0) & 1, (DONOR[6] >> 0) & 1, extra)
+            self.assertEqual((new[0] >> 7) & 1, (DONOR[0] >> 7) & 1, extra)
+
+    def test_minimal_bench_composes(self):
+        rc, txt = self.run_tool("ev-preset", "--minimal-bench", "--ac-current", "16",
+                                "--disable-local-hvil", "--dry-run")
+        self.assertEqual(self.new_coding(txt).hex().upper(), "1241604000080A000000")
+
+    def test_disable_and_enable_local_hvil_obc1(self):
+        rc, txt = self.run_tool("ev-preset", "--disable-local-hvil", "--dry-run")
+        new = self.new_coding(txt)
+        self.assertEqual(new.hex().upper(), "7A59AC6702080E000000")
+        self.assertIn("BENCH ONLY", txt)
+        rc, txt = self.run_tool("ev-preset", "--enable-local-hvil", "--dry-run")
+        self.assertIn("Nothing to write", txt)   # donor already has it enabled
+        rc, txt = self.run_tool("ev-preset", "--disable-local-hvil", "--enable-local-hvil", "--dry-run")
+        self.assertEqual(rc, 1)
+
+    def test_minimal_bench_write_with_yes(self):
+        rc, txt = self.run_tool("ev-preset", "--minimal-bench", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertEqual(self.ecu.dids[0x0600].hex().upper(), "1241A04040080A000000")
+
+    def test_minimal_bench_refused_on_obc2(self):
+        bus, ecu = coding.mock_charger(profiles.OBC2)
+        out = []
+        rc = coding.main(["--profile", "obc2", "ev-preset", "--minimal-bench", "--dry-run"],
+                         bus=bus, out=out.append, input_fn=lambda p: "")
+        self.assertEqual(rc, 1)
+        self.assertIn("OBC1-only", "\n".join(out))
+        self.assertEqual(ecu.writes, [])
+
+    def test_obc1_hvil_label(self):
+        f = coding.field_for_bit(P, 4, 6)
+        self.assertIsNotNone(f)
+        self.assertEqual(f.opt, "0x1C")
+        self.assertIn("Local HV interlock", f.label)
+
+
 if __name__ == "__main__":
     print("cantools cross-check:", "enabled" if CT is not None else "cantools not installed - bit-level checks only")
     unittest.main(verbosity=2)

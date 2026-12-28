@@ -43,6 +43,8 @@ Preview EV-conversion coding changes without writing (`--dry-run`):
 python3 mlbevo_coding_tool.py -i can0 ev-preset --ac-current 16 --dry-run
 ```
 
+OBC1 `ev-preset` options: `--minimal-bench` clears unused flap, lock, PLC/PnC, resistor and button bits (OBC1 only); `--disable-local-hvil` / `--enable-local-hvil` set Byte 4 bit 6 (bench only, HVIL is a safety circuit).
+
 Read or clear fault codes:
 
 ```bash

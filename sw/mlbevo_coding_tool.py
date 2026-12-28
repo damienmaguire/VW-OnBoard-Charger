@@ -340,7 +340,14 @@ class CodingTool:
         return self.write_coding(bytes(new), args, "before_set_bit")
 
     def cmd_ev_preset(self, args):
+        if args.disable_local_hvil and args.enable_local_hvil:
+            self.out("Use either --disable-local-hvil or --enable-local-hvil, not both.")
+            return 1
         if self.p.key == "obc2":
+            if args.minimal_bench:
+                self.out("--minimal-bench is OBC1-only. For OBC2 use --variant, --disable-local-hvil "
+                         "and --ac-current instead.")
+                return 1
             return self.ev_preset_obc2(args)
         before = self.read_coding()
         new = bytearray(before)
@@ -369,6 +376,19 @@ class CodingTool:
         if args.no_cover_lock_b:
             new[3] &= ~1 & 0xFF
             self.out("  Byte 3 bit 0 -> 0 (Port B cover-lock detection not wired)")
+        if args.minimal_bench:
+            self.out("  --minimal-bench: clearing unused peripherals (OBC1):")
+            for byte, bit, why in profiles.OBC1_MINIMAL_BENCH_BITS:
+                was = (new[byte] >> bit) & 1
+                new[byte] &= ~(1 << bit) & 0xFF
+                self.out(f"    Byte {byte} bit {bit} -> 0   {why}" + ("" if was else "   (already 0)"))
+        if args.disable_local_hvil:
+            new[4] &= ~(1 << 6) & 0xFF
+            self.out("  Byte 4 bit 6 Local HV interlock -> 0 (disabled). BENCH ONLY: the HVIL loop is a "
+                     "safety circuit; never disable it on a vehicle or with HV connected uncontrolled.")
+        if args.enable_local_hvil:
+            new[4] |= (1 << 6)
+            self.out("  Byte 4 bit 6 Local HV interlock -> 1 (enabled)")
 
         self.out("Left as donor values on purpose:")
         self.out("  Byte 6 bit 0 (DC China Port): not the OBC1/OBC2 selector; do not rewrite it to 'force OBC1'.")
@@ -585,8 +605,11 @@ def build_parser():
     e.add_argument("--no-cover-lock-b", action="store_true", help="Byte 3 bit 0 = 0")
     e.add_argument("--variant", choices=["auto", "standalone", "obc1", "obc2"], default=None,
                    help="OBC2 only: Byte 5 bits 1:0 Variant Coding")
-    e.add_argument("--disable-local-hvil", action="store_true", help="OBC2 only: Byte 4 bit 6 = 0")
-    e.add_argument("--enable-local-hvil", action="store_true", help="OBC2 only: Byte 4 bit 6 = 1")
+    e.add_argument("--disable-local-hvil", action="store_true",
+                   help="Byte 4 bit 6 = 0 (local HV interlock disabled, BENCH ONLY)")
+    e.add_argument("--enable-local-hvil", action="store_true", help="Byte 4 bit 6 = 1 (local HV interlock enabled)")
+    e.add_argument("--minimal-bench", action="store_true",
+                   help="OBC1 only: clear unused flap, cover-lock, plug-lock, PLC/PnC, resistor, button bits")
     add_write_flags(e)
     s = sub.add_parser("set-coding")
     s.add_argument("hex")
