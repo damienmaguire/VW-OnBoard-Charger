@@ -41,6 +41,7 @@ https://vimeo.com/773013251
 Firmware reverse-engineering notes for the VW / Audi MLBevo onboard chargers are in [`MLBevo_Firmware_RE/`](MLBevo_Firmware_RE/).
 
 - **[Bench Bring-Up Procedure, Blocker Audit & Code-Out Matrix (`OBC1` & `OBC2`)](MLBevo_Firmware_RE/BENCH_BRINGUP_PROCEDURE.md)** — HVIL, HVDC-before-AC sequencing, CAN/E2E watchdogs, `DID 0x0600` code-out matrix for `sw/mlbevo_coding_tool.py`, and step-by-step bring-up & shutdown checklist.
+- **[Audi e-tron MLBevo `OBC1` `T60a` (`5Q0 906 379`) 60-Pin LV Connector Pinout Diagram (PNG)](MLBevo_Firmware_RE/Audi_etron_MLBevo_OBC1_T60a_Pinout.png)** / **[PDF](MLBevo_Firmware_RE/Audi_etron_MLBevo_OBC1_T60a_Pinout.pdf)** — mating-face view looking into the charger header, highlighting minimum bench pins and the 4-pin `OBC2` (`T60b`) subset.
 
 ### `5QE915684A` 11 kW `OBC1` (SW `1031`)
 
