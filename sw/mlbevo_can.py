@@ -21,6 +21,7 @@ import socket
 import struct
 import time
 from dataclasses import dataclass, field
+from typing import Optional
 
 
 # ---------------------------------------------------------------------------
@@ -400,16 +401,6 @@ class UdsClient:
     def session(self, sub: int) -> bytes:
         return self.request(bytes([0x10, sub]))
 
-    def security_access(self, level: int = 0x01, key: bytes | None = None) -> bytes:
-        """UDS 0x27 Security Access.
-        key=None → request seed only and return the response.
-        key given → send key (level+1) and return the positive response.
-        """
-        seed_resp = self.request(bytes([0x27, level]))
-        if key is None:
-            return seed_resp
-        return self.request(bytes([0x27, level + 1]) + key)
-
     def read_did(self, did: int) -> bytes:
         resp = self.request(bytes([0x22, did >> 8, did & 0xFF]))
         if len(resp) < 3 or (resp[1] << 8 | resp[2]) != did:
@@ -418,6 +409,19 @@ class UdsClient:
 
     def write_did(self, did: int, data: bytes) -> bytes:
         return self.request(bytes([0x2E, did >> 8, did & 0xFF]) + bytes(data))
+
+    def security_access(self, level: int = 0x01, key: Optional[bytes] = None) -> bytes:
+        """UDS 0x27 Security Access with a user-supplied key (no seed-key algorithm here).
+
+        Always requests the seed with 0x27 <level>.
+        key=None  -> returns the positive seed response (0x67 <level> <seed...>).
+        key given -> sends 0x27 <level+1> <key> and returns the positive response
+                     (0x67 <level+1>). Raises UdsError on a negative response
+                     (e.g. 0x35 invalid key, 0x36 too many attempts, 0x37 delay)."""
+        seed_resp = self.request(bytes([0x27, level & 0xFF]))
+        if key is None:
+            return seed_resp
+        return self.request(bytes([0x27, (level + 1) & 0xFF]) + bytes(key))
 
     def tester_present(self, suppress: bool = True) -> None:
         if suppress:
@@ -435,15 +439,24 @@ class MockObcUds:
     ISO-TP requests and answers UDS reads/writes from a DID dictionary."""
 
     def __init__(self, req_id=0x744, resp_id=0x7AE, dids=None, writable=None,
-                 write_needs_extended=True, write_needs_security=True, pending_reads=0):
+                 write_needs_extended=True, write_needs_security=True, pending_reads=0,
+                 expected_key: Optional[bytes] = None, require_security: Optional[bool] = None):
         self.req_id = req_id
         self.resp_id = resp_id
         self.dids = dict(dids or {})
         self.writable = set(writable or [])
         self.session = 0x01
         self.write_needs_extended = write_needs_extended
-        self.write_needs_security = write_needs_security
+        # require_security is an alias for write_needs_security
+        self.write_needs_security = write_needs_security if require_security is None else require_security
         self.security_unlocked = False
+        # When set, 0x27 is simulated: seed 11 22 33 44, unlock only with this key.
+        self.expected_key = None if expected_key is None else bytes(expected_key)
+        self.seed_level = None
+        self.seed = bytes([0x11, 0x22, 0x33, 0x44])   # dummy seed returned by 0x27
+        self.key_attempts = []                        # keys received, for tests
+        self.lockout_after = None                     # return 0x36 once this many wrong keys were sent
+        self.wrong_keys = 0
         self.pending_reads = pending_reads
         self.dtcs = [(0x0A1B2C, 0x2F), (0x123456, 0x08)]
         self.requests = []
@@ -474,6 +487,14 @@ class MockObcUds:
                 self._rx_buf = None
                 self._handle(bus, payload)
         # pci == 3: flow control from tester, ignored (mock sends all CFs at once)
+
+    @property
+    def unlocked(self) -> bool:
+        return self.security_unlocked
+
+    @unlocked.setter
+    def unlocked(self, value: bool) -> None:
+        self.security_unlocked = bool(value)
 
     def _respond(self, bus, payload: bytes):
         payload = bytes(payload)
@@ -525,13 +546,48 @@ class MockObcUds:
                 self._neg(bus, sid, 0x33)
                 return
             self.dids[did] = bytes(req[3:])
-            self.writes.append((did, self.dids[did]))
+            self.writes.append((did, bytes(req[3:])))
             self._respond(bus, bytes([0x6E, req[1], req[2]]))
-        elif sid == 0x19 and len(req) >= 2 and req[1] == 0x02:
-            # reportDTCByStatusMask - simplified
-            self._respond(bus, bytes([0x59, 0x02, 0xFF]) + b"\x00" * 4)
+        elif sid == 0x19 and len(req) >= 3:
+            out = bytearray([0x59, req[1], 0xFF])
+            for dtc, st in self.dtcs:
+                out += bytes([(dtc >> 16) & 0xFF, (dtc >> 8) & 0xFF, dtc & 0xFF, st])
+            self._respond(bus, bytes(out))
         elif sid == 0x14:
             self.dtcs = []
             self._respond(bus, bytes([0x54]))
+        elif sid == 0x27:
+            if self.expected_key is None or len(req) < 2:
+                # Default: refuse, like an ECU that does not accept this request.
+                self._neg(bus, sid, 0x12)
+                return
+            sub = req[1] & 0x7F
+            if sub % 2 == 1:
+                # Seed request
+                self.seed_level = sub
+                if self.security_unlocked:
+                    self._respond(bus, bytes([0x67, sub]) + bytes(len(self.seed)))
+                else:
+                    self._respond(bus, bytes([0x67, sub]) + self.seed)
+            else:
+                # Key send: must follow the matching seed request
+                if self.seed_level is None or sub != self.seed_level + 1:
+                    self._neg(bus, sid, 0x24)
+                    return
+                self.seed_level = None
+                self.key_attempts.append(bytes(req[2:]))
+                if self.lockout_after is not None and self.wrong_keys >= self.lockout_after:
+                    self._neg(bus, sid, 0x36)
+                    return
+                if bytes(req[2:]) == self.expected_key:
+                    self.security_unlocked = True
+                    self._respond(bus, bytes([0x67, sub]))
+                else:
+                    self.security_unlocked = False
+                    self.wrong_keys += 1
+                    if self.lockout_after is not None and self.wrong_keys >= self.lockout_after:
+                        self._neg(bus, sid, 0x36)
+                    else:
+                        self._neg(bus, sid, 0x35)
         else:
             self._neg(bus, sid, 0x11)

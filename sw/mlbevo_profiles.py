@@ -123,7 +123,7 @@ class ChargerProfile:
     supports_ccs: bool = True
     bench_kind: str = "obc1"
     coding_write_note: str = ("writing DID 0x0600 needs extended session 0x10 03 + 0x27 Security Access "
-                              "(05_CODING_OPTIONS.md). This tool enters 0x10 03 but does not do 0x27.")
+                              "(05_CODING_OPTIONS.md). The tool enters 0x10 03 and does 0x27 only with --login, --login-code or --security-key.")
 
 
 # ---------------------------------------------------------------------------
@@ -358,7 +358,7 @@ OBC1 = ChargerProfile(
     notes=[
         "No immobiliser, Component Protection, SFD or SecOC gate on SW 1031 [C] (01_IMMOBILISER_CHECK.md).",
         "Writing DID 0x0600 needs extended session 0x10 03 and VAG 0x27 Security Access [C] (05). "
-        "0x27 seed-key is out of scope for this tool.",
+        "Use --login, --login-code or --security-key for 0x27.",
         "0x564 bits 44..45 is LAD_Status_Spgfreiheit (HV voltage-free status) [X]; the earlier HVIL meaning is not confirmed.",
         "Live CCS contactor-close sequencing is still unverified [U].",
     ],
@@ -514,13 +514,13 @@ OBC2 = ChargerProfile(
         "UDS uses 29-bit ISO-TP: request 0x17FC00C6, response 0x17FE00C6 [C].",
         "No immobiliser, Component Protection, SecOC or SFD gate [C] (01_IMMOBILISER_CHECK.md).",
         "Firmware rejects Long Coding writes where (byte[2] >> 5) == 7 [C].",
-        "0x27 Security Access is out of scope for this tool.",
+        "Use --login, --login-code or --security-key for 0x27.",
     ],
 )
 OBC2.ac_current_lut = [6, 10, 13, 16, 32, 63]
 OBC2.supports_ccs = False
 OBC2.bench_kind = "obc2"
-OBC2.coding_write_note = ("The tool enters extended session 0x10 03 but does not do 0x27 Security Access. "
+OBC2.coding_write_note = ("The tool enters extended session 0x10 03 and does 0x27 Security Access only with --login, --login-code or --security-key. "
                           "Firmware rejects codings with (byte[2] >> 5) == 7 [C].")
 
 

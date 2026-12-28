@@ -405,8 +405,8 @@ class TestCodingTool(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(self.ecu.dtcs, [])
 
-    def test_raw_refuses_27(self):
-        rc, txt = self.run_tool("raw", "27", "01")
+    def test_raw_27_asks_confirmation(self):
+        rc, txt = self.run_tool("raw", "27", "01", answers=["no"])
         self.assertEqual(rc, 1)
         self.assertFalse(any(r[0] == 0x27 for r in self.ecu.requests))
 
@@ -916,6 +916,144 @@ class TestObc1MinimalBench(unittest.TestCase):
         self.assertIsNotNone(f)
         self.assertEqual(f.opt, "0x1C")
         self.assertIn("Local HV interlock", f.label)
+
+
+class TestSecurityAccess(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.getcwd()
+        os.chdir(self.tmp.name)
+
+    def tearDown(self):
+        os.chdir(self.old)
+        self.tmp.cleanup()
+
+    def setup_mock(self, expected_key=None, profile=None):
+        self.bus, self.ecu = coding.mock_charger(profile or P)
+        self.ecu.write_needs_security = True
+        self.ecu.expected_key = expected_key
+
+    def run_tool(self, *argv, answers=None):
+        out = []
+        answers = list(answers or [])
+        rc = coding.main(list(argv), bus=self.bus, out=out.append,
+                         input_fn=lambda p: answers.pop(0) if answers else "")
+        return rc, "\n".join(out)
+
+    def sent_27(self):
+        return [r for r in self.ecu.requests if r[0] == 0x27]
+
+    def test_client_security_access(self):
+        ecu = mc.MockObcUds(dids={}, expected_key=b"\x01\x02\x03\x04")
+        bus = mc.MockBus(peer=ecu)
+        uds = mc.UdsClient(mc.IsoTp(bus, 0x744, 0x7AE), timeout=0.5)
+        self.assertEqual(uds.security_access(0x01, None), bytes.fromhex("670111223344"))
+        self.assertEqual(uds.security_access(0x03), bytes.fromhex("670311223344"))
+        self.assertEqual(uds.security_access(0x01, b"\x01\x02\x03\x04"), bytes.fromhex("6702"))
+        self.assertTrue(ecu.unlocked)
+
+    def test_client_wrong_key_35(self):
+        ecu = mc.MockObcUds(dids={}, expected_key=b"\x01\x02\x03\x04")
+        uds = mc.UdsClient(mc.IsoTp(mc.MockBus(peer=ecu), 0x744, 0x7AE), timeout=0.5)
+        with self.assertRaises(mc.UdsError) as cm:
+            uds.security_access(0x01, b"\x00\x00\x00\x00")
+        self.assertEqual(cm.exception.nrc, 0x35)
+        self.assertFalse(ecu.unlocked)
+
+    def test_mock_default_still_refuses_27(self):
+        ecu = mc.MockObcUds(dids={})
+        uds = mc.UdsClient(mc.IsoTp(mc.MockBus(peer=ecu), 0x744, 0x7AE), timeout=0.5)
+        with self.assertRaises(mc.UdsError) as cm:
+            uds.security_access()
+        self.assertEqual(cm.exception.nrc, 0x12)
+        self.assertTrue(ecu.write_needs_security)
+        ecu2 = mc.MockObcUds(dids={}, require_security=False)
+        self.assertFalse(ecu2.write_needs_security)
+
+    def test_request_seed(self):
+        self.setup_mock(b"\x00\x00\x4E\x87")
+        rc, txt = self.run_tool("request-seed")
+        self.assertEqual(rc, 0, txt)
+        self.assertIn("11 22 33 44", txt)
+        self.assertIn(bytes([0x10, 0x03]), self.ecu.requests)
+        self.assertEqual(self.ecu.key_attempts, [])
+        rc, txt = self.run_tool("--security-level", "0x03", "request-seed")
+        self.assertIn("level 0x03", txt)
+
+    def test_valid_security_key_unlocks_write(self):
+        self.setup_mock(b"\x01\x02\x03\x04")
+        rc, txt = self.run_tool("set-coding", "7A596C6742080E000000", "--security-key", "01020304", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertEqual(self.ecu.dids[0x0600].hex().upper(), "7A596C6742080E000000")
+        self.assertTrue(self.ecu.unlocked)
+
+    def test_invalid_security_key_35(self):
+        self.setup_mock(b"\x01\x02\x03\x04")
+        rc, txt = self.run_tool("set-coding", "7A596C6742080E000000", "--security-key", "DEADBEEF", "--yes")
+        self.assertEqual(rc, 2)
+        self.assertIn("0x35", txt)
+        self.assertEqual(self.ecu.writes, [])
+
+    def test_no_key_never_sends_27(self):
+        self.setup_mock(b"\x01\x02\x03\x04")
+        rc, txt = self.run_tool("set-coding", "7A596C6742080E000000", "--yes")
+        self.assertEqual(rc, 2)
+        self.assertEqual(self.sent_27(), [])
+        self.assertIn("--login", txt)
+
+    def test_login_tries_common_logins(self):
+        self.setup_mock((20113).to_bytes(4, "big"))
+        rc, txt = self.run_tool("ev-preset", "--minimal-bench", "--login", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertEqual(self.ecu.dids[0x0600].hex().upper(), "1241A04040080A000000")
+        self.assertEqual(self.ecu.key_attempts, [(20103).to_bytes(4, "big"), (31347).to_bytes(4, "big"),
+                                                 (20113).to_bytes(4, "big")])
+
+    def test_login_code_only_tries_that_code(self):
+        self.setup_mock((12345).to_bytes(4, "big"))
+        rc, txt = self.run_tool("set-bit", "6", "2", "0", "--login-code", "12345", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertEqual(self.ecu.key_attempts, [(12345).to_bytes(4, "big")])
+        self.setup_mock((20103).to_bytes(4, "big"))
+        rc, txt = self.run_tool("set-bit", "6", "2", "0", "--login-code", "1234", "--yes")
+        self.assertEqual(rc, 2)
+        self.assertEqual(self.ecu.key_attempts, [(1234).to_bytes(4, "big")])
+
+    def test_login_two_byte_seed(self):
+        self.setup_mock((31347).to_bytes(2, "big"))
+        self.ecu.seed = b"\x12\x34"
+        rc, txt = self.run_tool("set-bit", "6", "2", "0", "--login", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertEqual(self.ecu.key_attempts[-1], (31347).to_bytes(2, "big"))
+
+    def test_login_stops_on_lockout_36(self):
+        self.setup_mock(b"\xAA\xBB\xCC\xDD")
+        self.ecu.lockout_after = 2
+        rc, txt = self.run_tool("set-coding", "7A596C6742080E000000", "--login", "--yes")
+        self.assertEqual(rc, 2)
+        self.assertIn("0x36", txt)
+        self.assertEqual(len(self.ecu.key_attempts), 2)
+        self.assertEqual(self.ecu.writes, [])
+
+    def test_login_obc2_extended_ids(self):
+        self.setup_mock((20103).to_bytes(4, "big"), profiles.OBC2)
+        rc, txt = self.run_tool("--profile", "obc2", "set-bit", "4", "6", "0", "--login", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertTrue(all(f.can_id == 0x17FC00C6 for f in self.bus.sent))
+
+    def test_raw_27_needs_confirmation(self):
+        self.setup_mock(b"\x01\x02\x03\x04")
+        rc, txt = self.run_tool("raw", "27", "01", answers=["no"])
+        self.assertEqual(rc, 1)
+        self.assertEqual(self.sent_27(), [])
+        rc, txt = self.run_tool("raw", "27", "01", "--yes")
+        self.assertEqual(rc, 0, txt)
+        self.assertIn("67 01 11 22 33 44", txt)
+
+    def test_pack_login(self):
+        self.assertEqual(coding.pack_login(20103, 4), bytes.fromhex("00004E87"))
+        self.assertEqual(coding.pack_login(20103, 0), bytes.fromhex("4E87"))
+        self.assertEqual(coding.COMMON_LOGINS, [20103, 31347, 20113, 12345, 1234])
 
 
 if __name__ == "__main__":

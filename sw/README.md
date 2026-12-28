@@ -61,7 +61,7 @@ For **OBC2**, add `--profile obc2` to any command, for example:
 python3 mlbevo_coding_tool.py --profile obc2 -i can0 read-coding
 ```
 
-> **Note:** Writing `DID 0x0600` requires `0x27` Security Access on top of extended session (`0x10 03`), which is not implemented here — reads, backups, and DTC commands work without it.
+> **Note:** Writing `DID 0x0600` requires `0x27` Security Access on top of extended session (`0x10 03`). Add `--login` to try the common VAG login codes, or `--login-code <decimal>` to try one code. If you already know the key bytes, use `--security-key <hex>` (and `--security-level`, default `0x01`). `request-seed` only reads the seed and sends no key. Login attempts stop at once if the charger reports a lockout (`0x36`) or a required delay (`0x37`). Reads, backups, and DTC commands work without security access.
 
 ---
 
