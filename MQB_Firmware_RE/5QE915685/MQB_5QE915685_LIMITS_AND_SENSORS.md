@@ -51,3 +51,34 @@ Sampled directly by the OBC via `CpVS` (`0xD18EC`, mV) with glitch counter (`CpV
 * Physical request `0x744` -> response `0x7AE` (and extended `0x17FC0244` -> `0x17FE0244` / `0x17F00044`).
 * Functional request `0x7DF` (and extended `0x17FD0200`); also listens on `0x700`, `0x703`.
 * UDS DIDs and DTCs were not decoded in this pass **[U]**.
+
+## 5. Pass 4 Confirmed Hardware Sensors, `OSEM` Plug-Lock & Power-Stage Limits [C]
+* **CP Voltage Glitch Filter & Wake Threshold (`CpVS` `FUN_ram_000D18EC`, `FUN_ram_000801FC`, `FUN_ram_00078336`):**
+  * Glitch filter rejects single-sample steps `> 1,000 mV` (`0x3E8`) for up to `20` (`0x14`) consecutive ticks (`CpVS_cntCpVltgGlitches_m`) [C].
+  * Wake / state-change callback threshold in `0x801FC`: **`> 4,936 mV` (`0x1348`)** (matches State C lower bound `4,937 mV`) [C].
+  * Telemetry scaling in `0x78336`: clamps `< 450 mV` (`0x1C2`) to `0`, else `/ 100` (0.1 V/LSB) [C].
+* **CP PWM & PP Voltage Sensors (`0x8991A`, `0x898BC`, `0x8954E`):**
+  * CP PWM duty (`0x8991A`): `0..1000` (**0.1%/LSB**, clamped at 100% in `0x78336`) [C].
+  * CP PWM frequency (`0x898BC`, `DAT_ram_febe825e`): 11-bit, **1 Hz/LSB** (`0..2047 Hz`) [C].
+  * PP voltage (`0x8954E`, `DAT_ram_febe831e`): raw ADC in **mV** (scaled `/ 100` -> 0.1 V/LSB in `0x78336`) [C].
+  * Exact IEC 61851 CP duty-to-amp and PP ohm-to-amp lookup tables inside Simulink `HVLM` remain **[U]**.
+* **`OSEM` Plug-Lock Actuator Thresholds (`0x353B0..0x353CE`, loaded by `FUN_ram_0006FD0A`):**
+  * `OSEM_cfgILockErrThres_m.olThresV` = **`200`** (`0xC8`, duplicated at `0x353B4` for safety check) [C].
+  * `OSEM_cfgILockErrThres_m.csThresV` = **`20`** (`0x14`, duplicated at `0x353B6`) [C]. (Exact physical unit mV/mA/ADC counts [U].)
+  * Four LED/actuator diagnostic structs at `0x353B8..0x353CE`: **`(1000, 5, 1000)`** x 4 [C].
+* **Power-Stage Efficiency & Dual Thermal Derating (`0x6AE4A`, `0x5FE20`, `0x693CE`):**
+  * `FUN_ram_0006AE4A` applies an AC-to-DC efficiency factor of **93% (`* 0x5D / 100`)**, max power clamp `uRamfebd0466 * 100`, and min current clamp `uRamfebd0468` [C].
+  * `FUN_ram_0005FE20` (current-setpoint thermal derating) and `FUN_ram_000693CE` (thermal state machine) compare coolant temp (`0x80BA8`) against RAM calibration mirrors `sRamfebd0126`/`sRamfebd0128` and `DAT_ram_febd046a`/`046c`/`046e`; a sensor fault (`0x7FFE`/`0x7FFF`) immediately forces current setpoint to `0` [C].
+  * **Why the numeric °C values of `DAT_ram_febd046a/c/e` & `sRamfebd0126/0128` remain [U]:** `0xFEBD0000..0xFEBEB207` is zero-initialized RAM (`@0x3562C`), and no PFlash pointer in `FD_00FLASHDATA.bin` initializes `0xFEBD0450..0xFEBD0480` or `0xFEBD0124..0xFEBD0128`; these calibration mirrors are populated at runtime from Data-Flash / NvM (not present in the PFlash ODX block) [C observation, I NvM source, U numeric values].
+
+## Pass 5 Additions (29 Dec 2026) — Confirmed ROM `.data` Thresholds & UDS `DID 0x0600` `[C]`
+* **Max HV DC Output Power (`0x6AE4A`, `ROM 0x1382FE` via `.data` copy `@0x137E4C`):** **`3,300 W`** (`uRamfebd0466 = 3300`), with minimum floor `uRamfebd0468 = 10` (`ROM 0x138300`) and 93% (`0x5D/100`) efficiency factor (`~3.55 kW` AC input) **[C]**.
+* **Coolant Thermal State Machine Thresholds (`0x69344` / `0x693CE`, `ROM 0x138302..06`):**
+  * `DAT_ram_febd046a` = **`35 °C`** (Level 1→2 threshold) **[C]**.
+  * `DAT_ram_febd046c` = **`45 °C`** (Level 2→3 / high cooling demand threshold) **[C]**.
+  * `DAT_ram_febd046e` = **`2 °C`** (hysteresis: 33 °C / 43 °C recovery) **[C]**.
+* **AC RMS Voltage Window (`0x6B3F2` / `0x6D2D6` / `0x6B45A`, `ROM 0x13830C..10`):**
+  * Undervoltage limit: **`90.0 V AC`** (`uRamfebd0474 = 900`, DEM `0xF4`, inhibits charging in `0x6D2D6`) **[C]**.
+  * AC presence qualification: **`10.0 V AC`** (`uRamfebd0476 = 100`) **[C]**.
+  * Overvoltage limit: **`264.0 V AC`** (`uRamfebd0478 = 2640`, DEM `0x1E`) **[C]**.
+* **UDS DIDs & Coding (`0x44088`, 140 DIDs; `0x43CBC`, 20 writable DIDs):** **`DID 0x0600`** is a **6-byte coding value** (`0xFEBE1C13..0xFEBE1C18`), writable in Extended Session (`0x03`) without `0x27` SecurityAccess (`wrSec = 0x03`) after `0xF198`/`0xF199`; see `MQB_5QE915685_CODE_OUT_AND_BENCH_BRINGUP.md` **[C]**.

@@ -123,8 +123,69 @@ All 182 functional TX signals (`0x3E724`) are Intel/LSB-first. Cycle times are d
 * **`0x38B` (AC Current & Limits, 100 ms):**
   * `16|8` (`OBC_AC_Current_Raw`): `0x77406` / `0x69F7E` reads AC DSP struct `DAT_ram_febd04e8`, valid `0..200` (`0xC8`), `254` = init, `255` = error [C] (consistent with **0.1 A/LSB -> 0..20.0 A** for a 16 A single-phase OBC [I]).
 
-## 6. Wake & Charge-Enable Chain
-* **Wake & FULL_COMM (`CanCust` `0x54480`):** Reads KL15 status via `0x76996` -> `0x64458` (`DAT_ram_febdf070`, populated from `0x3C0` via `0xC10B6`) and KL15 timeout via `0x55886` (`CanMon_msgState_m[21].timeoutActive`) [C]. When KL15 == 1 and not timed out, calls `0x5399A(2)` -> `ComM_RequestComMode(2, FULL_COMM)`; when KL15 == 0 or `0x3C0` times out (201 ticks ~ 2 s), calls `0x53554(2)` to release comm user 2 [C].
-* **Plug-In Wake (`SSM` / `0x80458`):** Hardware plug monitor (`SSM_wakeupPlugMonState_m`) samples PP voltage (`0x8954E`), CP voltage state (`0x803AE` -> `0x8034C`), and CP PWM duty (`0x8991A`) and can wake the unit independently of KL15 [C].
-* **KL30 Supervision (`0x5841A`):** KL30 must be in `9,001..16,999 mV` (9.00–17.00 V) to assert `CanMon` enable condition bit 0 [C].
-* **Charge-Enable Setpoint Gating:** No immobiliser, Component Protection, SecOC, or SFD check exists anywhere in the firmware [C]. Exact BMS/HV CAN command bit sequence (across `0x578`, `0x2AE`, `0x12DD54D0`, `0x1A555550`) that commands the DSP power stage to close HV and ramp current remains **[U]** and should be verified on a live bench with `0x3C0` + EVSE CP/PP active.
+### Pass 4 Confirmed TX Producers (`Com_SendSignal = 0xBB4EC`) [C]
+* **`0x565` (`m=0x78`, 500 ms + event):** All 7 payload signals (`0:8`, `12:4`, `24:7`, `32:2`, `34:2`, `36:2`, `53:1`) are written by `ChaMI_PostHvlm` (`0xCE3E4..0xCE6A4`) from `HVLM` output struct `param_3` [C].
+* **`0x594` (`m=0x79`, 500 ms + event):** All 20 payload signals (`12:9`, `21:2`, `23:3`, `26:3`, `29:1`, `30:9`, `39:1`, `40:1`, `41:1`, `42:2`, `44:1`, `45:2`, `47:1`, `48:2`, `50:2`, `52:2`, `56:5`, `61:1`, `62:1`, `63:1`) are written by `ChaMI_PostHvlm` (`0xCE2DC..0xCE714`) [C].
+* **`0x12DD5472` (`m=0x7A`, 500 ms + event):** 4 x 3-bit status/fault codes (`31:3`, `34:3`, `37:3`, `40:3`) written by `ChaMI_PostHvlm` (`0xCE730..0xCE784`) [C].
+* **`0x12DD54C1` (`m=0x7B`, 100 ms):** `51|13` (`OBC_12DD54C1_HvlmOut_13b`, `sig#144`) written by `ChaMI_PostHvlm` (`0xCE3C8` -> `0x47F56`) from `HVLM` `param_3+0x8E` [C].
+* **`0x17F00044` (`m=0x7C`, 500 ms):** All 6 active signals (`0:1`, `1:1`, `2:1`, `4:4`, `48:8`, `63:1`) written by `FUN_ram_000773B0` (`0x773DE..0x773FE`); `48|8` (`OBC_17F00044_WakeState_8b`) reads `DAT_ram_febd040a` from state machine `0x68BBC` [C].
+* **`0x1A555457` (`m=0x85`, 500 ms) & `0x1A555491` (`m=0x86`, 500 ms):** 50 x 2-bit status/fault flags (`0=OK`, `1=active`, `2=error`) driven by `FUN_ram_0006ECF0` via the 50-entry function-pointer table at `0x352A8` (10 groups x 5 flags); 5 payload bytes written by `0x6EC52` [C].
+* **`0x1A555490` (`m=0x87`, event-driven `per=0`):**
+  * `8|1` (`OBC_KL15_Active_Status`): written by `0x68D3A` -> `0x481D2`; mirrors `0x3C0 ZAS_Kl_15` when not timed out (`0x55886 == 0`) [C].
+  * `11|1` (`OBC_KL15_WakeHold_30s`): written by `0x68DB2` -> `0x4813C`; asserted `1` for `2999` ticks (~30 s) on `0x3C0 ZAS_Kl_15` rising edge [C].
+  * `7|1` (`0x68D6C` <- `0x607F6`) and `9|1` (`0x68D1C` <- `0x52E72`) [C].
+
+## 6. Exact Bench Bring-Up Requirements & `ChaMI`/`HVLM` RX Dataflow
+
+### A. Hardware Inputs Required on the Bench
+| Input | Confirmed Requirement / Operating Window | Code Evidence | Status |
+|---|---|---|---|
+| **KL30 (+12 V)** | **9.00–17.00 V** (`9,001..16,999 mV`) required to assert `CanMon` enable condition bit 0 | `0x5841A` (`Cl30Meas`) | [C] |
+| **KL15 (Ignition)** | CAN-based via **`0x3C0` bit 17 (`ZAS_Kl_15`, `sb=17:1`) = 1**; requests `FULL_COMM` user 2 (`0x5399A(2)`) | `0x5447E` -> `0x76996` -> `0x64458` | [C] |
+| **CAN Bus** | Classic CAN, **500 kbit/s** (bit-timing `0x022B0004` @ 40 MHz [I]), Channel 0 | `0xB26EE` | [C] / [I] |
+| **AC Mains (L1/N/PE)** | Single-phase 230 V AC (DSP measures `0..509 V`, 1 V/LSB in `0x564`; AC current `0..200` in `0x38B`) | `0x69F48`, `0x69F7E` | [C] |
+| **HVDC Bus (HV+/HV-)** | Traction battery / HV DC sink/supply (DSP measures `0..1021 V` in `0x564`; HV voltage setpoint `0..1021 V` in `0x6AC9C`) | `0x69FEC`, `0x6AC9C` | [C] |
+| **Control Pilot (CP)** | State A `11.00–13.59 V`, State B `7.97–10.55 V`, State C `4.94–7.50 V` (wake callback `> 4,936 mV` @ `0x801FC`); 1 kHz PWM duty `0.1%/LSB` (`0x8991A`), freq `1 Hz/LSB` (`0x898BC`) | `0x8034C`, `0xD18EC`, `0x801FC` | [C] |
+| **Proximity Pilot (PP)** | Valid cable-coding resistor / voltage on PP (`0x8954E`, mV); exact ohm-to-amp table inside `HVLM` | `0x8954E`, `0xCF4B2` | [C] / [U] |
+| **HVIL** | Interlock loop closed; exact sense pin/threshold inside DSP/`HVLM` | — | [U] |
+| **Plug Lock (`OSEM`)** | Actuator monitored by `OSEM` against ROM thresholds `olThresV = 200`, `csThresV = 20` (`@0x353B0`, units [U]); controlled via `0x8C8C0`/`0x8CE38` | `0x6FD0A`, `0xCFEE6` | [C] / [U] |
+| **Coolant Temp (`ISEM`)** | Valid NTC reading (`0x80BA8`, not `0x7FFE`/`0x7FFF` fault, which forces current setpoint to `0` in `0x5FE20`) | `0x80BA8`, `0x5FE20`, `0x693CE` | [C] |
+
+### B. `ChaMI` -> `HVLM` -> DSP Architecture & E2E Failure Impact [C]
+* **Pre-HVLM (`FUN_ram_000598A0`):** Populates three global RAM structs — `0xFEBDE480` (QM CAN RX inputs, `0x434` B), `0xFEBDE8B4` (ASIL CAN RX inputs, `0x218` B), and `0xFEBDEACC` (HVLM state) — via `0xCCCCE`, `0xCE7AC`, `0xCF434` (hardware sensors: CP/PP/PWM), and `0xCD5E4`/`0xCD900` (CAN RX) [C].
+* **HVLM Step (`FUN_ram_0005ECB6` -> `FUN_ram_000DE372`):** Runs the Simulink-generated charging state machine [C].
+* **Post-HVLM (`FUN_ram_00059750` -> `0xCFEE6` + `0xCE2B6`):**
+  * **DSP Charge Enable (`param_2+0x16` -> `0x6ADD6`):** Requires complementary ASIL token **`0xA4B5` (`-0x5B4B`) = ENABLE** (`0xD3C2` = DISABLE); corrupted token forces `0` and logs fault (`0x7D3EE(0xA3,2)`) [C].
+  * **DSP Current Limit (`param_2+0x12`, checked against `~*(param_2+0x14)` -> `0x6ACBA`):** Applies offset `uVar3 - 0x3FC` (`-1020`), clamps between `bRamfebd04a3` and `DAT_ram_febd0452`, and passes through thermal derating `0x5FE20` [C].
+  * **DSP HV Voltage Setpoint (`param_3+0x9E` -> `0x6AC9C`):** **1 V/LSB** (`0..1021 V`, `0x3FE`/`0x3FF` = init/err -> `0`), multiplied by `10` into `sRamfebd04ba` (0.1 V internal) [C].
+  * **DSP HV Current/Power Setpoint (`param_3+0x92` -> `0x6AC80`):** `0xFFFE`/`0xFFFF` -> `0`; feeds ramp/limiter and `0x6AE4A` (**93% efficiency `* 0x5D / 100`** + max power clamp `uRamfebd0466 * 100`) [C].
+* **Effect of Failed RX E2E Checks [C]:**
+  * **6 ASIL E2E RX Frames** (`0x040`, `0x503`, `0x3C0`, `0x16A954A6`, `0x0CF`, `0x5A2`) are dispatched via `0x64FE2..0x65014` -> `0xC0CC4..0xC10B6` and read by `0x63DFC..0x64458`. Each reader outputs an ASIL validity token: **`0x89CC` = OK**, `0xFC67` = init/unreceived, `0x173E` = repeated, **`0xB486` = error/timeout**, `0x5AC6` = fault. **A failed CRC/Alive or timeout on any of these 6 frames sets `0xB486`/`0xFC67` and inhibits `HVLM` charging [C].**
+  * **6 QM E2E RX Frames** (`0x2AE`, `0x578`, `0x0FD`, `0x3BE`, `0x641`, `0x187`) and non-E2E RX frames are gated by `CanMon` (`0x557BC` / `0xCD568`), passing a 5-bit status byte alongside every signal into `0xFEBDE480`: `0x01` = timeout, `0x02` = CRC error, `0x04` = alive error, `0x08` = new frame, `0x10` = bus off [C].
+
+### C. Required CAN RX Frames & Signals Fed into `HVLM` (`0xFEBDE480` / `0xFEBDE8B4`)
+| CAN ID | DLC | E2E DataID | `CanMon` Timeout (ticks) | Confirmed Signals Read by `ChaMI`/`HVLM` (`sb:len`) | Confirmed Role / `HVLM` Offset | Status |
+|---|---:|---|---:|---|---|---|
+| **`0x3C0`** | 4 | `@0x3FBB8` | 201 (~2 s) | `0:8` CRC, `8:4` BZ, **`17:1` (`ZAS_Kl_15`)** | **Wake/KL15** (`0x5447E` -> `0x5399A(2)`; `r29+0x1ED`, `r28+0x61`) | [C] |
+| **`0x040`** | 8 | `@0x3FB40` | 50 (~500 ms) | `0:8` CRC, `8:4` BZ, **`42:3` (`AB_Crash_Status_ASIL`)** | **ASIL crash inhibit** (`0x63DFC` -> `r28+0x56/5A/5E`) | [C] |
+| **`0x0CF`** | 8 | `@0x3FB88` | 100 (~1 s) | 8 ASIL signals via `0x640F0..0x64322`, incl. `21:1` (ASIL `0xA4B5`/`0xD3C2`), `24:15`, `52:12` | **ASIL HV/BMS status & enable** (`r29+0x21C, 0x272, 0x2AD..0x37F`) | [C] addr / [U] exact enum |
+| **`0x503`** | 8 | `@0x3FBA0` | 200 (~2 s) | 4 ASIL signals via `0x6435C..0x64414`, incl. `36:3` | **ASIL charge/HV status** (`r29+0x2C5, 0x2C7, 0x3B9`) | [C] addr / [U] exact enum |
+| **`0x5A2`** | 8 | `@0x3FB58` | 100 (~1 s) | 2 ASIL signals via `0x63E36`/`0x63EF8`, incl. `23:11` | **ASIL BMS/HV telemetry** (`r29+0x244`) | [C] addr / [U] scaling |
+| **`0x16A954A6`** | 8 | `@0x3FB70` | 100 (~1 s) | `21:3` via `0x64072` | **ASIL extended RX** (`r29+0x2B1`) | [C] addr / [U] enum |
+| **`0x2AE`** | 8 | `@0x3FA80` | 200 (~2 s) | `24:10` (`sig#0x68`), `56:8` (`sig#0x67`) | QM E2E into `r29+0x220`, `r29+0x1F1`, `r28+0x65` | [C] addr / [U] scaling |
+| **`0x578`** | 8 | `@0x3FA68` | 100 (~1 s) | `12:2` (`sig#0x5A`), `52:12` (`sig#0x57`) | QM E2E into `r29+0x381`, `r29+0x25A` | [C] addr / [U] scaling |
+| **`0x0FD`** | 8 | `@0x3FA98` | 100 (~1 s) | `55:1` (`sig#0x7C`), `32:16` (`sig#0x80`) | QM E2E into `r29+0x2A9`, `r29+0x366` | [C] addr / [U] scaling |
+| **`0x3BE`** | 8 | `@0x3FAC8` | 200 (~2 s) | `26:1` (`sig#0xDA`) | QM E2E into `r29+0x2ED` | [C] addr / [U] enum |
+| **`0x641`** | 8 | `@0x3FAE0` | 200 (~2 s) | `57:2` (`sig#0xEE`) | QM E2E into `r29+0x3BB` | [C] addr / [U] enum |
+| **`0x187`** | 8 | `@0x3FAF8` | 50 (~500 ms) | `16:3` (`sig#0x103`) | QM E2E into `r29+0x417` | [C] addr / [U] enum |
+| **`0x0A8`** | 8 | `@0x3FAB0` | 200 (~2 s) | `48:16` (`sig#0xC5`) via `0x768EC` | E2E RX into `0x768EC` | [C] addr / [U] scaling |
+| **`0x12DD54D0`** | 8 | none | 100 (~1 s) | 4 x 13-bit: `12:13`, `25:13`, `38:13`, `51:13` | Non-E2E into `r29+0x22C/230/234/238` (candidate V/I/P limits) | [C] addr / [U] scaling |
+| **`0x12DD54D1`** | 8 | none | 100 (~1 s) | `17:11`, `48:16` | Non-E2E into `r29+0x32E`, `r29+0x206` | [C] addr / [U] scaling |
+| **`0x1A555550`** | 8 | none | 100 (~1 s) | `40:13`, `53:11` | Non-E2E into `r29+0x20A`, `r29+0x342` | [C] addr / [U] scaling |
+| **`0x1A5555B0`** | 8 | none | 100 (~1 s) | 2 x 10-bit: `20:10`, `30:10` | Non-E2E into `r29+0x27A`, `r29+0x27E` | [C] addr / [U] scaling |
+
+### D. Recommended Bench Bring-Up Sequence
+1. **Power & Bus:** Apply **12.0–13.8 V** to KL30 (within `9.00–17.00 V` [C]), connect 500 kbit/s CAN on Channel 0, verify coolant NTC is connected (no `0x7FFE`/`0x7FFF` fault [C]), and close HVIL.
+2. **Wake Comms:** Transmit **`0x3C0`** (DLC 4) every 100 ms with **`ZAS_Kl_15` (`sb=17:1`) = `1`**, valid CRC-8H2F (`@0x3FBB8`), and incrementing 4-bit BZ. Confirm OBC wakes and transmits `0x1B000044` (NM), `0x564`, `0x67E`, `0x38B`, `0x566`, and `0x1A555490` (`OBC_KL15_Active_Status = 1`) [C].
+3. **Satisfy ASIL E2E Monitors:** Transmit valid E2E Profile 2 frames for **`0x040`** (crash = 0), **`0x0CF`**, **`0x503`**, **`0x5A2`**, **`0x16A954A6`** (and QM E2E `0x2AE`, `0x578`, `0x0FD`, `0x3BE`, `0x641`, `0x187`) faster than their `CanMon` timeouts so no `0xB486`/`0xFC67` E2E inhibit is raised [C].
+4. **EVSE & Setpoints:** Apply valid PP resistance and CP +9 V -> +6 V with 1 kHz PWM (> 4.94 V wake threshold [C]), connect HVDC sink and AC mains, and sweep/replay the BMS/HV setpoint frames (`0x0CF`, `0x503`, `0x2AE`, `0x578`, `0x12DD54D0`, `0x1A5555B0`) while monitoring `0x564` (`OBC_HV_Status_Enum`, `OBC_AC_Voltage_V`, `OBC_HV_Voltage_V`, `OBC_HV_Current_Raw`), `0x67E` (`OBC_Power_25W`), and `0x38B` (`OBC_AC_Current_Raw`) [C] / [U] exact setpoint bit-to-HVLM mapping.

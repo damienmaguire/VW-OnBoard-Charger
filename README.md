@@ -68,3 +68,29 @@ Both the Kostal `5QE915684` `OBC2` (secondary 11 kW unit of the 22 kW dual-box M
 - [Limits, sensors, and 3-pass audit log](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/04_LIMITS_SENSORS_AND_AUDIT.md)
 - [`9J1915681` single-box 22 kW comparison](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/05_9J1915681_22KW_COMPARISON.md)
 - [DBC](MLBevo_Firmware_RE/5QE915684_22kW_OBC2/MLBevo_OBC2_5QE915684.dbc)
+
+## MQB firmware reverse engineering
+
+Firmware reverse-engineering notes, DBCs, and standalone bench code-out / bring-up procedures for the VW MQB onboard chargers are in [`MQB_Firmware_RE/`](MQB_Firmware_RE/). Both units are clear of immobiliser, Component Protection, SecOC, and SFD gates for standalone EV-conversion use.
+
+### `5QE915685` 3.3 kW DC / 3.6 kW AC Single-Phase PHEV Charger (SW `4635`, Kostal RH850)
+
+Folder: [`MQB_Firmware_RE/5QE915685/`](MQB_Firmware_RE/5QE915685/)
+
+- [Overview & quick-start](MQB_Firmware_RE/5QE915685/README.md)
+- [Code-out matrix (`DID 0x0600`) & standalone bench bring-up](MQB_Firmware_RE/5QE915685/MQB_5QE915685_CODE_OUT_AND_BENCH_BRINGUP.md)
+- [Bench CAN spec (38 RX / 15 TX IDs, all 17 E2E DataID tables)](MQB_Firmware_RE/5QE915685/MQB_5QE915685_BENCH_CAN_SPEC.md)
+- [Limits, sensors & CP/PP/thermal thresholds](MQB_Firmware_RE/5QE915685/MQB_5QE915685_LIMITS_AND_SENSORS.md)
+- [Audit passes (Passes 1–5)](MQB_Firmware_RE/5QE915685/MQB_5QE915685_AUDIT_PASSES.md)
+- [DBC](MQB_Firmware_RE/5QE915685/vw_mqb_5qe915685.dbc)
+
+### `5QE915681` 7.2 kW Two-Phase Charger (SW `0721`, MPC56xx VLE + Cortex-M0 + 2× C2000 DSP + PIC16)
+
+Folder: [`MQB_Firmware_RE/5QE915681/`](MQB_Firmware_RE/5QE915681/)
+
+- [Overview & quick-start](MQB_Firmware_RE/5QE915681/README.md)
+- [Code-out matrix (`DID 0x0600`), 4-frame minimal CAN set & standalone bench bring-up](MQB_Firmware_RE/5QE915681/MQB_5QE915681_CODE_OUT_AND_BENCH_BRINGUP.md)
+- [Bench CAN spec (FlexCAN 500 kbit/s, E2E DataIDs, Com/PduR timings)](MQB_Firmware_RE/5QE915681/MQB_5QE915681_BENCH_CAN_SPEC.md)
+- [Limits and sensors](MQB_Firmware_RE/5QE915681/MQB_5QE915681_LIMITS_AND_SENSORS.md)
+- [Audit passes (Passes 1–5)](MQB_Firmware_RE/5QE915681/MQB_5QE915681_AUDIT_PASSES.md)
+- [Vehicle CAN DBC (Bus 1)](MQB_Firmware_RE/5QE915681/vw_mqb_5qe915681.dbc) / [Internal Bus 0 DBC](MQB_Firmware_RE/5QE915681/vw_mqb_5qe915681_bus0_internal.dbc)

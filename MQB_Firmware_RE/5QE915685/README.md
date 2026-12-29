@@ -8,27 +8,38 @@ Evidence tags: **[C]** confirmed from raw firmware bytes/disassembly, **[I]** in
 * **CAN Bus:** Two classic-CAN channels (no CAN FD, DLC <= 8) [C]. Channel 0 carries all functional, NM, BAP, and UDS traffic; Channel 1 carries only two debug frames (`0x1BFE2601`, `0x1BFE2201`) [C]. Bit-timing register `0x022B0004` on both channels -> **500 kbit/s** assuming 40 MHz CAN clock [C register, I clock].
 * **Immobiliser / Component Protection / SecOC / SFD Verdict:** **No blocker found** [C presence scan]. No AES S-boxes, SHA/MD5/CMAC tables, or SecOC/SFD/immo/CP strings exist in the application or erase routine [C]. Message integrity is **AUTOSAR E2E Profile 2 (CRC-8H2F + 4-bit alive counter)** — a deterministic checksum, not a secret, reproducible on a bench using the 17 extracted DataID tables [C].
   * Scope note: ODX flash-programming security metadata (FW signature, SA2) and UDS `0x27` are out of scope and were not examined.
-* **What IS Recovered [C]:**
-  * All **38 functional RX CAN IDs** with **all 317 RX signal bit layouts** (`0x3BC34`, 0 overlaps, 0 OOB) and **all 38 `CanMon` RX timeout thresholds** (`0x339BC`).
-  * All **15 functional TX CAN IDs** with **all 182 TX signal bit layouts** (`0x3E724`, 0 overlaps, 0 OOB) + NM `0x1B000044`, plus **all TX cycle times** (`0x3D954`, `0x3BBE0`, `0x3BBEC`, `0x77282`, `0xCE700`).
-  * **All 17 E2E CRC-8H2F DataID tables** (14 RX + 3 TX) mapped 1-to-1 to exact CAN IDs (including the two previously missed TX tables at `0x3FBD0` for `0x564` and `0x3FBE8` for `0x67E`).
-  * **Verified TX signal names, scaling & units** for key telemetry frames (`0x564`: AC voltage 1 V/LSB, HV DC voltage 1 V/LSB, HV DC current offset-510, coolant water temp 1 degC/LSB offset -40 degC, power loss 20 W/LSB; `0x67E`: power 25 W/LSB; `0x38B`: AC current 0..200).
-  * **Concrete hardware/sensor thresholds:** IEC 61851 CP voltage state bands (`0x8034c`: State A 11.00–13.59 V, State B 7.97–10.55 V, State C 4.94–7.50 V, State E/0V < 1.41 V), KL30 valid operating window (`0x5841a`: 9.00–17.00 V), and `CanCust` KL15 wake/FULL_COMM gating from `0x3C0` (`0x54480`).
-* **What Remains [U]:**
-  * Physical signal names/scaling for most non-E2E RX fields (e.g. exact HV voltage/current setpoint bits inside BMS/HV command frames `0x578`, `0x2AE`, `0x12DD54D0`, `0x1A555550`) and non-telemetry TX status flags (`0x565`, `0x594`, `0x566`, `0x1A5554xx`).
-  * Exact degC values loaded into RAM coolant derating/shutdown thresholds (`DAT_ram_febd046a/c/e`), CP PWM duty-to-current lookup constants, PP resistance-to-current thresholds, and plug-lock actuator pinout/thresholds.
-  * Exact end-to-end bench charge-enable frame sequence (requires live bench testing with `0x3C0` + BMS/HV frames + EVSE CP/PP).
 
-## Files
-| File | Content |
-|---|---|
-| `MQB_5QE915685_BENCH_CAN_SPEC.md` | Platform, CAN buses, all 38 RX & 15 TX IDs, complete 17-table E2E DataID map, TX cycle times, RX `CanMon` timeouts, verified signal scaling, wake/KL15 chain |
-| `MQB_5QE915685_LIMITS_AND_SENSORS.md` | Confirmed CP voltage state thresholds, KL30 window, thermal sensors (coolant/board/3rd), interlock/plug-lock, DC-DC/V2L absence, UDS IDs |
-| `MQB_5QE915685_AUDIT_PASSES.md` | Pass 1–4 reverse-engineering log, corrections, and independent `audit_v2.py` + strict `cantools` verification results |
-| `vw_mqb_5qe915685.dbc` | Strict-validated DBC: 54 messages, 500 signals (15 functional TX + NM + all 38 functional RX with all 317 real firmware signals & E2E/timeout comments) |
+## Exact Bench Bring-Up Requirements (Quick Reference)
+Full frame-by-frame tables, DataIDs, and code addresses are in `MQB_5QE915685_BENCH_CAN_SPEC.md` Section 6.
 
-## Bench Quick-Start
-1. **Power:** Supply **KL30 = 12 V** (must stay within **9.00–17.00 V** per `0x5841a` [C] or `CanMon` enable condition bit 0 drops).
-2. **CAN:** Classic CAN, **500 kbit/s** on Channel 0 [I from `0x022B0004`]. Listen for NM `0x1B000044` and cyclic TX frames (`0x564`, `0x566`, `0x38B`, `0x565`, `0x594`, `0x67E`).
-3. **Wake / Keep-Alive:** Send `0x3C0` (DLC 4, E2E CRC-8H2F with DataID `0xC3x16` @ `0x3FBB8`, timeout 201 ticks ~ 2 s [C]) with KL15 active (`CanCust` `0x54480` requests `ComM` FULL_COMM [C]), plus NM frames `0x1B0000xx` [C].
-4. **EVSE Hardware Inputs:** CP and PP are sampled directly by the OBC (`CpVS` / `0x8034c` / `0x8954e`) [C]. Provide a simulated IEC 61851 CP signal (State B 7.97–10.55 V -> State C 4.94–7.50 V with 1 kHz PWM) and PP voltage [C for voltage bands].
+### 1. Required Hardware Inputs
+* **KL30 (+12 V battery):** **9.00–17.00 V** (`9,001..16,999 mV` in `0x5841A`) required to assert `CanMon` enable condition bit 0 [C].
+* **KL15 (Ignition):** Delivered over CAN via **`0x3C0` bit 17 (`ZAS_Kl_15`, `sb=17:1`)** [C]; no separate hardwired KL15 pin is required to wake CAN comms, though EVSE plug-in (`SSM_wakeupPlugMonState_m`) can also wake the unit independently [C].
+* **AC Mains (L1/N/PE):** Single-phase 230 V AC (DSP measures `0..509 V`, 1 V/LSB in `0x564`; AC current `0..200` in `0x38B`, ~0..20.0 A [I]) [C].
+* **HVDC Bus (HV+/HV-):** Traction battery / programmable HV DC sink/supply (DSP measures `0..1021 V`, 1 V/LSB in `0x564`; HV voltage setpoint to DSP `0x6AC9C` is `0..1021 V`, 1 V/LSB) [C].
+* **IEC 61851 Control Pilot (CP):** Must present valid +12 V (State A: `11.00–13.59 V`) -> +9 V (State B: `7.97–10.55 V`) -> +6 V (State C: `4.94–7.50 V`, wake/state-change callback threshold `> 4,936 mV` in `0x801FC`) with 1 kHz PWM duty (`0.1%/LSB`, `0x8991A`) and frequency (`1 Hz/LSB`, `0x898BC`) [C].
+* **Proximity Pilot (PP):** Must present valid cable-coding voltage on PP (`0x8954E`, mV) [C]; exact PP-ohm-to-amp lookup table in `HVLM` remains [U].
+* **HVIL:** Hardware interlock loop must be closed (monitored by `HVLM`/DSP; exact sense pin/threshold [U]).
+* **Plug Lock Actuator (`OSEM`):** Inlet lock motor/sense monitored by `OSEM` against ROM thresholds `olThresV = 200`, `csThresV = 20` (`@0x353B0`) [C] (exact unit mV/mA/ADC counts [U]); actuator/S2 commands driven via `0x8C8C0` / `0x8CE38` [C].
+* **Coolant Loop:** Coolant temperature sensor (`ISEM` `0x80BA8`) must read valid (not `0x7FFE`/`0x7FFF` fault, which forces current setpoint to 0 in `0x5FE20` and thermal state to 0 in `0x693CE`) [C].
+
+### 2. Required CAN Wake & Periodic RX Frames (500 kbit/s, Channel 0)
+* **Minimum to wake CAN & keep `FULL_COMM` active [C]:**
+  * **`0x3C0`** (DLC 4, E2E Profile 2, DataID `@0x3FBB8`, `CanMon` timeout 201 ticks ~2 s): set **`ZAS_Kl_15` (`sb=17:1`) = `1`** with valid CRC-8H2F (`byte 0`) and incrementing 4-bit BZ (`byte 1 low nibble`). Dropping `ZAS_Kl_15` to `0` or letting `0x3C0` time out releases comm user 2 (`0x53554(2)`) [C].
+* **6 ASIL E2E RX Frames required by `HVLM` (failed E2E CRC/Alive or timeout sets ASIL error `0xB486`/`0xFC67` and inhibits charging [C]):**
+  * `0x3C0` (DLC 4, DataID `@0x3FBB8`, `ZAS_Kl_15` `17:1`), `0x040` (DLC 8, DataID `@0x3FB40`, crash status `42:3` = no-crash), `0x0CF` (DLC 8, DataID `@0x3FB88`, 8 ASIL signals incl. `21:1`, `24:15`, `52:12`), `0x503` (DLC 8, DataID `@0x3FBA0`, 4 ASIL signals incl. `36:3`), `0x5A2` (DLC 8, DataID `@0x3FB58`, 2 ASIL signals incl. `23:11`), `0x16A954A6` (DLC 8, DataID `@0x3FB70`, `21:3`) [C].
+* **6 QM E2E RX Frames + Key Setpoint Non-E2E RX Frames fed into `HVLM` (`0xCD900` -> `0xFEBDE480`) [C]:**
+  * QM E2E: `0x2AE` (`24:10`, `56:8`), `0x578` (`12:2`, `52:12`), `0x0FD` (`55:1`, `32:16`), `0x3BE` (`26:1`), `0x641` (`57:2`), `0x187` (`16:3`) — all gated by `CanMon` (`0x557BC`) timeout/CRC/alive flags [C].
+  * Non-E2E: `0x12DD54D0` (4 x 13-bit: `12:13`, `25:13`, `38:13`, `51:13`), `0x12DD54D1` (`17:11`, `48:16`), `0x1A555550` (`40:13`, `53:11`), `0x1A5555B0` (`20:10`, `30:10`) [C].
+* **What Still Remains [U] for Active Charging Bring-Up:**
+  * Inside the Simulink-generated `HVLM` state machine (`0xDE372..`), the exact bit-level mapping of which individual field among `0x0CF`/`0x2AE`/`0x578`/`0x12DD54D0`/`0x1A5555B0` provides the single HV voltage setpoint vs HV current setpoint vs charge-enable enum value (and exact enum numeric codes) remains **[U]** — to be confirmed by live bench capture/replay against `0x564` / `0x67E` / `0x38B`.
+
+## Deliverables in This Folder
+1. `MQB_5QE915685_BENCH_CAN_SPEC.md` – Complete CAN bus parameters, **Exact Bench Bring-Up Requirements**, all 16 TX + 38 RX IDs, all 17 E2E DataID tables, TX cycle times, `CanMon` RX timeouts, confirmed TX/RX signal scalings, and Pass 4 `ChaMI`/`HVLM` dataflow.
+2. `MQB_5QE915685_LIMITS_AND_SENSORS.md` – Power class, no DC-DC / no V2L verdict, confirmed CP/PP/KL30/coolant/power-loss/`OSEM` plug-lock thresholds, DSP interface, and UDS/BAP/NM IDs.
+3. `MQB_5QE915685_AUDIT_PASSES.md` – Pass 1 through Pass 4 reverse-engineering log, corrections, and independent Python + `cantools` verification results.
+4. `vw_mqb_5qe915685.dbc` – Complete classic-CAN DBC (**54 messages, 500 signals**: 16 TX + 38 RX), validated strict with `cantools 45.1.2` (0 errors, 0 overlaps, 2,700 random encode/decode round-trip checks passed).
+
+## Pass 5 Update (29 Dec 2026)
+- Confirmed from ROM `.data` copy table (`0x137E4C`): **3,300 W** max HV DC output (`0x1382FE`, confirming this is the 3.3 kW DC / 3.6 kW AC MQB PHEV charger), **35 °C / 45 °C / 2 °C** coolant thermal thresholds (`0x138302..06`), and **90.0–264.0 V AC** UV/OV window (`0x13830C..10`) **[C]**.
+- Confirmed 6-byte UDS coding **`DID 0x0600`** (`0x441D8`, writable in Extended Session `0x03` without `0x27` SecurityAccess after `0xF198`/`0xF199`); full bit-unpacking and standalone bring-up matrix in [`MQB_5QE915685_CODE_OUT_AND_BENCH_BRINGUP.md`](MQB_5QE915685_CODE_OUT_AND_BENCH_BRINGUP.md) **[C]**.
