@@ -504,5 +504,334 @@ class ObcTests(unittest.TestCase):
         self.assertEqual(f.can_id, 0x17FE00B9)
 
 
+# ---------------------------------------------------------------------------
+# Mock charger with memory, for the firmware dump tests
+# ---------------------------------------------------------------------------
+class MockDumpObc(MockObc):
+    """Adds 0x23, 0x27 and 0x35/0x36/0x37 behaviour on top of the basic mock."""
+
+    def __init__(self, bus, mem_base=0x00010000, mem_size=0x300, rmba_nrc=None,
+                 upload_nrc=None, need_security=False, key=b"\x12\x34\x56\x78",
+                 alfids=(0x44, 0x24, 0x14), max_block=0x42, rmba_pending=False, **kw):
+        super().__init__(bus, **kw)
+        self.mem_base = mem_base
+        # recognisable pattern: byte = (offset * 7 + 3) & 0xFF
+        self.memory = bytes(((i * 7 + 3) & 0xFF) for i in range(mem_size))
+        self.rmba_nrc = rmba_nrc
+        self.upload_nrc = upload_nrc
+        self.need_security = need_security
+        self.key = key
+        self.alfids = set(alfids)
+        self.max_block = max_block
+        self.rmba_pending = rmba_pending
+        self.unlocked = False
+        self.upload = None          # (next_addr, end_addr)
+        self.sessions_seen = []
+
+    def _mem(self, addr, size):
+        start = addr - self.mem_base
+        if start < 0 or start + size > len(self.memory):
+            return None
+        return self.memory[start:start + size]
+
+    @staticmethod
+    def _split(req, pos, alfid):
+        addr_len = alfid & 0x0F
+        size_len = (alfid >> 4) & 0x0F
+        addr = int.from_bytes(req[pos:pos + addr_len], "big")
+        size = int.from_bytes(req[pos + addr_len:pos + addr_len + size_len], "big")
+        return addr, size
+
+    def handle(self, req):
+        sid = req[0]
+        if sid == 0x10:
+            self.sessions_seen.append(req[1])
+            return super().handle(req)
+        if sid == 0x27:
+            self.requests.append(bytes(req))
+            if req[1] % 2 == 1:
+                return bytes([0x67, req[1], 0xDE, 0xAD, 0xBE, 0xEF])
+            if bytes(req[2:]) == self.key:
+                self.unlocked = True
+                return bytes([0x67, req[1]])
+            return bytes([0x7F, 0x27, 0x35])
+        if sid == 0x23:
+            self.requests.append(bytes(req))
+            if self.rmba_pending:
+                self._tx(bytes([0x03, 0x7F, 0x23, 0x78]))
+                time.sleep(0.02)
+            if self.rmba_nrc is not None:
+                return bytes([0x7F, 0x23, self.rmba_nrc])
+            if self.need_security and not self.unlocked:
+                return bytes([0x7F, 0x23, 0x33])
+            alfid = req[1]
+            if alfid not in self.alfids:
+                return bytes([0x7F, 0x23, 0x13])
+            addr, size = self._split(req, 2, alfid)
+            data = self._mem(addr, size)
+            if data is None:
+                return bytes([0x7F, 0x23, 0x31])
+            return bytes([0x63]) + data
+        if sid == 0x35:
+            self.requests.append(bytes(req))
+            if self.upload_nrc is not None:
+                return bytes([0x7F, 0x35, self.upload_nrc])
+            if self.need_security and not self.unlocked:
+                return bytes([0x7F, 0x35, 0x33])
+            alfid = req[2]
+            addr, size = self._split(req, 3, alfid)
+            if self._mem(addr, size) is None:
+                return bytes([0x7F, 0x35, 0x31])
+            self.upload = [addr, addr + size, 1]
+            return bytes([0x75, 0x20]) + self.max_block.to_bytes(2, "big")
+        if sid == 0x36:
+            self.requests.append(bytes(req))
+            if self.upload is None:
+                return bytes([0x7F, 0x36, 0x24])
+            pos, end, expected = self.upload
+            if req[1] != expected:
+                return bytes([0x7F, 0x36, 0x73])
+            n = min(self.max_block - 2, end - pos)
+            data = self._mem(pos, n)
+            self.upload = [pos + n, end, (expected + 1) & 0xFF]
+            return bytes([0x76, req[1]]) + data
+        if sid == 0x37:
+            self.requests.append(bytes(req))
+            self.upload = None
+            return bytes([0x77])
+        return super().handle(req)
+
+
+class DumpTests(unittest.TestCase):
+    def start(self, **kw):
+        bus = MockBus()
+        ecu = MockDumpObc(bus, **kw)
+        ecu.start()
+        self.addCleanup(ecu.stop)
+        return bus, ecu
+
+    def run_tool(self, bus, argv):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = m.main(["-i", "mock", "--classic"] + argv, transport=bus)
+        return rc, buf.getvalue()
+
+    def test_helpers(self):
+        self.assertEqual(m.alfid_sizes(0x44), (4, 4))
+        self.assertEqual(m.alfid_sizes(0x24), (4, 2))
+        self.assertEqual(m.alfid_sizes(0x14), (4, 1))
+        self.assertEqual(m.build_rmba(0x44, 0x10000, 0x100),
+                         bytes.fromhex("23440001000000000100"))
+        self.assertEqual(m.build_rmba(0x14, 0x10000, 0x10), bytes.fromhex("23140001000010"))
+        self.assertEqual(m.build_request_upload(0x44, 0x10000, 0x300),
+                         bytes.fromhex("3500440001000000000300"))
+        self.assertEqual(m.parse_max_block_length(bytes.fromhex("75200042")), 0x42)
+
+    def test_dump_rmba_loop_and_metadata(self):
+        bus, ecu = self.start()
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["--dump", "--addr", "0x10000", "--length", "0x300",
+                                           "--block", "0x80", "--out", out])
+            self.assertEqual(rc, 0)
+            with open(out, "rb") as f:
+                data = f.read()
+            self.assertEqual(data, ecu.memory)
+            with open(os.path.join(d, "fw.json")) as f:
+                meta = json.load(f)
+            self.assertEqual(meta["address"], "0x00010000")
+            self.assertEqual(meta["length"], 0x300)
+            self.assertEqual(meta["part_number_f187"], "1EA915684BG")
+            self.assertEqual(meta["method_succeeded"], "rmba")
+            self.assertTrue(meta["complete"])
+            self.assertEqual(meta["alfid"], "0x44")
+            self.assertIn("timestamp", meta)
+            self.assertIn("100.0%", text)
+        # extended session entered automatically before reading memory
+        self.assertIn(0x03, ecu.sessions_seen)
+        reads = [r for r in ecu.requests if r[0] == 0x23]
+        self.assertEqual(len(reads), 7)   # 1 format check + 6 blocks
+
+    def test_dump_command_positional(self):
+        bus, ecu = self.start()
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "pos.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "40", "--out", out])
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x40])
+
+    def test_dump_auto_alfid_falls_back(self):
+        bus, ecu = self.start(alfids=(0x14,))
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            self.run_tool(bus, ["dump", "10000", "30", "--block", "20", "--out", out])
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x30])
+            with open(os.path.join(d, "fw.json")) as f:
+                meta = json.load(f)
+            self.assertEqual(meta["alfid"], "0x14")
+
+    def test_dump_security_denied_reported(self):
+        bus, ecu = self.start(need_security=True)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "100", "--out", out])
+            self.assertEqual(rc, 0)
+            self.assertIn("securityAccessDenied", text)
+            self.assertIn("DE AD BE EF", text)   # seed is shown
+            with open(os.path.join(d, "fw.json")) as f:
+                meta = json.load(f)
+            self.assertFalse(meta["complete"])
+            self.assertEqual(meta["bytes_read"], 0)
+            self.assertIsNone(meta["method_succeeded"])
+
+    def test_dump_with_supplied_key(self):
+        bus, ecu = self.start(need_security=True)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "100", "--out", out,
+                                           "--security-level", "0x11",
+                                           "--security-key", "12345678"])
+            self.assertTrue(ecu.unlocked)
+            self.assertIn(bytes.fromhex("2711"), ecu.requests)
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x100])
+
+    def test_dump_wrong_key_reports_nrc(self):
+        bus, ecu = self.start(need_security=True)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "40", "--out", out,
+                                           "--security-key", "00000000"])
+            self.assertIn("invalidKey", text)
+            self.assertIn("securityAccessDenied", text)
+
+    def test_dump_stops_cleanly_at_range_end(self):
+        # Ask for more than the mock memory holds: reads stop with NRC 0x31, partial saved
+        bus, ecu = self.start()
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "400", "--block", "100", "--out", out])
+            self.assertIn("requestOutOfRange", text)
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory)
+            with open(os.path.join(d, "fw.json")) as f:
+                meta = json.load(f)
+            self.assertFalse(meta["complete"])
+            self.assertEqual(meta["bytes_read"], 0x300)
+
+    def test_dump_conditions_not_correct(self):
+        bus, ecu = self.start(rmba_nrc=0x22)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "40", "--out", out])
+            self.assertIn("conditionsNotCorrect", text)
+
+    def test_dump_service_not_supported_in_session(self):
+        bus, ecu = self.start(rmba_nrc=0x7F)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "40", "--out", out])
+            self.assertIn("serviceNotSupportedInActiveSession", text)
+
+    def test_dump_response_pending(self):
+        bus, ecu = self.start(rmba_pending=True)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            self.run_tool(bus, ["dump", "10000", "200", "--block", "100", "--out", out])
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x200])
+
+    def test_dump_resume(self):
+        bus, ecu = self.start()
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "fw.bin")
+            # first dump stops early because range ends at 0x300
+            self.run_tool(bus, ["dump", "10000", "400", "--block", "100", "--out", out])
+            # pretend the missing part is now readable by shrinking the request? instead
+            # resume the same request: it should keep the 0x300 bytes and stop again
+            rc, text = self.run_tool(bus, ["dump", "10000", "400", "--block", "100", "--out", out])
+            self.assertIn("Resuming: 768 byte(s)", text)
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory)
+
+    def test_upload_loop(self):
+        bus, ecu = self.start(max_block=0x42)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "up.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "300", "--method", "upload", "--out", out])
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory)
+            self.assertIn("max block length 66", text)
+            self.assertIn("RequestTransferExit OK", text)
+            blocks = [r for r in ecu.requests if r[0] == 0x36]
+            self.assertEqual(len(blocks), 12)          # 0x300 / 64
+            self.assertEqual([b[1] for b in blocks][:3], [1, 2, 3])
+            self.assertIn(bytes([0x37]), ecu.requests)
+            with open(os.path.join(d, "up.json")) as f:
+                meta = json.load(f)
+            self.assertEqual(meta["method_succeeded"], "upload")
+            self.assertTrue(meta["complete"])
+            self.assertEqual(meta["max_block_length"], 0x42)
+
+    def test_upload_counter_wraps(self):
+        bus, ecu = self.start(max_block=0x06, mem_size=0x500)   # 4 data bytes per block
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "up.bin")
+            self.run_tool(bus, ["dump", "10000", "420", "--method", "upload", "--out", out])
+            # 0x420 = 1056 bytes -> 264 blocks, so the counter wraps past 0xFF to 0x00
+            with open(out, "rb") as f:
+                data = f.read()
+            self.assertEqual(data, ecu.memory[:0x420])
+            counters = [r[1] for r in ecu.requests if r[0] == 0x36]
+            self.assertEqual(len(counters), 264)
+            self.assertEqual(counters[254:257], [0xFF, 0x00, 0x01])
+
+    def test_upload_refused_nrc(self):
+        bus, ecu = self.start(upload_nrc=0x70)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "up.bin")
+            rc, text = self.run_tool(bus, ["dump", "10000", "100", "--method", "upload", "--out", out])
+            self.assertIn("uploadDownloadNotAccepted", text)
+            with open(os.path.join(d, "up.json")) as f:
+                self.assertFalse(json.load(f)["complete"])
+
+    def test_auto_method_falls_back_to_upload(self):
+        bus, ecu = self.start(rmba_nrc=0x11)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "auto.bin")
+            self.run_tool(bus, ["dump", "10000", "100", "--method", "auto", "--out", out])
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x100])
+            with open(os.path.join(d, "auto.json")) as f:
+                self.assertEqual(json.load(f)["method_succeeded"], "upload")
+
+    def test_mem_probe_user_addresses(self):
+        bus, ecu = self.start()
+        rc, text = self.run_tool(bus, ["mem-probe", "10000", "10010", "20000"])
+        self.assertIn("0x00010000", text)
+        self.assertIn("DATA", text)
+        self.assertIn("0x00020000", text)
+        self.assertIn("requestOutOfRange", text)
+        self.assertIn(0x03, ecu.sessions_seen)
+
+    def test_mem_probe_builtin_list_security(self):
+        bus, ecu = self.start(need_security=True)
+        rc, text = self.run_tool(bus, ["mem-probe"])
+        self.assertIn("generic candidate", text)
+        self.assertIn("securityAccessDenied", text)
+
+    def test_repl_dump(self):
+        bus, ecu = self.start()
+        tool, out = make_tool(bus, ["--classic"])
+        with tempfile.TemporaryDirectory() as d:
+            outp = os.path.join(d, "r.bin")
+            tool.run_command(["dump", "10000", "20", "--out", outp], interactive=True)
+            with open(outp, "rb") as f:
+                self.assertEqual(f.read(), ecu.memory[:0x20])
+        tool.run_command(["mem-probe", "10000"], interactive=True)
+        self.assertIn("DATA", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

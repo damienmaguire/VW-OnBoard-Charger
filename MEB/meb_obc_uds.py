@@ -196,6 +196,170 @@ def parse_int(text):
 
 
 # ---------------------------------------------------------------------------
+# Firmware / memory dump helpers (UDS 0x23 and 0x35/0x36/0x37)
+# ---------------------------------------------------------------------------
+
+# Negative responses that mean "this read will not work", so stop cleanly.
+DUMP_STOP_NRCS = {
+    0x11: "serviceNotSupported",
+    0x12: "subFunctionNotSupported",
+    0x13: "incorrectMessageLengthOrInvalidFormat",
+    0x22: "conditionsNotCorrect",
+    0x24: "requestSequenceError",
+    0x31: "requestOutOfRange",
+    0x33: "securityAccessDenied",
+    0x70: "uploadDownloadNotAccepted",
+    0x7E: "subFunctionNotSupportedInActiveSession",
+    0x7F: "serviceNotSupportedInActiveSession",
+}
+
+# Address-and-length format bytes tried in "auto" mode for 0x23 / 0x35.
+# High nibble = number of length bytes, low nibble = number of address bytes.
+AUTO_ALFIDS = [0x44, 0x24, 0x14]
+
+# Short list of candidate base addresses for mem-probe. These are generic
+# microcontroller memory map starts, NOT confirmed for this KOSTAL charger.
+PROBE_CANDIDATES = [
+    (0x00000000, "start of address space"),
+    (0x00080000, "possible flash start (some MCUs)"),
+    (0x08000000, "flash start (STM32 style)"),
+    (0x00010000, "possible boot/application split"),
+    (0x80000000, "cached flash start (TriCore style)"),
+    (0xA0000000, "non-cached flash start (TriCore style)"),
+    (0x1FFF0000, "possible boot ROM / info area"),
+    (0x20000000, "RAM start (many MCUs)"),
+]
+
+
+def nrc_of(resp):
+    """Return the NRC byte if resp is a negative response, else None."""
+    if resp is not None and len(resp) >= 3 and resp[0] == 0x7F:
+        return resp[2]
+    return None
+
+
+def describe_nrc(resp):
+    nrc = nrc_of(resp)
+    if nrc is None:
+        return ""
+    return "NRC 0x%02X %s" % (nrc, nrc_text(nrc))
+
+
+def alfid_sizes(alfid):
+    """Split an address-and-length format byte into (address bytes, length bytes)."""
+    addr_len = alfid & 0x0F
+    size_len = (alfid >> 4) & 0x0F
+    if not 1 <= addr_len <= 8 or not 1 <= size_len <= 8:
+        raise ValueError("bad address-and-length format 0x%02X" % alfid)
+    return addr_len, size_len
+
+
+def encode_addr_size(alfid, addr, size):
+    """Encode address and size according to the format byte."""
+    addr_len, size_len = alfid_sizes(alfid)
+    if addr >= (1 << (8 * addr_len)):
+        raise ValueError("address 0x%X does not fit in %d byte(s)" % (addr, addr_len))
+    if size >= (1 << (8 * size_len)):
+        raise ValueError("length 0x%X does not fit in %d byte(s)" % (size, size_len))
+    return addr.to_bytes(addr_len, "big") + size.to_bytes(size_len, "big")
+
+
+def build_rmba(alfid, addr, size):
+    """UDS 0x23 ReadMemoryByAddress request."""
+    return bytes([0x23, alfid]) + encode_addr_size(alfid, addr, size)
+
+
+def build_request_upload(alfid, addr, size, data_format=0x00):
+    """UDS 0x35 RequestUpload request (ask the ECU to send memory to us)."""
+    return bytes([0x35, data_format, alfid]) + encode_addr_size(alfid, addr, size)
+
+
+def parse_max_block_length(resp):
+    """Read maxNumberOfBlockLength from a 0x75 RequestUpload positive response."""
+    if len(resp) < 3 or resp[0] != 0x75:
+        raise ValueError("not a RequestUpload positive response")
+    n = (resp[1] >> 4) & 0x0F
+    if n < 1 or len(resp) < 2 + n:
+        raise ValueError("bad length format in RequestUpload response")
+    return int.from_bytes(resp[2:2 + n], "big")
+
+
+def parse_dump_options(argv, defaults=None):
+    """Read dump options from command words.
+
+    Accepts '--name value' or '--name=value'. Plain words are taken as
+    address then length, and a plain word ending in .bin is the output file.
+    """
+    opts = {
+        "addr": None, "length": None, "out": None, "method": "rmba",
+        "alfid": "auto", "block": 0x100, "security_level": 0x01,
+        "security_key": None, "session": "extended", "resume": True,
+        "probe_size": 16, "addrs": [],
+    }
+    if defaults:
+        for k, v in defaults.items():
+            if v is not None:
+                opts[k] = v
+    names = {
+        "addr": "addr", "address": "addr", "length": "length", "len": "length",
+        "out": "out", "method": "method", "alfid": "alfid", "block": "block",
+        "block-size": "block", "security-level": "security_level",
+        "security-key": "security_key", "session": "session", "size": "probe_size",
+    }
+    positional = []
+    i = 0
+    argv = list(argv)
+    while i < len(argv):
+        tok = argv[i]
+        if tok == "--no-resume":
+            opts["resume"] = False
+            i += 1
+            continue
+        if tok == "--resume":
+            opts["resume"] = True
+            i += 1
+            continue
+        if tok.startswith("--"):
+            name = tok[2:]
+            value = None
+            if "=" in name:
+                name, value = name.split("=", 1)
+            elif i + 1 < len(argv):
+                value = argv[i + 1]
+                i += 1
+            key = names.get(name)
+            if key is None or value is None:
+                raise ValueError("unknown or incomplete option '%s'" % tok)
+            if key in ("addr", "length", "block", "security_level", "probe_size"):
+                opts[key] = parse_int(value)
+            elif key == "alfid":
+                opts[key] = "auto" if value.lower() == "auto" else parse_int(value)
+            else:
+                opts[key] = value
+            i += 1
+            continue
+        positional.append(tok)
+        i += 1
+    for tok in positional:
+        if tok.lower().endswith(".bin") or "/" in tok:
+            opts["out"] = tok
+        else:
+            opts["addrs"].append(parse_int(tok))
+    if opts["addrs"] and opts["addr"] is None:
+        opts["addr"] = opts["addrs"][0]
+    if len(opts["addrs"]) > 1 and opts["length"] is None:
+        opts["length"] = opts["addrs"][1]
+    opts["method"] = str(opts["method"]).lower()
+    if opts["method"] in ("0x23", "read", "readmemory", "rmba"):
+        opts["method"] = "rmba"
+    elif opts["method"] in ("0x35", "upload", "requestupload"):
+        opts["method"] = "upload"
+    elif opts["method"] != "auto":
+        raise ValueError("method must be rmba, upload or auto")
+    return opts
+
+
+# ---------------------------------------------------------------------------
 # VAG CRC-8H2F (AUTOSAR E2E profile) used by 0x3C0 Klemmen_Status_01
 # ---------------------------------------------------------------------------
 def crc8h2f_continue(data, crc, final_xor=0x00):
@@ -1172,6 +1336,395 @@ class ObcTool:
                      "'wake on', and whether the adapter can receive the charger's frame type.")
         return answers
 
+    # ----- firmware / memory dump -------------------------------------------
+    def _resp_text(self, resp):
+        if resp is None:
+            return "no response"
+        if nrc_of(resp) is not None:
+            return describe_nrc(resp)
+        return hex_bytes(resp)
+
+    def _enter_session(self, name):
+        """Switch diagnostic session before a dump attempt. Returns True on success."""
+        sub = SESSION_NAMES.get(str(name).lower())
+        if sub is None:
+            sub = parse_int(str(name))
+        resp = self.uds([0x10, sub], timeout=max(self.iso.timeout, 2.0))
+        if resp is not None and resp[0] == 0x50:
+            self.out("Session 0x%02X active." % sub)
+            return True
+        self.out("Could not enter session 0x%02X: %s (continuing anyway)" % (sub, self._resp_text(resp)))
+        return False
+
+    def _security_access(self, level, key_hex):
+        """Try UDS 0x27 Security Access.
+
+        Requests the seed for 'level' (odd number). If the user supplied a key,
+        it is sent back as-is. No seed/key algorithm is built in: if no key is
+        given, the seed is printed so it can be used elsewhere, and the dump
+        is still attempted.
+        Returns a short text describing what happened (stored in the metadata).
+        """
+        level &= 0xFF
+        if level % 2 == 0:
+            level -= 1  # seed requests use the odd sub-function
+        resp = self.uds([0x27, level], timeout=max(self.iso.timeout, 2.0))
+        if resp is None:
+            self.out("Security access 27 %02X: no response" % level)
+            return "seed request: no response"
+        if nrc_of(resp) is not None:
+            self.out("Security access 27 %02X: %s" % (level, describe_nrc(resp)))
+            return "seed request: " + describe_nrc(resp)
+        if resp[0] != 0x67:
+            self.out("Security access 27 %02X: unexpected %s" % (level, hex_bytes(resp)))
+            return "seed request: unexpected " + hex_bytes(resp)
+        seed = bytes(resp[2:])
+        self.out("Security access 27 %02X: seed = %s" % (level, hex_bytes(seed) or "(empty)"))
+        if seed and all(b == 0 for b in seed):
+            self.out("Seed is all zeros: security access is already unlocked.")
+            return "already unlocked (zero seed)"
+        if not key_hex:
+            self.out("No --security-key given, so no key is sent. Trying the read anyway.")
+            return "seed received (%s), no key supplied" % hex_bytes(seed)
+        key = parse_hex_tokens([key_hex])
+        resp = self.uds([0x27, level + 1] + list(key), timeout=max(self.iso.timeout, 2.0))
+        if resp is not None and resp[0] == 0x67:
+            self.out("Security access unlocked with the supplied key.")
+            return "unlocked with supplied key"
+        self.out("Security key rejected: %s" % self._resp_text(resp))
+        return "key rejected: " + self._resp_text(resp)
+
+    def _read_part_number(self):
+        resp = self.uds([0x22, 0xF1, 0x87])
+        if resp is not None and len(resp) >= 3 and resp[0] == 0x62:
+            raw = bytes(resp[3:])
+            text = raw.decode("ascii", errors="replace").strip("\x00 ")
+            return text
+        return None
+
+    def _prepare_dump(self, opts):
+        """Enter the chosen session, then try security access. Returns status text."""
+        self._enter_session(opts["session"])
+        return self._security_access(opts["security_level"], opts["security_key"])
+
+    def _sidecar_path(self, out_path):
+        if out_path.lower().endswith(".bin"):
+            return out_path[:-4] + ".json"
+        return out_path + ".json"
+
+    def _write_metadata(self, out_path, meta):
+        with open(self._sidecar_path(out_path), "w") as f:
+            json.dump(meta, f, indent=2)
+
+    def _load_resume(self, out_path, addr, length, method):
+        """If a previous partial dump matches, return how many bytes are already saved."""
+        side = self._sidecar_path(out_path)
+        if not (os.path.exists(out_path) and os.path.exists(side)):
+            return 0
+        try:
+            with open(side) as f:
+                meta = json.load(f)
+        except (OSError, ValueError):
+            return 0
+        if (meta.get("address") == "0x%08X" % addr and meta.get("length") == length
+                and meta.get("method_requested") == method and not meta.get("complete")):
+            have = os.path.getsize(out_path)
+            return min(have, length)
+        return 0
+
+    def _save_progress(self, out_path, data, meta, complete, stop_reason):
+        with open(out_path, "wb") as f:
+            f.write(data)
+        meta = dict(meta)
+        meta["bytes_read"] = len(data)
+        meta["complete"] = complete
+        meta["stop_reason"] = stop_reason
+        meta["updated"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
+        self._write_metadata(out_path, meta)
+
+    def _progress(self, done, total, addr):
+        pct = 100.0 * done / total if total else 100.0
+        self.out("  %6d / %d bytes (%5.1f%%)  at 0x%08X" % (done, total, pct, addr))
+
+    # ----- 0x23 ReadMemoryByAddress ------------------------------------------
+    def _rmba_read(self, alfid, addr, size):
+        """One 0x23 read. Returns (data or None, response)."""
+        resp = self.uds(build_rmba(alfid, addr, size), timeout=max(self.iso.timeout, 2.0))
+        if resp is not None and len(resp) >= 1 and resp[0] == 0x63:
+            return bytes(resp[1:]), resp
+        return None, resp
+
+    def _choose_alfid(self, opts, addr, block):
+        """Pick an address/length format. In auto mode, try 0x44, 0x24, 0x14."""
+        if opts["alfid"] != "auto":
+            return opts["alfid"], None
+        last = None
+        for alfid in AUTO_ALFIDS:
+            try:
+                encode_addr_size(alfid, addr, min(block, 0xFFFF))
+            except ValueError:
+                continue
+            size = min(block, 16)
+            # Shrink the test read so it fits the length field of this format
+            _, size_len = alfid_sizes(alfid)
+            size = min(size, (1 << (8 * size_len)) - 1)
+            data, resp = self._rmba_read(alfid, addr, size)
+            if data is not None:
+                self.out("ReadMemoryByAddress works with format 0x%02X." % alfid)
+                return alfid, data
+            last = resp
+            self.out("Format 0x%02X: %s" % (alfid, self._resp_text(resp)))
+            nrc = nrc_of(resp)
+            # Security or session problems will not change with another format
+            if nrc in (0x33, 0x22, 0x7F, 0x7E) or resp is None:
+                return None, resp
+        return None, last
+
+    def _dump_rmba(self, opts, out_path, meta):
+        addr = opts["addr"]
+        length = opts["length"]
+        block = max(1, opts["block"])
+        data = bytearray()
+        done = 0
+        if opts["resume"]:
+            done = self._load_resume(out_path, addr, length, opts["method"])
+            if done:
+                with open(out_path, "rb") as f:
+                    data += f.read(done)
+                self.out("Resuming: %d byte(s) already saved in %s" % (done, out_path))
+
+        alfid, first = self._choose_alfid(opts, addr + done, block)
+        if alfid is None:
+            reason = "ReadMemoryByAddress not usable: " + self._resp_text(first)
+            self.out(reason)
+            meta["alfid"] = None
+            return bytes(data), False, reason
+        meta["alfid"] = "0x%02X" % alfid
+        _, size_len = alfid_sizes(alfid)
+        max_block = min(block, (1 << (8 * size_len)) - 1)
+
+        stop_reason = None
+        complete = False
+        try:
+            while done < length:
+                size = min(max_block, length - done)
+                chunk, resp = self._rmba_read(alfid, addr + done, size)
+                if chunk is None:
+                    stop_reason = "stopped at 0x%08X: %s" % (addr + done, self._resp_text(resp))
+                    self.out(stop_reason)
+                    break
+                if len(chunk) == 0:
+                    stop_reason = "stopped at 0x%08X: ECU returned no data" % (addr + done)
+                    self.out(stop_reason)
+                    break
+                if len(chunk) > size:
+                    chunk = chunk[:size]
+                data += chunk
+                done += len(chunk)
+                self._progress(done, length, addr + done)
+                self._save_progress(out_path, data, meta, False, None)
+            else:
+                complete = True
+                stop_reason = "complete"
+        except KeyboardInterrupt:
+            stop_reason = "interrupted by user at 0x%08X" % (addr + done)
+            self.out(stop_reason + " (partial data saved, run again to resume)")
+        return bytes(data), complete, stop_reason
+
+    # ----- 0x35 / 0x36 / 0x37 upload -----------------------------------------
+    def _dump_upload(self, opts, out_path, meta):
+        addr = opts["addr"]
+        length = opts["length"]
+        data = bytearray()
+        done = 0
+        if opts["resume"]:
+            done = self._load_resume(out_path, addr, length, opts["method"])
+            if done:
+                with open(out_path, "rb") as f:
+                    data += f.read(done)
+                self.out("Resuming upload from byte %d (new RequestUpload for the rest)" % done)
+
+        alfids = AUTO_ALFIDS if opts["alfid"] == "auto" else [opts["alfid"]]
+        resp = None
+        used = None
+        for alfid in alfids:
+            try:
+                req = build_request_upload(alfid, addr + done, length - done)
+            except ValueError as exc:
+                self.out("Format 0x%02X skipped: %s" % (alfid, exc))
+                continue
+            resp = self.uds(req, timeout=max(self.iso.timeout, 2.0))
+            if resp is not None and resp[0] == 0x75:
+                used = alfid
+                break
+            self.out("RequestUpload format 0x%02X: %s" % (alfid, self._resp_text(resp)))
+            nrc = nrc_of(resp)
+            if nrc in (0x33, 0x22, 0x7F, 0x7E) or resp is None:
+                break
+        if used is None:
+            reason = "RequestUpload not accepted: " + self._resp_text(resp)
+            self.out(reason)
+            return bytes(data), False, reason
+        meta["alfid"] = "0x%02X" % used
+        try:
+            max_block = parse_max_block_length(resp)
+        except ValueError as exc:
+            reason = "Bad RequestUpload response: %s" % exc
+            self.out(reason)
+            return bytes(data), False, reason
+        meta["max_block_length"] = max_block
+        self.out("RequestUpload accepted (format 0x%02X), max block length %d bytes." % (used, max_block))
+
+        counter = 1
+        complete = False
+        stop_reason = None
+        remaining = length - done
+        try:
+            while len(data) - done < remaining:
+                resp = self.uds([0x36, counter], timeout=max(self.iso.timeout, 3.0))
+                if resp is None or nrc_of(resp) is not None or resp[0] != 0x76:
+                    stop_reason = "TransferData block %d failed: %s" % (counter, self._resp_text(resp))
+                    self.out(stop_reason)
+                    break
+                if len(resp) >= 2 and resp[1] != counter:
+                    stop_reason = "TransferData block counter mismatch (sent %d, got %d)" % (counter, resp[1])
+                    self.out(stop_reason)
+                    break
+                chunk = bytes(resp[2:])
+                if not chunk:
+                    stop_reason = "TransferData block %d returned no data" % counter
+                    self.out(stop_reason)
+                    break
+                need = remaining - (len(data) - done)
+                data += chunk[:need]
+                counter = (counter + 1) & 0xFF
+                self._progress(len(data), length, addr + len(data))
+                self._save_progress(out_path, data, meta, False, None)
+            if len(data) - done >= remaining:
+                complete = True
+                stop_reason = "complete"
+        except KeyboardInterrupt:
+            stop_reason = "interrupted by user (partial data saved, run again to resume)"
+            self.out(stop_reason)
+        # Always try to close the transfer politely
+        resp = self.uds([0x37], timeout=max(self.iso.timeout, 2.0))
+        if resp is not None and resp[0] == 0x77:
+            self.out("RequestTransferExit OK.")
+        else:
+            self.out("RequestTransferExit: %s" % self._resp_text(resp))
+        return bytes(data), complete, stop_reason
+
+    def cmd_dump(self, argv):
+        defaults = {k: getattr(self.args, k, None) for k in
+                    ("addr", "length", "out", "method", "alfid", "block",
+                     "security_level", "security_key", "session")}
+        # argparse defaults that should not override command defaults unless set
+        if defaults.get("method") is None:
+            defaults["method"] = None
+        opts = parse_dump_options(argv, defaults)
+        if getattr(self.args, "no_resume", False):
+            opts["resume"] = False
+        if opts["addr"] is None or opts["length"] is None:
+            self.out("usage: dump <addr> <length> [--out file.bin] [--method rmba|upload|auto] "
+                     "[--alfid auto|0x44] [--block 0x100] [--security-level 0x01] "
+                     "[--security-key <hex>] [--session extended|programming] [--no-resume]")
+            return None
+        if opts["length"] <= 0:
+            self.out("Length must be greater than zero.")
+            return None
+        out_path = opts["out"] or ("dump_%08X_%X.bin" % (opts["addr"], opts["length"]))
+
+        self.out("Dump 0x%08X, %d (0x%X) bytes, method %s -> %s"
+                 % (opts["addr"], opts["length"], opts["length"], opts["method"], out_path))
+        self.out("Note: firmware readout usually needs security access. If the charger "
+                 "refuses, the NRC is shown and whatever was read is saved.")
+        part = self._read_part_number()
+        if part:
+            self.out("Part number (F187): %s" % part)
+        security = self._prepare_dump(opts)
+
+        meta = {
+            "tool": "meb_obc_uds.py",
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S %Z"),
+            "address": "0x%08X" % opts["addr"],
+            "length": opts["length"],
+            "part_number_f187": part,
+            "method_requested": opts["method"],
+            "method_succeeded": None,
+            "security": security,
+            "session_requested": opts["session"],
+            "tx_id": "0x%X" % self.iso.tx_id,
+            "rx_id": "0x%X" % self.iso.rx_id,
+        }
+
+        methods = ["rmba", "upload"] if opts["method"] == "auto" else [opts["method"]]
+        data, complete, reason, used = b"", False, None, None
+        for idx, method in enumerate(methods):
+            self.out("--- Trying %s ---" % ("0x23 ReadMemoryByAddress" if method == "rmba"
+                                            else "0x35/0x36/0x37 RequestUpload"))
+            if method == "rmba":
+                data, complete, reason = self._dump_rmba(opts, out_path, meta)
+            else:
+                data, complete, reason = self._dump_upload(opts, out_path, meta)
+            if data:
+                used = method
+            if complete or data:
+                break
+            if idx + 1 < len(methods):
+                self.out("Trying the next method.")
+        meta["method_succeeded"] = used if (complete or data) else None
+        self._save_progress(out_path, data, meta, complete, reason)
+        self.out("Saved %d of %d byte(s) to %s (%s)" % (len(data), opts["length"], out_path,
+                                                      "complete" if complete else "partial"))
+        self.out("Metadata: %s" % self._sidecar_path(out_path))
+        if not complete:
+            self.out("Result: %s" % reason)
+        return {"complete": complete, "bytes": len(data), "reason": reason, "out": out_path}
+
+    # ----- mem-probe ---------------------------------------------------------
+    def cmd_mem_probe(self, argv):
+        opts = parse_dump_options(argv)
+        size = max(1, opts["probe_size"])
+        if opts["addrs"]:
+            targets = [(a, "user supplied") for a in opts["addrs"]]
+        else:
+            targets = list(PROBE_CANDIDATES)
+            self.out("No address given: trying a short list of generic candidate addresses.")
+        self.out("mem-probe: reading %d byte(s) at each address with 0x23 ReadMemoryByAddress" % size)
+        part = self._read_part_number()
+        if part:
+            self.out("Part number (F187): %s" % part)
+        self._prepare_dump(opts)
+        alfids = AUTO_ALFIDS if opts["alfid"] == "auto" else [opts["alfid"]]
+        results = []
+        for addr, label in targets:
+            line = None
+            for alfid in alfids:
+                try:
+                    encode_addr_size(alfid, addr, size)
+                except ValueError:
+                    continue
+                data, resp = self._rmba_read(alfid, addr, size)
+                if data is not None:
+                    line = "0x%08X  %-38s format 0x%02X  DATA %s  '%s'" % (
+                        addr, label, alfid, hex_bytes(data), ascii_preview(data))
+                    results.append({"address": "0x%08X" % addr, "alfid": "0x%02X" % alfid,
+                                    "data": hex_bytes(data)})
+                    break
+                line = "0x%08X  %-38s format 0x%02X  %s" % (addr, label, alfid, self._resp_text(resp))
+                nrc = nrc_of(resp)
+                if nrc in (0x33, 0x22, 0x7F, 0x7E) or resp is None:
+                    break
+            self.out(line)
+            # Record failures too (successful reads were already recorded above)
+            if not any(r.get("address") == "0x%08X" % addr for r in results):
+                results.append({"address": "0x%08X" % addr, "result": line})
+        if opts["out"]:
+            with open(opts["out"], "w") as f:
+                json.dump(results, f, indent=2)
+            self.out("Saved probe results to %s" % opts["out"])
+        return results
+
     # ----- dispatch ----------------------------------------------------------
     COMMANDS = {
         "scan": "cmd_scan",
@@ -1188,6 +1741,9 @@ class ObcTool:
         "sniff": "cmd_sniff",
         "mode": "cmd_mode",
         "target": "cmd_target",
+        "dump": "cmd_dump",
+        "mem-probe": "cmd_mem_probe",
+        "memprobe": "cmd_mem_probe",
     }
 
     HELP = """Commands:
@@ -1205,6 +1761,12 @@ class ObcTool:
   sniff [seconds]                passive bus monitor
   mode [fd|classic]              show or change transmit frame type
   target [tx rx [ext|std]]       show or change the diagnostic ID pair
+  dump <addr> <length> [options] try to read memory to a .bin file (+ .json metadata)
+                                 options: --out file.bin  --method rmba|upload|auto
+                                 --alfid auto|0x44|0x24|0x14  --block 0x100
+                                 --security-level 0x01  --security-key <hex>
+                                 --session extended|programming  --no-resume
+  mem-probe [addr ...] [options] read 16 bytes at candidate addresses to find readable areas
   help                           this text
   quit                           exit
 """
@@ -1281,6 +1843,19 @@ def build_parser():
                    help="extra wait after a 0x78 response-pending (default 5.0)")
     p.add_argument("--wake", action="store_true", help="start KL15 wake (0x3C0) immediately")
     p.add_argument("--yes", action="store_true", help="confirm clear-dtcs without prompting")
+    # Firmware / memory dump options (used by --dump, 'dump' and 'mem-probe')
+    p.add_argument("--dump", action="store_true", help="run a memory dump and exit (see --addr/--length)")
+    p.add_argument("--addr", default=None, help="dump start address in hex, e.g. 0x80000000")
+    p.add_argument("--length", default=None, help="dump length in hex bytes, e.g. 0x1000")
+    p.add_argument("--out", default=None, help="output .bin file for dump")
+    p.add_argument("--method", default=None, help="dump method: rmba (0x23, default), upload (0x35/0x36/0x37) or auto")
+    p.add_argument("--alfid", default=None, help="address-and-length format byte, default auto (0x44, 0x24, 0x14)")
+    p.add_argument("--block", default=None, help="bytes per 0x23 read, default 0x100")
+    p.add_argument("--security-level", dest="security_level", default=None,
+                   help="security access seed level, default 0x01 (0x11 is common for VAG programming)")
+    p.add_argument("--security-key", dest="security_key", default=None, help="known security key as hex")
+    p.add_argument("--session", default=None, help="session to enter before dump: extended (default) or programming")
+    p.add_argument("--no-resume", dest="no_resume", action="store_true", help="start the dump again instead of resuming")
     p.add_argument("command", nargs=argparse.REMAINDER, help="command and arguments (see help)")
     return p
 
@@ -1288,6 +1863,11 @@ def build_parser():
 def main(argv=None, transport=None):
     args = build_parser().parse_args(argv)
     args.pad = parse_int(args.pad) & 0xFF
+    for name in ("addr", "length", "block", "security_level"):
+        value = getattr(args, name)
+        setattr(args, name, parse_int(value) if value is not None else None)
+    if args.alfid is not None and str(args.alfid).lower() != "auto":
+        args.alfid = parse_int(args.alfid)
     args.tx = parse_int(args.tx) if args.tx else OBC_TX_ID
     args.rx = parse_int(args.rx) if args.rx else OBC_RX_ID
     if args.tx > 0x7FF or args.rx > 0x7FF:
@@ -1307,7 +1887,9 @@ def main(argv=None, transport=None):
     try:
         if args.wake:
             tool.cmd_wake(["on"])
-        if args.command:
+        if args.dump:
+            tool.run_command(["dump"] + list(args.command), interactive=False)
+        elif args.command:
             tool.run_command(args.command, interactive=False)
         else:
             tool.repl()
